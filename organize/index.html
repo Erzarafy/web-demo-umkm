@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>WebGampang Organize - Kelola Isi Website</title>
+<style>
+  :root{
+    --hijau:#1da851; --hijau-gelap:#14803d; --ink:#1c2420; --abu:#5d6a63;
+    --latar:#f4f7f5; --kartu:#ffffff; --garis:#dde5df; --merah:#c0392b; --kuning:#fff6dd;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--latar);color:var(--ink);font-size:17px;line-height:1.5}
+  header{background:var(--kartu);border-bottom:1px solid var(--garis);padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+  .logo .cek{width:36px;height:36px;border-radius:10px;background:var(--hijau);display:flex;align-items:center;justify-content:center;flex:none}
+  .logo small{display:block;font-weight:600;font-size:12.5px;color:var(--abu)}
+  header .spacer{flex:1}
+  .btn{border:0;border-radius:12px;padding:13px 20px;font-size:16.5px;font-weight:700;cursor:pointer;min-height:52px}
+  .btn-hijau{background:var(--hijau);color:#fff}
+  .btn-hijau:active{background:var(--hijau-gelap)}
+  .btn-putih{background:#fff;color:var(--ink);border:1.5px solid var(--garis)}
+  .btn-merah{background:#fff;color:var(--merah);border:1.5px solid #ecc9c4}
+  .btn-kecil{min-height:44px;padding:9px 14px;font-size:15px;border-radius:10px}
+  .btn[disabled]{opacity:.55;cursor:wait}
+  main{max-width:860px;margin:0 auto;padding:18px 14px 150px}
+  .kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:20px;margin-bottom:18px}
+  .kartu h2{margin:0 0 6px;font-size:21px}
+  .kartu .ket{color:var(--abu);font-size:15px;margin:0 0 14px}
+  label{display:block;font-weight:700;margin:14px 0 6px;font-size:16px}
+  label .opsional{font-weight:500;color:var(--abu);font-size:14px}
+  input[type=text],input[type=number],input[type=password],select,textarea{
+    width:100%;padding:13px 14px;font-size:17px;border:1.5px solid var(--garis);border-radius:12px;background:#fff;color:var(--ink)}
+  textarea{min-height:96px;resize:vertical}
+  input[type=file]{font-size:15.5px;padding:10px 0}
+  .baris{display:flex;gap:10px;flex-wrap:wrap}
+  .baris>*{flex:1;min-width:150px}
+  .item{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--garis)}
+  .item:last-child{border-bottom:0}
+  .item img{width:74px;height:74px;object-fit:cover;border-radius:12px;background:#e8ede9;flex:none}
+  .item .info{flex:1;min-width:0}
+  .item .nama{font-weight:700;font-size:17px}
+  .item .harga{color:var(--hijau-gelap);font-weight:800}
+  .item .kat{color:var(--abu);font-size:14px}
+  .item .aksi{display:flex;flex-direction:column;gap:8px}
+  .kisi{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+  .kisi .sel{border:1px solid var(--garis);border-radius:14px;padding:10px;text-align:center}
+  .kisi img{width:100%;height:110px;object-fit:cover;border-radius:10px;background:#e8ede9}
+  .kisi .cap{font-size:14px;margin:8px 0}
+  .saklar{display:flex;align-items:center;gap:12px;font-weight:700;margin-top:14px}
+  .saklar input{width:26px;height:26px;accent-color:var(--hijau)}
+  .pratinjau{max-width:220px;border-radius:12px;margin-top:8px;display:none}
+  .simpan-bar{position:fixed;left:0;right:0;bottom:0;background:var(--kartu);border-top:1px solid var(--garis);padding:12px 14px;z-index:30}
+  .simpan-bar .dalam{max-width:860px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .simpan-bar .btn-hijau{flex:1;font-size:18px;min-height:58px}
+  #status{max-width:860px;margin:0 auto 10px;padding:0 2px;font-size:15.5px;display:none}
+  #status.tampil{display:block}
+  #status .kotak{border-radius:12px;padding:12px 14px;background:var(--kuning);border:1px solid #ecd9a0}
+  #status.sukses .kotak{background:#e5f6ec;border-color:#a9dcbb}
+  #status.gagal .kotak{background:#fdecea;border-color:#f0b8b0}
+  #status ul{margin:6px 0 0;padding-left:20px}
+  .peringatan{background:var(--kuning);border:1px solid #ecd9a0;border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:14px;display:none}
+  .login-wrap{max-width:520px;margin:34px auto;padding:0 14px}
+  .login-wrap .kartu{padding:26px 22px}
+  .kecil{font-size:14.5px;color:var(--abu)}
+  .tersembunyi{display:none !important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="cek" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+    <span>WebGampang Organize<small>Kelola isi website Anda sendiri</small></span>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn btn-putih btn-kecil tersembunyi" id="btnKeluar" type="button">Keluar</button>
+</header>
+
+<!-- LAYAR MASUK -->
+<div class="login-wrap" id="viewLogin">
+  <div class="kartu">
+    <h2>Masuk dulu ya</h2>
+    <p class="ket">Tempelkan token akses GitHub khusus website Anda di bawah ini. Token ini diberikan oleh tim WebGampang.</p>
+    <label for="inpToken">Token akses</label>
+    <input type="password" id="inpToken" placeholder="github_pat_..." autocomplete="off">
+    <p class="kecil">Token hanya tersimpan di perangkat ini (HP atau komputer yang sedang Anda pakai), tidak dikirim ke mana pun selain ke GitHub saat Anda menyimpan perubahan. Bila berganti perangkat, token perlu dimasukkan lagi.</p>
+    <div class="peringatan" id="loginError"></div>
+    <button class="btn btn-hijau" id="btnMasuk" type="button" style="width:100%">Masuk dan Muat Data</button>
+  </div>
+</div>
+
+<!-- APLIKASI -->
+<main id="viewApp" class="tersembunyi">
+  <div id="status"><div class="kotak" id="statusKotak"></div></div>
+  <div class="peringatan" id="bannerKotor">Ada perubahan yang belum disimpan ke website. Tekan tombol <b>Simpan Perubahan</b> di bagian bawah bila sudah selesai.</div>
+
+  <section class="kartu" id="modulMenu">
+    <h2>Menu dan Harga</h2>
+    <p class="ket">Daftar hidangan pada daftar harga singkat di website. Ubah harga, tambah hidangan baru, atau hapus yang sudah tidak dijual.</p>
+    <div id="daftarMenu"></div>
+    <h3 style="margin:22px 0 0;font-size:18px" id="judulFormMenu">Tambah Hidangan Baru</h3>
+    <form id="formMenu">
+      <label for="mNama">Nama hidangan</label>
+      <input type="text" id="mNama" required placeholder="Contoh: Salmon Mentai Roll">
+      <div class="baris">
+        <div>
+          <label for="mHarga">Harga (angka saja)</label>
+          <input type="number" id="mHarga" required min="0" step="500" placeholder="150000">
+        </div>
+        <div>
+          <label for="mKategori">Kategori</label>
+          <select id="mKategori">
+            <option value="roll">Roll Signature</option>
+            <option value="donburi">Donburi</option>
+            <option value="sashimi">Sashimi dan Nigiri</option>
+          </select>
+        </div>
+        <div>
+          <label for="mTag">Tanda khusus <span class="opsional">(boleh kosong)</span></label>
+          <select id="mTag">
+            <option value="">Tidak ada</option>
+            <option value="Signature">Signature</option>
+            <option value="Viral">Viral</option>
+          </select>
+        </div>
+      </div>
+      <label for="mDescId">Deskripsi singkat, Bahasa Indonesia</label>
+      <input type="text" id="mDescId" placeholder="Contoh: Salmon dan saus mentai bakar.">
+      <label for="mDescEn">Deskripsi singkat, Bahasa Inggris</label>
+      <input type="text" id="mDescEn" placeholder="Example: Salmon with torched mentai sauce.">
+      <label for="mFoto">Foto hidangan</label>
+      <input type="file" id="mFoto" accept="image/*">
+      <img class="pratinjau" id="mPratinjau" alt="Pratinjau foto hidangan">
+      <p class="kecil">Foto otomatis dikecilkan supaya website tetap cepat dibuka.</p>
+      <div class="baris" style="margin-top:14px">
+        <button class="btn btn-hijau" type="submit" id="btnItemMenu">Tambahkan ke Daftar</button>
+        <button class="btn btn-putih tersembunyi" type="button" id="btnBatalMenu">Batal Ubah</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="kartu" id="modulGaleri">
+    <h2>Galeri Foto</h2>
+    <p class="ket">Foto-foto yang tampil di bagian galeri website.</p>
+    <div class="kisi" id="daftarGaleri"></div>
+    <h3 style="margin:22px 0 0;font-size:18px">Tambah Foto Galeri</h3>
+    <form id="formGaleri">
+      <label for="gFoto">Pilih foto</label>
+      <input type="file" id="gFoto" accept="image/*" required>
+      <img class="pratinjau" id="gPratinjau" alt="Pratinjau foto galeri">
+      <label for="gKetId">Keterangan foto, Bahasa Indonesia</label>
+      <input type="text" id="gKetId" placeholder="Contoh: Suasana ruang makan malam hari">
+      <label for="gKetEn">Keterangan foto, Bahasa Inggris</label>
+      <input type="text" id="gKetEn" placeholder="Example: Dining room in the evening">
+      <button class="btn btn-hijau" type="submit" style="margin-top:14px">Tambahkan Foto</button>
+    </form>
+  </section>
+
+  <section class="kartu" id="modulJam">
+    <h2>Jam Buka</h2>
+    <p class="ket">Tulis jam seperti yang ingin ditampilkan, contohnya 11.00 - 22.00.</p>
+    <div class="baris">
+      <div>
+        <label for="jKerjaId">Hari kerja, Bahasa Indonesia</label>
+        <input type="text" id="jKerjaId">
+      </div>
+      <div>
+        <label for="jKerjaEn">Hari kerja, Bahasa Inggris</label>
+        <input type="text" id="jKerjaEn">
+      </div>
+    </div>
+    <div class="baris">
+      <div>
+        <label for="jAkhirId">Akhir pekan, Bahasa Indonesia</label>
+        <input type="text" id="jAkhirId">
+      </div>
+      <div>
+        <label for="jAkhirEn">Akhir pekan, Bahasa Inggris</label>
+        <input type="text" id="jAkhirEn">
+      </div>
+    </div>
+  </section>
+
+  <section class="kartu" id="modulTeks">
+    <h2>Teks Website</h2>
+    <p class="ket">Pengumuman, kalimat pembuka di halaman depan, dan paragraf tentang restoran.</p>
+    <div class="saklar"><input type="checkbox" id="tPengumumanAktif"><span>Tampilkan baris pengumuman di halaman depan</span></div>
+    <label for="tPengumumanId">Isi pengumuman, Bahasa Indonesia</label>
+    <input type="text" id="tPengumumanId" placeholder="Contoh: Promo akhir pekan, diskon 20 persen untuk semua donburi.">
+    <label for="tPengumumanEn">Isi pengumuman, Bahasa Inggris</label>
+    <input type="text" id="tPengumumanEn" placeholder="Example: Weekend promo, 20 percent off all donburi.">
+    <label for="tHeroId">Deskripsi halaman depan, Bahasa Indonesia</label>
+    <textarea id="tHeroId"></textarea>
+    <label for="tHeroEn">Deskripsi halaman depan, Bahasa Inggris</label>
+    <textarea id="tHeroEn"></textarea>
+    <label for="tTentangId">Teks tentang restoran, Bahasa Indonesia</label>
+    <textarea id="tTentangId"></textarea>
+    <label for="tTentangEn">Teks tentang restoran, Bahasa Inggris</label>
+    <textarea id="tTentangEn"></textarea>
+  </section>
+
+  <section class="kartu" id="modulInfo">
+    <h2>Info Dasar</h2>
+    <p class="ket">Nomor WhatsApp tujuan reservasi. Gunakan format kode negara tanpa tanda plus, contohnya 6281110540033.</p>
+    <label for="iWa">Nomor WhatsApp reservasi</label>
+    <input type="text" id="iWa" inputmode="numeric">
+  </section>
+</main>
+
+<div class="simpan-bar tersembunyi" id="simpanBar">
+  <div class="dalam">
+    <button class="btn btn-putih" id="btnMuatUlang" type="button">Muat Ulang Data</button>
+    <button class="btn btn-hijau" id="btnSimpan" type="button">Simpan Perubahan</button>
+  </div>
+</div>
+
+<script>
+// Konfigurasi repo tujuan. Untuk klien lain nanti, cukup ganti isi CONFIG ini.
+var CONFIG = {
+  owner: 'Erzarafy',
+  repo: 'web-demo-umkm',
+  branch: 'main',
+  dataPath: 'sushi-nika-organize/data.json',
+  imagesDir: 'sushi-nika-organize/images'
+};
+var KUNCI_TOKEN = 'wgorg_token';
+var state = {
+  data: null, dataSha: null,
+  imgSha: {},          // nama berkas -> sha di GitHub
+  imgUri: {},          // nama berkas -> data URI untuk pratinjau
+  unggahBaru: {},      // nama berkas -> string base64 murni yang menunggu diunggah
+  hapusBerkas: {},     // nama berkas -> true
+  editMenuId: null,    // id item menu yang sedang diubah lewat formulir
+  fotoMenuSementara: null, // {berkas, b64} dari pilihan file pada formulir menu
+  fotoGaleriSementara: null
+};
+
+function token(){ return localStorage.getItem(KUNCI_TOKEN) || ''; }
+function apiUrl(path){ return 'https://api.github.com/repos/' + CONFIG.owner + '/' + CONFIG.repo + '/contents/' + path; }
+function b64DariTeks(teks){
+  var bytes = new TextEncoder().encode(teks);
+  var bin = '';
+  var per = 0x8000;
+  for (var i = 0; i < bytes.length; i += per){
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + per));
+  }
+  return btoa(bin);
+}
+function teksDariB64(b64){
+  var bin = atob(String(b64).replace(/\s+/g, ''));
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function gh(path, opsi){
+  opsi = opsi || {};
+  opsi.headers = {
+    'Authorization': 'Bearer ' + token(),
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+  if (opsi.body) opsi.headers['Content-Type'] = 'application/json';
+  return fetch(apiUrl(path), opsi).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(j){
+      if (!r.ok){ var e = new Error('HTTP ' + r.status); e.status = r.status; e.body = j; throw e; }
+      return j;
+    });
+  });
+}
+function pesanGagal(err){
+  if (err && (err.status === 401 || err.status === 403)) return 'Token tidak dikenal atau tidak punya akses ke repo ini. Periksa kembali token Anda, atau minta token baru ke tim WebGampang.';
+  if (err && (err.status === 409 || err.status === 422)) return 'Data di server sudah berubah lebih dulu. Tekan tombol Muat Ulang Data, periksa isinya, lalu simpan lagi.';
+  if (err && err.status === 404) return 'Berkas data tidak ditemukan di repo. Sampaikan hal ini ke tim WebGampang.';
+  return 'Terjadi gangguan saat menghubungi GitHub. Periksa koneksi internet lalu coba lagi.';
+}
+function tampilStatus(jenis, judul, langkah){
+  var box = document.getElementById('status');
+  var kotak = document.getElementById('statusKotak');
+  box.className = jenis === 'biasa' ? '' : jenis;
+  box.classList.add('tampil');
+  var html = '<b>' + judul + '</b>';
+  if (langkah && langkah.length){
+    html += '<ul>' + langkah.map(function(l){ return '<li>' + l + '</li>'; }).join('') + '</ul>';
+  }
+  kotak.innerHTML = html;
+  box.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function tandaiKotor(){
+  document.getElementById('bannerKotor').style.display = 'block';
+}
+function bersihKotor(){
+  document.getElementById('bannerKotor').style.display = 'none';
+}
+function formatHarga(n){
+  return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+}
+function slugify(s){
+  return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'item';
+}
+function idUnik(dasar){
+  var id = dasar, n = 2;
+  var dipakai = {};
+  state.data.menu.forEach(function(m){ dipakai[m.id] = true; });
+  while (dipakai[id]){ id = dasar + '-' + n; n++; }
+  return id;
+}
+function kompresFoto(file){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      var maks = 1600;
+      var skala = Math.min(1, maks / Math.max(img.naturalWidth, img.naturalHeight));
+      var w = Math.round(img.naturalWidth * skala);
+      var h = Math.round(img.naturalHeight * skala);
+      var kanvas = document.createElement('canvas');
+      kanvas.width = w; kanvas.height = h;
+      kanvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      var uri = kanvas.toDataURL('image/jpeg', 0.82);
+      resolve(uri.split(',')[1]);
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('Foto tidak bisa dibaca.')); };
+    img.src = url;
+  });
+}
+function uriFoto(berkas){
+  if (state.unggahBaru[berkas]) return Promise.resolve('data:image/jpeg;base64,' + state.unggahBaru[berkas]);
+  if (state.imgUri[berkas]) return Promise.resolve(state.imgUri[berkas]);
+  return gh(CONFIG.imagesDir + '/' + berkas).then(function(j){
+    var mentah = teksDariB64(j.content || '');
+    var uri = 'data:image/jpeg;base64,' + mentah.replace(/\s+/g, '');
+    state.imgUri[berkas] = uri;
+    return uri;
+  }).catch(function(){ return ''; });
+}
+
+/* ---------- Muat data ---------- */
+function muatData(){
+  return gh(CONFIG.dataPath + '?ref=' + CONFIG.branch).then(function(j){
+    state.dataSha = j.sha;
+    state.data = JSON.parse(teksDariB64(j.content));
+    return gh(CONFIG.imagesDir + '?ref=' + CONFIG.branch).catch(function(){ return []; });
+  }).then(function(list){
+    state.imgSha = {};
+    (list || []).forEach(function(e){ if (e.type === 'file') state.imgSha[e.name] = e.sha; });
+    state.unggahBaru = {}; state.hapusBerkas = {}; state.imgUri = {};
+    gambarSemua();
+    bersihKotor();
+  });
+}
+
+/* ---------- Gambar modul ---------- */
+function gambarSemua(){
+  gambarMenu(); gambarGaleri(); gambarJam(); gambarTeks(); gambarInfo();
+}
+function gambarMenu(){
+  var wadah = document.getElementById('daftarMenu');
+  wadah.innerHTML = '';
+  var labelKat = { roll: 'Roll Signature', donburi: 'Donburi', sashimi: 'Sashimi dan Nigiri' };
+  state.data.menu.forEach(function(item){
+    var baris = document.createElement('div'); baris.className = 'item';
+    var img = document.createElement('img'); img.alt = '';
+    uriFoto(item.foto).then(function(u){ if (u) img.src = u; });
+    var info = document.createElement('div'); info.className = 'info';
+    info.innerHTML = '<div class="nama"></div><div class="harga"></div><div class="kat"></div>';
+    info.querySelector('.nama').textContent = item.nama + (item.tag ? ' (' + item.tag + ')' : '');
+    info.querySelector('.harga').textContent = formatHarga(item.harga);
+    info.querySelector('.kat').textContent = labelKat[item.kategori] || item.kategori;
+    var aksi = document.createElement('div'); aksi.className = 'aksi';
+    var bUbah = document.createElement('button'); bUbah.type = 'button'; bUbah.className = 'btn btn-putih btn-kecil'; bUbah.textContent = 'Ubah';
+    bUbah.addEventListener('click', function(){ isiFormMenu(item); });
+    var bHapus = document.createElement('button'); bHapus.type = 'button'; bHapus.className = 'btn btn-merah btn-kecil'; bHapus.textContent = 'Hapus';
+    bHapus.addEventListener('click', function(){ hapusMenu(item); });
+    aksi.appendChild(bUbah); aksi.appendChild(bHapus);
+    baris.appendChild(img); baris.appendChild(info); baris.appendChild(aksi);
+    wadah.appendChild(baris);
+  });
+}
+function gambarGaleri(){
+  var wadah = document.getElementById('daftarGaleri');
+  wadah.innerHTML = '';
+  state.data.galeri.forEach(function(g){
+    var sel = document.createElement('div'); sel.className = 'sel';
+    var img = document.createElement('img'); img.alt = '';
+    uriFoto(g.foto).then(function(u){ if (u) img.src = u; });
+    var cap = document.createElement('div'); cap.className = 'cap';
+    cap.textContent = (g.keterangan && g.keterangan.id) || '';
+    var bHapus = document.createElement('button'); bHapus.type = 'button'; bHapus.className = 'btn btn-merah btn-kecil'; bHapus.textContent = 'Hapus';
+    bHapus.addEventListener('click', function(){ hapusGaleri(g); });
+    sel.appendChild(img); sel.appendChild(cap); sel.appendChild(bHapus);
+    wadah.appendChild(sel);
+  });
+}
+function gambarJam(){
+  var j = state.data.jam || {};
+  var hk = j.hariKerja || {}, ap = j.akhirPekan || {};
+  document.getElementById('jKerjaId').value = hk.teksId || '';
+  document.getElementById('jKerjaEn').value = hk.teksEn || '';
+  document.getElementById('jAkhirId').value = ap.teksId || '';
+  document.getElementById('jAkhirEn').value = ap.teksEn || '';
+}
+function gambarTeks(){
+  var p = state.data.pengumuman || {};
+  document.getElementById('tPengumumanAktif').checked = !!p.aktif;
+  document.getElementById('tPengumumanId').value = p.id || '';
+  document.getElementById('tPengumumanEn').value = p.en || '';
+  document.getElementById('tHeroId').value = (state.data.hero || {}).id || '';
+  document.getElementById('tHeroEn').value = (state.data.hero || {}).en || '';
+  document.getElementById('tTentangId').value = (state.data.tentang || {}).id || '';
+  document.getElementById('tTentangEn').value = (state.data.tentang || {}).en || '';
+}
+function gambarInfo(){
+  document.getElementById('iWa').value = state.data.whatsapp || '';
+}
+
+/* ---------- Formulir menu ---------- */
+function resetFormMenu(){
+  state.editMenuId = null; state.fotoMenuSementara = null;
+  document.getElementById('formMenu').reset();
+  document.getElementById('mPratinjau').style.display = 'none';
+  document.getElementById('judulFormMenu').textContent = 'Tambah Hidangan Baru';
+  document.getElementById('btnItemMenu').textContent = 'Tambahkan ke Daftar';
+  document.getElementById('btnBatalMenu').classList.add('tersembunyi');
+}
+function isiFormMenu(item){
+  state.editMenuId = item.id; state.fotoMenuSementara = null;
+  document.getElementById('mNama').value = item.nama;
+  document.getElementById('mHarga').value = item.harga;
+  document.getElementById('mKategori').value = item.kategori;
+  document.getElementById('mTag').value = item.tag || '';
+  document.getElementById('mDescId').value = (item.deskripsi || {}).id || '';
+  document.getElementById('mDescEn').value = (item.deskripsi || {}).en || '';
+  document.getElementById('mFoto').value = '';
+  var pr = document.getElementById('mPratinjau');
+  uriFoto(item.foto).then(function(u){ if (u){ pr.src = u; pr.style.display = 'block'; } });
+  document.getElementById('judulFormMenu').textContent = 'Ubah Hidangan: ' + item.nama;
+  document.getElementById('btnItemMenu').textContent = 'Terapkan Perubahan Item';
+  document.getElementById('btnBatalMenu').classList.remove('tersembunyi');
+  document.getElementById('modulMenu').scrollIntoView({behavior: 'smooth'});
+}
+function hapusMenu(item){
+  if (!confirm('Hapus "' + item.nama + '" dari daftar menu? Foto hidangan ini juga akan dihapus dari website setelah Anda menekan Simpan Perubahan.')) return;
+  state.data.menu = state.data.menu.filter(function(m){ return m.id !== item.id; });
+  if (item.foto) tandaiHapusBerkas(item.foto);
+  if (state.editMenuId === item.id) resetFormMenu();
+  gambarMenu(); tandaiKotor();
+}
+function tandaiHapusBerkas(berkas){
+  var masihDipakai = state.data.menu.some(function(m){ return m.foto === berkas; }) ||
+                     state.data.galeri.some(function(g){ return g.foto === berkas; });
+  if (masihDipakai) return;
+  if (state.unggahBaru[berkas]){ delete state.unggahBaru[berkas]; return; }
+  if (state.imgSha[berkas]) state.hapusBerkas[berkas] = true;
+}
+document.getElementById('mFoto').addEventListener('change', function(e){
+  var f = e.target.files && e.target.files[0];
+  if (!f) return;
+  kompresFoto(f).then(function(b64){
+    var namaDasar = state.editMenuId || slugify(document.getElementById('mNama').value || 'hidangan');
+    var berkas = 'menu-' + namaDasar + '.b64';
+    state.fotoMenuSementara = { berkas: berkas, b64: b64 };
+    var pr = document.getElementById('mPratinjau');
+    pr.src = 'data:image/jpeg;base64,' + b64; pr.style.display = 'block';
+  }).catch(function(err){ alert(err.message || 'Foto tidak bisa dibaca.'); });
+});
+document.getElementById('formMenu').addEventListener('submit', function(e){
+  e.preventDefault();
+  var nama = document.getElementById('mNama').value.trim();
+  var harga = parseInt(document.getElementById('mHarga').value, 10);
+  if (!nama || isNaN(harga)){ alert('Nama dan harga wajib diisi.'); return; }
+  var dataItem = {
+    nama: nama, harga: harga,
+    kategori: document.getElementById('mKategori').value,
+    tag: document.getElementById('mTag').value || null,
+    deskripsi: { id: document.getElementById('mDescId').value.trim(), en: document.getElementById('mDescEn').value.trim() },
+    alt: { id: 'Foto ' + nama, en: 'Photo of ' + nama }
+  };
+  if (state.editMenuId){
+    var lama = null;
+    state.data.menu.forEach(function(m){ if (m.id === state.editMenuId) lama = m; });
+    if (!lama) return;
+    var fotoLama = lama.foto;
+    Object.keys(dataItem).forEach(function(k){ lama[k] = dataItem[k]; });
+    if (state.fotoMenuSementara){
+      lama.foto = state.fotoMenuSementara.berkas;
+      state.unggahBaru[lama.foto] = state.fotoMenuSementara.b64;
+      delete state.imgUri[lama.foto];
+      if (fotoLama && fotoLama !== lama.foto) tandaiHapusBerkas(fotoLama);
+    }
+  } else {
+    var id = idUnik(slugify(nama));
+    dataItem.id = id;
+    if (state.fotoMenuSementara){
+      dataItem.foto = state.fotoMenuSementara.berkas;
+      state.unggahBaru[dataItem.foto] = state.fotoMenuSementara.b64;
+    } else {
+      alert('Hidangan baru perlu foto. Pilih foto dulu ya.');
+      return;
+    }
+    state.data.menu.push(dataItem);
+  }
+  resetFormMenu(); gambarMenu(); tandaiKotor();
+});
+document.getElementById('btnBatalMenu').addEventListener('click', resetFormMenu);
+
+/* ---------- Formulir galeri ---------- */
+document.getElementById('gFoto').addEventListener('change', function(e){
+  var f = e.target.files && e.target.files[0];
+  if (!f) return;
+  kompresFoto(f).then(function(b64){
+    var berkas = 'galeri-' + Date.now() + '.b64';
+    state.fotoGaleriSementara = { berkas: berkas, b64: b64 };
+    var pr = document.getElementById('gPratinjau');
+    pr.src = 'data:image/jpeg;base64,' + b64; pr.style.display = 'block';
+  }).catch(function(err){ alert(err.message || 'Foto tidak bisa dibaca.'); });
+});
+document.getElementById('formGaleri').addEventListener('submit', function(e){
+  e.preventDefault();
+  if (!state.fotoGaleriSementara){ alert('Pilih foto dulu ya.'); return; }
+  var ketId = document.getElementById('gKetId').value.trim();
+  var ketEn = document.getElementById('gKetEn').value.trim();
+  state.data.galeri.push({
+    id: 'galeri-' + Date.now(), foto: state.fotoGaleriSementara.berkas, lebar: false,
+    keterangan: { id: ketId, en: ketEn },
+    alt: { id: ketId || 'Foto galeri Sushi NIKA', en: ketEn || 'Sushi NIKA gallery photo' }
+  });
+  state.unggahBaru[state.fotoGaleriSementara.berkas] = state.fotoGaleriSementara.b64;
+  state.fotoGaleriSementara = null;
+  document.getElementById('formGaleri').reset();
+  document.getElementById('gPratinjau').style.display = 'none';
+  gambarGaleri(); tandaiKotor();
+});
+function hapusGaleri(g){
+  if (!confirm('Hapus foto galeri ini dari website? Penghapusan berlaku setelah Anda menekan Simpan Perubahan.')) return;
+  state.data.galeri = state.data.galeri.filter(function(x){ return x.id !== g.id; });
+  if (g.foto) tandaiHapusBerkas(g.foto);
+  gambarGaleri(); tandaiKotor();
+}
+
+/* ---------- Kumpulkan isian teks, jam, info ---------- */
+function kumpulkan(){
+  var d = state.data;
+  d.jam = d.jam || {};
+  d.jam.hariKerja = d.jam.hariKerja || { labelId: 'Senin sampai Kamis', labelEn: 'Monday to Thursday' };
+  d.jam.akhirPekan = d.jam.akhirPekan || { labelId: 'Jumat sampai Minggu', labelEn: 'Friday to Sunday' };
+  d.jam.hariKerja.teksId = document.getElementById('jKerjaId').value.trim();
+  d.jam.hariKerja.teksEn = document.getElementById('jKerjaEn').value.trim();
+  d.jam.akhirPekan.teksId = document.getElementById('jAkhirId').value.trim();
+  d.jam.akhirPekan.teksEn = document.getElementById('jAkhirEn').value.trim();
+  d.pengumuman = {
+    aktif: document.getElementById('tPengumumanAktif').checked,
+    id: document.getElementById('tPengumumanId').value.trim(),
+    en: document.getElementById('tPengumumanEn').value.trim()
+  };
+  d.hero = { id: document.getElementById('tHeroId').value.trim(), en: document.getElementById('tHeroEn').value.trim() };
+  d.tentang = { id: document.getElementById('tTentangId').value.trim(), en: document.getElementById('tTentangEn').value.trim() };
+  d.whatsapp = document.getElementById('iWa').value.replace(/\D/g, '');
+}
+['jKerjaId','jKerjaEn','jAkhirId','jAkhirEn','tPengumumanAktif','tPengumumanId','tPengumumanEn','tHeroId','tHeroEn','tTentangId','tTentangEn','iWa']
+.forEach(function(id){
+  document.getElementById(id).addEventListener('input', tandaiKotor);
+  document.getElementById(id).addEventListener('change', tandaiKotor);
+});
+
+/* ---------- Simpan ke GitHub ---------- */
+document.getElementById('btnSimpan').addEventListener('click', function(){
+  var btn = this;
+  kumpulkan();
+  btn.disabled = true;
+  var langkah = [];
+  tampilStatus('biasa', 'Menyimpan perubahan...', langkah);
+  var namaUnggah = Object.keys(state.unggahBaru);
+  var namaHapus = Object.keys(state.hapusBerkas);
+  gh(CONFIG.dataPath, {
+    method: 'PUT',
+    body: JSON.stringify({
+      message: 'WebGampang Organize: perbarui data website',
+      content: b64DariTeks(JSON.stringify(state.data, null, 2)),
+      sha: state.dataSha, branch: CONFIG.branch
+    })
+  }).then(function(res){
+    state.dataSha = res.content.sha;
+    langkah.push('Data website tersimpan.');
+    tampilStatus('biasa', 'Menyimpan perubahan...', langkah);
+    var rantai = Promise.resolve();
+    namaUnggah.forEach(function(nama){
+      rantai = rantai.then(function(){
+        var isi = { message: 'WebGampang Organize: unggah foto ' + nama, content: b64DariTeks(state.unggahBaru[nama]), branch: CONFIG.branch };
+        if (state.imgSha[nama]) isi.sha = state.imgSha[nama];
+        return gh(CONFIG.imagesDir + '/' + nama, { method: 'PUT', body: JSON.stringify(isi) }).then(function(r2){
+          state.imgSha[nama] = r2.content.sha;
+          delete state.unggahBaru[nama];
+          delete state.imgUri[nama];
+          langkah.push('Foto ' + nama + ' terunggah.');
+          tampilStatus('biasa', 'Menyimpan perubahan...', langkah);
+        });
+      });
+    });
+    namaHapus.forEach(function(nama){
+      rantai = rantai.then(function(){
+        return gh(CONFIG.imagesDir + '/' + nama, {
+          method: 'DELETE',
+          body: JSON.stringify({ message: 'WebGampang Organize: hapus foto ' + nama, sha: state.imgSha[nama], branch: CONFIG.branch })
+        }).then(function(){
+          delete state.imgSha[nama];
+          delete state.hapusBerkas[nama];
+          langkah.push('Foto lama ' + nama + ' terhapus.');
+          tampilStatus('biasa', 'Menyimpan perubahan...', langkah);
+        });
+      });
+    });
+    return rantai;
+  }).then(function(){
+    bersihKotor();
+    tampilStatus('sukses', 'Selesai. Perubahan tampil di website dalam waktu sekitar 1 menit.', langkah);
+  }).catch(function(err){
+    tampilStatus('gagal', 'Belum tersimpan. ' + pesanGagal(err), langkah);
+  }).then(function(){
+    btn.disabled = false;
+  });
+});
+document.getElementById('btnMuatUlang').addEventListener('click', function(){
+  var btn = this;
+  btn.disabled = true;
+  muatData().then(function(){
+    tampilStatus('sukses', 'Data terbaru sudah dimuat dari server.', []);
+  }).catch(function(err){
+    tampilStatus('gagal', 'Gagal memuat ulang. ' + pesanGagal(err), []);
+  }).then(function(){ btn.disabled = false; });
+});
+
+/* ---------- Masuk dan keluar ---------- */
+function bukaAplikasi(){
+  document.getElementById('viewLogin').classList.add('tersembunyi');
+  document.getElementById('viewApp').classList.remove('tersembunyi');
+  document.getElementById('simpanBar').classList.remove('tersembunyi');
+  document.getElementById('btnKeluar').classList.remove('tersembunyi');
+  muatData().catch(function(err){
+    tampilStatus('gagal', 'Gagal memuat data. ' + pesanGagal(err), []);
+  });
+}
+document.getElementById('btnMasuk').addEventListener('click', function(){
+  var v = document.getElementById('inpToken').value.trim();
+  var errBox = document.getElementById('loginError');
+  if (!v){ errBox.textContent = 'Token masih kosong. Tempelkan token dari tim WebGampang dulu ya.'; errBox.style.display = 'block'; return; }
+  localStorage.setItem(KUNCI_TOKEN, v);
+  errBox.style.display = 'none';
+  this.disabled = true;
+  var btn = this;
+  gh(CONFIG.dataPath + '?ref=' + CONFIG.branch).then(function(){
+    btn.disabled = false;
+    bukaAplikasi();
+  }).catch(function(err){
+    btn.disabled = false;
+    localStorage.removeItem(KUNCI_TOKEN);
+    errBox.textContent = pesanGagal(err);
+    errBox.style.display = 'block';
+  });
+});
+document.getElementById('btnKeluar').addEventListener('click', function(){
+  if (!confirm('Keluar dan hapus token dari perangkat ini? Anda perlu memasukkan token lagi untuk masuk.')) return;
+  localStorage.removeItem(KUNCI_TOKEN);
+  location.reload();
+});
+if (token()) bukaAplikasi();
+</script>
+</body>
+</html>
