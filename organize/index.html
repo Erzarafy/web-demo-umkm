@@ -82,12 +82,16 @@
 <div class="login-wrap" id="viewLogin">
   <div class="kartu">
     <h2>Masuk dulu ya</h2>
-    <p class="ket">Tempelkan token akses GitHub khusus website Anda di bawah ini. Token ini diberikan oleh tim WebGampang.</p>
-    <label for="inpToken">Token akses</label>
-    <input type="password" id="inpToken" placeholder="github_pat_..." autocomplete="off">
-    <p class="kecil">Token hanya tersimpan di perangkat ini (HP atau komputer yang sedang Anda pakai), tidak dikirim ke mana pun selain ke GitHub saat Anda menyimpan perubahan. Bila berganti perangkat, token perlu dimasukkan lagi.</p>
-    <div class="peringatan" id="loginError"></div>
-    <button class="btn btn-hijau" id="btnMasuk" type="button" style="width:100%">Masuk dan Muat Data</button>
+    <p class="ket">Masuk dengan nama pengguna dan kata sandi yang diberikan oleh tim WebGampang.</p>
+    <form id="formLogin">
+      <label for="inpUsername">Nama pengguna</label>
+      <input type="text" id="inpUsername" placeholder="Contoh: sushinika" autocomplete="username" autocapitalize="none">
+      <label for="inpPassword">Kata sandi</label>
+      <input type="password" id="inpPassword" placeholder="Kata sandi Anda" autocomplete="current-password">
+      <p class="kecil">Sesi masuk berlaku sekitar 1 jam di perangkat ini. Bila sesi berakhir, Anda cukup masuk lagi dengan nama pengguna dan kata sandi yang sama.</p>
+      <div class="peringatan" id="loginError"></div>
+      <button class="btn btn-hijau" id="btnMasuk" type="submit" style="width:100%">Masuk dan Muat Data</button>
+    </form>
   </div>
 </div>
 
@@ -223,9 +227,13 @@ var CONFIG = {
   repo: 'web-demo-umkm',
   branch: 'main',
   dataPath: 'sushi-nika-organize/data.json',
-  imagesDir: 'sushi-nika-organize/images'
+  imagesDir: 'sushi-nika-organize/images',
+  // PENTING, WAJIB DIGANTI: isi WORKER_URL dengan alamat Cloudflare Worker
+  // WebGampang Organize setelah Worker dipasang (lihat folder organize-worker).
+  // Selama nilainya masih alamat contoh di bawah ini, login belum bisa dipakai.
+  WORKER_URL: 'https://webgampang-organize-auth.muhammaderza09.workers.dev'
 };
-var KUNCI_TOKEN = 'wgorg_token';
+var KUNCI_SESI = 'wgorg_session';
 var state = {
   data: null, dataSha: null,
   imgSha: {},          // nama berkas -> sha di GitHub
@@ -237,7 +245,34 @@ var state = {
   fotoGaleriSementara: null
 };
 
-function token(){ return localStorage.getItem(KUNCI_TOKEN) || ''; }
+function ambilSesi(){
+  try { return JSON.parse(localStorage.getItem(KUNCI_SESI) || 'null'); } catch (e) { return null; }
+}
+function sesiBerlaku(){
+  var s = ambilSesi();
+  if (!s || !s.token || !s.expires_at) return false;
+  return (new Date(s.expires_at).getTime() - Date.now()) > 30000;
+}
+function token(){
+  var s = ambilSesi();
+  return (s && s.token) ? s.token : '';
+}
+function simpanSesi(tok, exp){
+  localStorage.setItem(KUNCI_SESI, JSON.stringify({ token: tok, expires_at: exp }));
+}
+function hapusSesi(){
+  localStorage.removeItem(KUNCI_SESI);
+}
+function sesiHabis(pesan){
+  hapusSesi();
+  document.getElementById('viewApp').classList.add('tersembunyi');
+  document.getElementById('simpanBar').classList.add('tersembunyi');
+  document.getElementById('btnKeluar').classList.add('tersembunyi');
+  document.getElementById('viewLogin').classList.remove('tersembunyi');
+  var errBox = document.getElementById('loginError');
+  errBox.textContent = pesan || 'Sesi berakhir, silakan masuk lagi';
+  errBox.style.display = 'block';
+}
 function apiUrl(path){ return 'https://api.github.com/repos/' + CONFIG.owner + '/' + CONFIG.repo + '/contents/' + path; }
 function b64DariTeks(teks){
   var bytes = new TextEncoder().encode(teks);
@@ -263,6 +298,7 @@ function gh(path, opsi){
   };
   if (opsi.body) opsi.headers['Content-Type'] = 'application/json';
   return fetch(apiUrl(path), opsi).then(function(r){
+    if (r.status === 401) sesiHabis();
     return r.json().catch(function(){ return {}; }).then(function(j){
       if (!r.ok){ var e = new Error('HTTP ' + r.status); e.status = r.status; e.body = j; throw e; }
       return j;
@@ -270,7 +306,8 @@ function gh(path, opsi){
   });
 }
 function pesanGagal(err){
-  if (err && (err.status === 401 || err.status === 403)) return 'Token tidak dikenal atau tidak punya akses ke repo ini. Periksa kembali token Anda, atau minta token baru ke tim WebGampang.';
+  if (err && err.status === 401) return 'Sesi berakhir, silakan masuk lagi';
+  if (err && err.status === 403) return 'Akses ke data website ditolak. Sampaikan hal ini ke tim WebGampang ya.';
   if (err && (err.status === 409 || err.status === 422)) return 'Data di server sudah berubah lebih dulu. Tekan tombol Muat Ulang Data, periksa isinya, lalu simpan lagi.';
   if (err && err.status === 404) return 'Berkas data tidak ditemukan di repo. Sampaikan hal ini ke tim WebGampang.';
   return 'Terjadi gangguan saat menghubungi GitHub. Periksa koneksi internet lalu coba lagi.';
@@ -639,33 +676,64 @@ function bukaAplikasi(){
   document.getElementById('simpanBar').classList.remove('tersembunyi');
   document.getElementById('btnKeluar').classList.remove('tersembunyi');
   muatData().catch(function(err){
+    if (err && err.status === 401) return; // sudah kembali ke layar masuk lewat sesiHabis
     tampilStatus('gagal', 'Gagal memuat data. ' + pesanGagal(err), []);
   });
 }
-document.getElementById('btnMasuk').addEventListener('click', function(){
-  var v = document.getElementById('inpToken').value.trim();
+document.getElementById('formLogin').addEventListener('submit', function(e){
+  e.preventDefault();
   var errBox = document.getElementById('loginError');
-  if (!v){ errBox.textContent = 'Token masih kosong. Tempelkan token dari tim WebGampang dulu ya.'; errBox.style.display = 'block'; return; }
-  localStorage.setItem(KUNCI_TOKEN, v);
+  var username = document.getElementById('inpUsername').value.trim();
+  var password = document.getElementById('inpPassword').value;
+  if (!username || !password){
+    errBox.textContent = 'Nama pengguna dan kata sandi wajib diisi dulu ya.';
+    errBox.style.display = 'block';
+    return;
+  }
+  if (CONFIG.WORKER_URL.indexOf('GANTI-DENGAN') !== -1){
+    errBox.textContent = 'Editor belum terhubung ke server masuk. Sampaikan hal ini ke tim WebGampang ya.';
+    errBox.style.display = 'block';
+    return;
+  }
+  var btn = document.getElementById('btnMasuk');
+  btn.disabled = true;
   errBox.style.display = 'none';
-  this.disabled = true;
-  var btn = this;
-  gh(CONFIG.dataPath + '?ref=' + CONFIG.branch).then(function(){
+  fetch(CONFIG.WORKER_URL.replace(/\/+$/, '') + '/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: username, password: password })
+  }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(j){
+      if (!r.ok){ var er = new Error('HTTP ' + r.status); er.status = r.status; er.body = j; throw er; }
+      return j;
+    });
+  }).then(function(j){
     btn.disabled = false;
+    if (!j.token){
+      errBox.textContent = 'Balasan server masuk tidak lengkap. Coba lagi ya.';
+      errBox.style.display = 'block';
+      return;
+    }
+    simpanSesi(j.token, j.expires_at);
+    document.getElementById('inpPassword').value = '';
     bukaAplikasi();
   }).catch(function(err){
     btn.disabled = false;
-    localStorage.removeItem(KUNCI_TOKEN);
-    errBox.textContent = pesanGagal(err);
+    errBox.textContent = (err && err.body && err.body.error) ? err.body.error : 'Belum bisa masuk. Periksa koneksi internet lalu coba lagi ya.';
     errBox.style.display = 'block';
   });
 });
 document.getElementById('btnKeluar').addEventListener('click', function(){
-  if (!confirm('Keluar dan hapus token dari perangkat ini? Anda perlu memasukkan token lagi untuk masuk.')) return;
-  localStorage.removeItem(KUNCI_TOKEN);
+  if (!confirm('Keluar dari aplikasi? Anda perlu masuk lagi dengan nama pengguna dan kata sandi untuk membuka editor.')) return;
+  hapusSesi();
   location.reload();
 });
-if (token()) bukaAplikasi();
+localStorage.removeItem('wgorg_token'); // bersihkan sisa cara masuk lama
+if (sesiBerlaku()){
+  bukaAplikasi();
+} else if (ambilSesi()){
+  sesiHabis();
+}
 </script>
 </body>
 </html>
