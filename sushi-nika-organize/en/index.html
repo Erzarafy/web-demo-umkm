@@ -1160,7 +1160,7 @@ document.addEventListener('click', function(ev){
     return 'Rp ' + Number(n || 0).toLocaleString(LANG === 'en' ? 'en-US' : 'id-ID');
   }
   function teks(o){ return (o && (o[LANG] || o.id || o.en)) || ''; }
-  fetch(BASE + 'data.json').then(function(r){ return r.json(); }).then(function(d){
+  fetch(BASE + 'data.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
     window.SNK_WA = d.whatsapp || window.SNK_WA;
     var bar = document.getElementById('announceBar');
     if(bar && d.pengumuman && d.pengumuman.aktif && teks(d.pengumuman)){
