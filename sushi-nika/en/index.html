@@ -26,9 +26,65 @@
   // WebGampang: lacak submit form reservasi Sushi NIKA
   document.addEventListener('submit', function (e) {
     if (e.target && e.target.id === 'resvForm' && typeof gtag === 'function') {
-      gtag('event', 'reservation_form_submit', { page_path: location.pathname });
+      gtag('event', 'reservation_form_submit', { page_path: location.pathname, sumber: (window.snkAmbilSumber ? window.snkAmbilSumber() : '') });
     }
   });
+</script>
+<script>
+  // WebGampang: pelacak sumber pengunjung (sentuhan pertama) untuk reservasi Sushi NIKA.
+  // Sumber dihitung sekali saat pengunjung pertama kali mendarat pada sesi ini: utm_source lebih
+  // dulu, lalu alamat perujuk, terakhir kunjungan langsung. Hasilnya disimpan di sessionStorage
+  // dengan kunci snk_sumber dan tidak ditimpa, supaya sumber asal tetap terbawa walaupun
+  // pengunjung berpindah halaman atau mengganti bahasa sebelum mengirim reservasi.
+  (function () {
+    function rapikan(v) {
+      if (!v) return '';
+      var peta = { instagram: 'Instagram', google: 'Google', tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube', whatsapp: 'WhatsApp' };
+      var k = String(v).toLowerCase();
+      if (peta[k]) return peta[k];
+      return k.charAt(0).toUpperCase() + k.slice(1);
+    }
+    function hitungSumber() {
+      var q = new URLSearchParams(location.search);
+      var u = q.get('utm_source');
+      if (u) {
+        var label = rapikan(u);
+        var m = q.get('utm_medium');
+        if (m) label += ' (' + rapikan(m) + ')';
+        var c = q.get('utm_campaign');
+        if (c) label += ' - ' + rapikan(c);
+        return label;
+      }
+      var r = document.referrer;
+      if (r) {
+        var h = '';
+        try { h = new URL(r).hostname.replace(/^www\./, ''); } catch (e) {}
+        if (h.indexOf('facebook.com') !== -1) return 'Facebook';
+        if (h.indexOf('instagram.com') !== -1) return 'Instagram';
+        if (h.indexOf('google.') !== -1) return 'Google';
+        if (h.indexOf('tiktok.com') !== -1) return 'TikTok';
+        if (h.indexOf('youtube.com') !== -1 || h.indexOf('youtu.be') !== -1) return 'YouTube';
+        if (h) return h;
+      }
+      return 'Direct';
+    }
+    window.snkAmbilSumber = function () {
+      try {
+        var s = sessionStorage.getItem('snk_sumber');
+        if (s) return s;
+        s = hitungSumber();
+        sessionStorage.setItem('snk_sumber', s);
+        return s;
+      } catch (e) {
+        return hitungSumber();
+      }
+    };
+    try {
+      if (!sessionStorage.getItem('snk_sumber')) {
+        sessionStorage.setItem('snk_sumber', hitungSumber());
+      }
+    } catch (e) {}
+  })();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1058,6 +1114,7 @@ document.addEventListener('click', function(ev){
     var vip = document.getElementById('resvVip').checked ? 'Yes' : 'No';
     var kode = 'SNK-' + (function(){ var c='ABCDEFGHJKMNPQRSTUVWXYZ23456789', s=''; for(var k=0;k<6;k++){ s += c[Math.floor(Math.random()*c.length)]; } return s; })();
     var sumber = (function(){
+      if (window.snkAmbilSumber) { return window.snkAmbilSumber(); }
       var u = new URLSearchParams(location.search).get('utm_source');
       if(u){ return u.charAt(0).toUpperCase() + u.slice(1); }
       var r = document.referrer;
