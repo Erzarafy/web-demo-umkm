@@ -242,7 +242,9 @@ var state = {
   hapusBerkas: {},     // nama berkas -> true
   editMenuId: null,    // id item menu yang sedang diubah lewat formulir
   fotoMenuSementara: null, // {berkas, b64} dari pilihan file pada formulir menu
-  fotoGaleriSementara: null
+  fotoGaleriSementara: null,
+  kotor: false,        // ada perubahan sejak data dimuat atau terakhir disimpan
+  formMenuKotor: false // formulir menu diubah tapi belum diterapkan ke daftar
 };
 
 function ambilSesi(){
@@ -325,9 +327,11 @@ function tampilStatus(jenis, judul, langkah){
   box.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 function tandaiKotor(){
+  state.kotor = true;
   document.getElementById('bannerKotor').style.display = 'block';
 }
 function bersihKotor(){
+  state.kotor = false;
   document.getElementById('bannerKotor').style.display = 'none';
 }
 function formatHarga(n){
@@ -455,7 +459,7 @@ function gambarInfo(){
 
 /* ---------- Formulir menu ---------- */
 function resetFormMenu(){
-  state.editMenuId = null; state.fotoMenuSementara = null;
+  state.editMenuId = null; state.fotoMenuSementara = null; state.formMenuKotor = false;
   document.getElementById('formMenu').reset();
   document.getElementById('mPratinjau').style.display = 'none';
   document.getElementById('judulFormMenu').textContent = 'Tambah Hidangan Baru';
@@ -542,6 +546,8 @@ document.getElementById('formMenu').addEventListener('submit', function(e){
   resetFormMenu(); gambarMenu(); tandaiKotor();
 });
 document.getElementById('btnBatalMenu').addEventListener('click', resetFormMenu);
+document.getElementById('formMenu').addEventListener('input', function(){ state.formMenuKotor = true; });
+document.getElementById('formMenu').addEventListener('change', function(){ state.formMenuKotor = true; });
 
 /* ---------- Formulir galeri ---------- */
 document.getElementById('gFoto').addEventListener('change', function(e){
@@ -611,6 +617,16 @@ document.getElementById('btnSimpan').addEventListener('click', function(){
   tampilStatus('biasa', 'Menyimpan perubahan...', langkah);
   var namaUnggah = Object.keys(state.unggahBaru);
   var namaHapus = Object.keys(state.hapusBerkas);
+  if (state.editMenuId || state.formMenuKotor || state.fotoMenuSementara || state.fotoGaleriSementara){
+    tampilStatus('gagal', 'Ada isian formulir yang belum diterapkan. Pada formulir hidangan, tekan tombol Terapkan Perubahan Item atau Tambahkan ke Daftar dulu sampai hasilnya muncul di daftar. Pada formulir galeri, tekan tombol Tambahkan Foto ke Galeri. Setelah itu tekan Simpan Perubahan lagi.', []);
+    btn.disabled = false;
+    return;
+  }
+  if (!state.kotor && namaUnggah.length === 0 && namaHapus.length === 0){
+    tampilStatus('biasa', 'Belum ada perubahan baru sejak terakhir disimpan. Ubah dulu isinya, lalu simpan lagi.', []);
+    btn.disabled = false;
+    return;
+  }
   gh(CONFIG.dataPath, {
     method: 'PUT',
     body: JSON.stringify({
