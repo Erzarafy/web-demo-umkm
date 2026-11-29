@@ -1151,7 +1151,7 @@ document.addEventListener('click', function(ev){
   function ambilFoto(file){
     if(!file) return Promise.resolve('');
     if(imgCache[file]) return imgCache[file];
-    imgCache[file] = fetch(BASE + 'images/' + file).then(function(r){ return r.text(); })
+    imgCache[file] = fetch(BASE + 'images/' + file + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.text(); })
       .then(function(t){ return 'data:image/jpeg;base64,' + t.replace(/\s+/g, ''); })
       .catch(function(){ return ''; });
     return imgCache[file];
