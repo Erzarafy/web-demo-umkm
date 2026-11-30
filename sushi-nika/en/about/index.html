@@ -68,6 +68,48 @@
       }
       return 'Direct';
     }
+    function hitungPrefix() {
+      var q = new URLSearchParams(location.search);
+      var src = (q.get('utm_source') || '').toLowerCase();
+      var med = (q.get('utm_medium') || '').toLowerCase();
+      var iklan = (med === 'ads' || med === 'iklan' || med === 'paid' || med === 'cpc' || med === 'ppc');
+      function dariSumber(s2, ad) {
+        if (s2 === 'instagram') return ad ? 'IGA' : 'IG';
+        if (s2 === 'facebook' || s2 === 'fb') return ad ? 'FBA' : 'FB';
+        if (s2 === 'tiktok') return ad ? 'TTA' : 'TT';
+        if (s2 === 'youtube') return ad ? 'YTA' : 'YT';
+        if (s2 === 'google') return ad ? 'GOA' : 'GO';
+        if (s2 === 'whatsapp') return 'WA';
+        return '';
+      }
+      if (q.get('gclid')) return 'GOA';
+      if (q.get('ttclid')) return 'TTA';
+      if (q.get('fbclid')) return dariSumber(src === 'instagram' ? 'instagram' : 'facebook', true);
+      if (src) { var p = dariSumber(src, iklan); if (p) return p; return 'WB'; }
+      var r = document.referrer;
+      if (r) {
+        var h = '';
+        try { h = new URL(r).hostname.replace(/^www\./, ''); } catch (e) {}
+        if (h.indexOf('instagram.com') !== -1) return 'IG';
+        if (h.indexOf('facebook.com') !== -1) return 'FB';
+        if (h.indexOf('tiktok.com') !== -1) return 'TT';
+        if (h.indexOf('youtube.com') !== -1 || h.indexOf('youtu.be') !== -1) return 'YT';
+        if (h.indexOf('google.') !== -1) return 'GO';
+        if (h) return 'WB';
+      }
+      return 'WB';
+    }
+    window.snkKodeSumber = function () {
+      try {
+        var p = sessionStorage.getItem('snk_prefix');
+        if (p) return p;
+        p = hitungPrefix();
+        sessionStorage.setItem('snk_prefix', p);
+        return p;
+      } catch (e) {
+        return hitungPrefix();
+      }
+    };
     window.snkAmbilSumber = function () {
       try {
         var s = sessionStorage.getItem('snk_sumber');
@@ -82,6 +124,9 @@
     try {
       if (!sessionStorage.getItem('snk_sumber')) {
         sessionStorage.setItem('snk_sumber', hitungSumber());
+      }
+      if (!sessionStorage.getItem('snk_prefix')) {
+        sessionStorage.setItem('snk_prefix', hitungPrefix());
       }
     } catch (e) {}
   })();
