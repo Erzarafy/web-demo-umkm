@@ -3,135 +3,230 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Edit Kartu Ucapan | WebGampang</title>
+<title>Editor Kartu Ucapan | WebGampang</title>
 <meta name="robots" content="noindex, nofollow">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background: #f6f8f7; color: #1c2b26; padding: 20px 14px 48px; }
-  .wrap { max-width: 560px; margin: 0 auto; }
-  h1 { font-size: 22px; margin-bottom: 6px; }
-  .sub { color: #5a6b64; font-size: 14px; line-height: 1.55; margin-bottom: 18px; }
-  .card { background: #fff; border: 1px solid #e2eae6; border-radius: 14px; padding: 18px; margin-bottom: 14px; }
-  .card h2 { font-size: 15px; margin-bottom: 12px; color: #0d7a4a; }
-  label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 5px; }
-  label:first-of-type { margin-top: 0; }
-  input, textarea { width: 100%; border: 1px solid #cbd8d2; border-radius: 9px; padding: 10px 12px; font: inherit; font-size: 14px; background: #fbfcfc; }
-  textarea { min-height: 74px; resize: vertical; line-height: 1.5; }
-  input:focus, textarea:focus { outline: 2px solid #2fe07a; border-color: transparent; }
-  .btn { display: inline-block; border: 0; cursor: pointer; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 700; font-size: 14px; text-decoration: none; text-align: center; }
-  .btn-green { background: #12b76a; color: #fff; }
+  html, body { height: 100%; }
+  body { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background: #f0f0ee; color: #1c2b26; overflow: hidden; }
+  button { font: inherit; cursor: pointer; }
+
+  /* ===== Top bar ===== */
+  .topbar { height: 56px; background: #fff; border-bottom: 1px solid #e3e3e0; display: flex; align-items: center; gap: 12px; padding: 0 14px; position: relative; z-index: 5; }
+  .brand { font-weight: 800; font-size: 15px; white-space: nowrap; }
+  .brand span { color: #12b76a; }
+  .docname { color: #5a6b64; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar .spacer { flex: 1; }
+  .dirty { font-size: 12.5px; color: #b97f00; white-space: nowrap; display: none; }
+  .dirty.on { display: block; }
+  .btn { border: 0; border-radius: 9px; padding: 9px 16px; font-weight: 700; font-size: 13.5px; text-decoration: none; display: inline-block; }
+  .btn-save { background: #12b76a; color: #fff; }
+  .btn-save:disabled { background: #9fd8bb; cursor: wait; }
   .btn-ghost { background: #eef4f1; color: #1c2b26; }
-  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-  .status { border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.55; margin-bottom: 14px; display: none; }
-  .status.err { background: #fdecec; color: #8c2323; display: block; }
-  .status.ok { background: #e7f8ee; color: #0d6e42; display: block; }
-  .hint { font-size: 12.5px; color: #5a6b64; line-height: 1.55; margin-top: 10px; }
-  .hidden { display: none; }
+
+  /* ===== Layout ===== */
+  .main { display: flex; height: calc(100% - 56px); }
+  .rail { width: 74px; background: #fff; border-right: 1px solid #e3e3e0; display: flex; flex-direction: column; align-items: stretch; padding: 8px 6px; gap: 4px; }
+  .rail button { background: none; border: 0; border-radius: 10px; padding: 9px 2px 7px; font-size: 10.5px; color: #44554d; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .rail button svg { width: 21px; height: 21px; }
+  .rail button.active { background: #e7f8ee; color: #0d7a4a; }
+  .panel { width: 322px; background: #fff; border-right: 1px solid #e3e3e0; overflow-y: auto; padding: 18px; flex-shrink: 0; }
+  .panel h2 { font-size: 15px; margin-bottom: 4px; }
+  .panel .desc { font-size: 12.5px; color: #5a6b64; line-height: 1.5; margin-bottom: 8px; }
+  .panel section { display: none; }
+  .panel section.active { display: block; }
+  label { display: block; font-size: 12.5px; font-weight: 600; margin: 13px 0 5px; }
+  input, textarea { width: 100%; border: 1px solid #cbd8d2; border-radius: 9px; padding: 9px 11px; font: inherit; font-size: 13.5px; background: #fbfcfc; }
+  textarea { min-height: 68px; resize: vertical; line-height: 1.5; }
+  input:focus, textarea:focus { outline: 2px solid #2fe07a; border-color: transparent; }
+
+  /* ===== Canvas ===== */
+  .canvas { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .canvas-tools { height: 42px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .canvas-tools button { border: 1px solid #d8d8d4; background: #fff; border-radius: 8px; padding: 5px 12px; font-size: 12.5px; }
+  .canvas-tools button.active { background: #1c2b26; color: #fff; border-color: #1c2b26; }
+  .canvas-tools .lbl { font-size: 12.5px; color: #5a6b64; }
+  .stage { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 6px 0 18px; }
+  .phone { width: 390px; height: 780px; background: #111; border-radius: 40px; padding: 10px; box-shadow: 0 18px 50px rgba(20, 30, 25, .28); transform-origin: center center; flex-shrink: 0; }
+  .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 31px; background: #fff; display: block; }
+
+  /* ===== Status & gate ===== */
+  .banner { display: none; padding: 11px 16px; font-size: 13.5px; line-height: 1.5; }
+  .banner.err { display: block; background: #fdecec; color: #8c2323; }
+  .banner.ok { display: block; background: #e7f8ee; color: #0d6e42; }
+  .banner.busy { display: block; background: #fff6df; color: #7a5b00; }
+  .gate { max-width: 520px; margin: 60px auto; background: #fff; border-radius: 16px; padding: 26px; box-shadow: 0 10px 34px rgba(20,30,25,.10); }
+  .gate h1 { font-size: 20px; margin-bottom: 8px; }
+  .gate p { font-size: 14px; color: #44554d; line-height: 1.6; }
+  .hidden { display: none !important; }
+  .mobile-tabs { display: none; }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .main { flex-direction: column; height: auto; }
+    .mobile-tabs { display: flex; gap: 8px; padding: 10px 12px 0; }
+    .mobile-tabs button { flex: 1; border: 1px solid #d8d8d4; background: #fff; border-radius: 9px; padding: 9px; font-weight: 700; font-size: 13.5px; }
+    .mobile-tabs button.active { background: #1c2b26; color: #fff; }
+    .rail { flex-direction: row; width: 100%; border-right: 0; border-bottom: 1px solid #e3e3e0; overflow-x: auto; }
+    .rail button { flex: 1; }
+    .panel { width: 100%; border-right: 0; overflow: visible; }
+    .canvas { min-height: 70vh; }
+    .stage { padding: 10px 0 24px; }
+    .view-edit .canvas { display: none; }
+    .view-preview .panel, .view-preview .rail { display: none; }
+    .dirty { display: none !important; }
+    .docname { display: none; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Edit Kartu Ucapanmu</h1>
-  <p class="sub">Halaman ini hanya bisa dibuka lewat tautan rahasia yang kamu terima setelah pembayaran. Simpan tautannya baik-baik, jangan dibagikan ke orang lain.</p>
 
-  <div class="status" id="status"></div>
+<div class="gate" id="gate">
+  <h1>Editor Kartu Ucapan</h1>
+  <p id="gateMsg">Memeriksa tautan editmu...</p>
+</div>
 
-  <form id="form" class="hidden">
-    <div class="card">
-      <h2>Nama dan sampul</h2>
-      <label for="f-penerima">Nama penerima</label>
-      <input id="f-penerima" data-key="penerima" type="text" maxlength="40">
-      <label for="f-panggilan">Nama panggilan penerima</label>
-      <input id="f-panggilan" data-key="panggilan" type="text" maxlength="24">
-      <label for="f-pengirim">Nama pengirim (kamu)</label>
-      <input id="f-pengirim" data-key="pengirim" type="text" maxlength="40">
-      <label for="f-teksCover">Teks di sampul, di bawah nama penerima</label>
-      <textarea id="f-teksCover" data-key="teksCover" maxlength="220"></textarea>
+<div id="app" class="hidden">
+  <div class="topbar">
+    <div class="brand">Web<span>Gampang</span></div>
+    <div class="docname" id="docName">Kartu ucapan</div>
+    <div class="spacer"></div>
+    <div class="dirty" id="dirty">Ada perubahan belum disimpan</div>
+    <a class="btn btn-ghost" id="btnOpen" href="#" target="_blank" rel="noopener">Lihat kartu</a>
+    <button class="btn btn-save" id="btnSave" type="button">Simpan Perubahan</button>
+  </div>
+  <div class="banner" id="banner"></div>
+
+  <div class="mobile-tabs">
+    <button type="button" id="tabEdit" class="active">Edit</button>
+    <button type="button" id="tabPreview">Pratinjau</button>
+  </div>
+
+  <div class="main view-edit" id="mainRow">
+    <nav class="rail" id="rail">
+      <button type="button" data-sec="sampul" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg>Sampul</button>
+      <button type="button" data-sec="surat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Surat</button>
+      <button type="button" data-sec="doa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.3-9-9c-1.2-3 .8-6 3.7-6C9 5 11 7 12 9c1-2 3-4 5.3-4C20.2 5 22.2 8 21 11c-2 4.7-9 9-9 9z"/></svg>Doa</button>
+      <button type="button" data-sec="kue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21h16M5 21v-6h14v6M5 15c2 1.5 4-1 7 0s5-1.5 7 0M12 11V8M12 5.5a1.3 1.3 0 1 0 0 .01"/></svg>Kue</button>
+      <button type="button" data-sec="penutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg>Penutup</button>
+      <button type="button" data-sec="wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2.5-1-1 .5c-.7-.4-1.1-1-1.5-1.7l.5-1L9.5 6.5 9 9.5z" fill="currentColor" stroke="none"/></svg>WhatsApp</button>
+    </nav>
+
+    <div class="panel" id="panel">
+      <section data-sec="sampul" class="active">
+        <h2>Sampul</h2>
+        <p class="desc">Bagian pertama yang dilihat penerima saat kartu dibuka.</p>
+        <label>Nama penerima</label>
+        <input data-key="penerima" type="text" maxlength="40">
+        <label>Nama panggilan penerima</label>
+        <input data-key="panggilan" type="text" maxlength="24">
+        <label>Nama pengirim (kamu)</label>
+        <input data-key="pengirim" type="text" maxlength="40">
+        <label>Teks di bawah nama penerima</label>
+        <textarea data-key="teksCover" maxlength="220"></textarea>
+      </section>
+
+      <section data-sec="surat">
+        <h2>Surat ucapan</h2>
+        <p class="desc">Surat utama di dalam kartu, tiga paragraf.</p>
+        <label>Label kecil di atas judul</label>
+        <input data-key="kickerUcapan" type="text" maxlength="60">
+        <label>Judul surat</label>
+        <input data-key="judulUcapan" type="text" maxlength="80">
+        <label>Kalimat pendek di bawah judul</label>
+        <textarea data-key="subUcapan" maxlength="220"></textarea>
+        <label>Paragraf 1</label>
+        <textarea data-list="surat" data-idx="0" maxlength="600"></textarea>
+        <label>Paragraf 2</label>
+        <textarea data-list="surat" data-idx="1" maxlength="600"></textarea>
+        <label>Paragraf 3</label>
+        <textarea data-list="surat" data-idx="2" maxlength="600"></textarea>
+      </section>
+
+      <section data-sec="doa">
+        <h2>Tiga kartu doa</h2>
+        <p class="desc">Kartu yang bisa diketuk penerima untuk dibalik dan dibaca isinya.</p>
+        <label>Doa 1, judul</label>
+        <input data-doa="0" data-part="judul" type="text" maxlength="40">
+        <label>Doa 1, isi</label>
+        <textarea data-doa="0" data-part="isi" maxlength="500"></textarea>
+        <label>Doa 2, judul</label>
+        <input data-doa="1" data-part="judul" type="text" maxlength="40">
+        <label>Doa 2, isi</label>
+        <textarea data-doa="1" data-part="isi" maxlength="500"></textarea>
+        <label>Doa 3, judul</label>
+        <input data-doa="2" data-part="judul" type="text" maxlength="40">
+        <label>Doa 3, isi</label>
+        <textarea data-doa="2" data-part="isi" maxlength="500"></textarea>
+      </section>
+
+      <section data-sec="kue">
+        <h2>Kue dan lilin</h2>
+        <p class="desc">Bagian kue dengan lilin yang bisa ditiup penerima.</p>
+        <label>Judul bagian kue</label>
+        <input data-key="judulKue" type="text" maxlength="80">
+        <label>Kalimat pendek di bawah judul</label>
+        <textarea data-key="subKue" maxlength="220"></textarea>
+        <label>Teks setelah semua lilin padam</label>
+        <input data-key="teksWish" type="text" maxlength="120">
+      </section>
+
+      <section data-sec="penutup">
+        <h2>Penutup</h2>
+        <p class="desc">Bagian terakhir kartu sebelum tombol balas.</p>
+        <label>Label kecil penutup</label>
+        <input data-key="kickerPenutup" type="text" maxlength="60">
+        <label>Judul penutup</label>
+        <input data-key="judulPenutup" type="text" maxlength="80">
+        <label>Paragraf 1</label>
+        <textarea data-list="penutup" data-idx="0" maxlength="500"></textarea>
+        <label>Paragraf 2</label>
+        <textarea data-list="penutup" data-idx="1" maxlength="300"></textarea>
+        <label>Teks tanda tangan besar</label>
+        <input data-key="teksLove" type="text" maxlength="60">
+      </section>
+
+      <section data-sec="wa">
+        <h2>Tombol balas WhatsApp</h2>
+        <p class="desc">Di akhir kartu ada tombol supaya penerima bisa membalas ucapan langsung ke WhatsApp kamu.</p>
+        <label>Nomor WhatsApp kamu (format 628xx)</label>
+        <input data-key="waPengirim" type="text" maxlength="20" inputmode="numeric">
+        <label>Isi pesan balas dari penerima</label>
+        <textarea data-key="pesanBalas" maxlength="300"></textarea>
+      </section>
     </div>
 
-    <div class="card">
-      <h2>Surat ucapan</h2>
-      <label for="f-kickerUcapan">Label kecil di atas judul surat</label>
-      <input id="f-kickerUcapan" data-key="kickerUcapan" type="text" maxlength="60">
-      <label for="f-judulUcapan">Judul surat</label>
-      <input id="f-judulUcapan" data-key="judulUcapan" type="text" maxlength="80">
-      <label for="f-subUcapan">Kalimat pendek di bawah judul</label>
-      <textarea id="f-subUcapan" data-key="subUcapan" maxlength="220"></textarea>
-      <label for="f-surat0">Isi surat, paragraf 1</label>
-      <textarea id="f-surat0" data-list="surat" data-idx="0" maxlength="600"></textarea>
-      <label for="f-surat1">Isi surat, paragraf 2</label>
-      <textarea id="f-surat1" data-list="surat" data-idx="1" maxlength="600"></textarea>
-      <label for="f-surat2">Isi surat, paragraf 3</label>
-      <textarea id="f-surat2" data-list="surat" data-idx="2" maxlength="600"></textarea>
-    </div>
-
-    <div class="card">
-      <h2>Tiga kartu doa</h2>
-      <label for="f-doa0j">Doa 1, judul</label>
-      <input id="f-doa0j" data-doa="0" data-part="judul" type="text" maxlength="40">
-      <label for="f-doa0i">Doa 1, isi</label>
-      <textarea id="f-doa0i" data-doa="0" data-part="isi" maxlength="500"></textarea>
-      <label for="f-doa1j">Doa 2, judul</label>
-      <input id="f-doa1j" data-doa="1" data-part="judul" type="text" maxlength="40">
-      <label for="f-doa1i">Doa 2, isi</label>
-      <textarea id="f-doa1i" data-doa="1" data-part="isi" maxlength="500"></textarea>
-      <label for="f-doa2j">Doa 3, judul</label>
-      <input id="f-doa2j" data-doa="2" data-part="judul" type="text" maxlength="40">
-      <label for="f-doa2i">Doa 3, isi</label>
-      <textarea id="f-doa2i" data-doa="2" data-part="isi" maxlength="500"></textarea>
-    </div>
-
-    <div class="card">
-      <h2>Kue dan penutup</h2>
-      <label for="f-judulKue">Judul bagian kue</label>
-      <input id="f-judulKue" data-key="judulKue" type="text" maxlength="80">
-      <label for="f-subKue">Kalimat pendek di bawah judul kue</label>
-      <textarea id="f-subKue" data-key="subKue" maxlength="220"></textarea>
-      <label for="f-teksWish">Teks setelah semua lilin padam</label>
-      <input id="f-teksWish" data-key="teksWish" type="text" maxlength="120">
-      <label for="f-kickerPenutup">Label kecil penutup</label>
-      <input id="f-kickerPenutup" data-key="kickerPenutup" type="text" maxlength="60">
-      <label for="f-judulPenutup">Judul penutup</label>
-      <input id="f-judulPenutup" data-key="judulPenutup" type="text" maxlength="80">
-      <label for="f-penutup0">Penutup, paragraf 1</label>
-      <textarea id="f-penutup0" data-list="penutup" data-idx="0" maxlength="500"></textarea>
-      <label for="f-penutup1">Penutup, paragraf 2</label>
-      <textarea id="f-penutup1" data-list="penutup" data-idx="1" maxlength="300"></textarea>
-      <label for="f-teksLove">Teks tanda tangan besar di akhir</label>
-      <input id="f-teksLove" data-key="teksLove" type="text" maxlength="60">
-    </div>
-
-    <div class="card">
-      <h2>Tombol balas WhatsApp</h2>
-      <label for="f-waPengirim">Nomor WhatsApp kamu (format 628xx)</label>
-      <input id="f-waPengirim" data-key="waPengirim" type="text" maxlength="20" inputmode="numeric">
-      <label for="f-pesanBalas">Isi pesan balas dari penerima</label>
-      <textarea id="f-pesanBalas" data-key="pesanBalas" maxlength="300"></textarea>
-      <p class="hint">Tombol ini ada di akhir kartu, supaya penerima bisa membalas ucapan langsung ke WhatsApp kamu.</p>
-    </div>
-
-    <div class="card">
-      <h2>Simpan perubahan</h2>
-      <div class="row">
-        <button type="button" class="btn btn-green" id="btnDownload">Unduh data kartu (data.json)</button>
-        <a class="btn btn-ghost" id="btnPreview" href="#" target="_blank" rel="noopener">Lihat kartu saya</a>
+    <div class="canvas">
+      <div class="canvas-tools">
+        <span class="lbl">Pratinjau langsung</span>
+        <button type="button" data-zoom="0.62">62%</button>
+        <button type="button" data-zoom="0.8">80%</button>
+        <button type="button" data-zoom="1" class="active">100%</button>
       </div>
-      <p class="hint">Setelah mengunduh, kirim berkas data.json itu ke WhatsApp WebGampang sebagai dokumen, dan perubahanmu akan diterbitkan. Simpan juga berkasnya sebagai cadangan.</p>
+      <div class="stage">
+        <div class="phone" id="phone">
+          <iframe id="preview" title="Pratinjau kartu"></iframe>
+        </div>
+      </div>
     </div>
-  </form>
+  </div>
 </div>
 
 <script>
 (function () {
-  var status = document.getElementById('status');
-  var form = document.getElementById('form');
+  var WORKER = 'https://webgampang-kartu.muhammaderza09.workers.dev';
   var params = new URLSearchParams(location.search);
   var slug = params.get('s') || '';
   var token = params.get('t') || '';
+  var gate = document.getElementById('gate');
+  var gateMsg = document.getElementById('gateMsg');
+  var app = document.getElementById('app');
+  var banner = document.getElementById('banner');
   var data = null;
+  var isDirty = false;
 
-  function fail(msg) { status.className = 'status err'; status.textContent = msg; }
-  function ok(msg) { status.className = 'status ok'; status.textContent = msg; }
+  function showBanner(kind, msg) { banner.className = 'banner ' + kind; banner.textContent = msg; }
+  function hideBanner() { banner.className = 'banner'; banner.textContent = ''; }
 
   async function sha256(text) {
     var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -172,37 +267,119 @@
     return d;
   }
 
+  var frame = document.getElementById('preview');
+  var kirimTimer = null;
+  function kirimPreview() {
+    if (!frame.contentWindow || !data) return;
+    frame.contentWindow.postMessage({ type: 'wg-preview', data: collect() }, '*');
+  }
+  function jadwalPreview() {
+    clearTimeout(kirimTimer);
+    kirimTimer = setTimeout(kirimPreview, 120);
+  }
+  frame.addEventListener('load', function () { setTimeout(kirimPreview, 350); });
+
+  document.getElementById('panel').addEventListener('input', function () {
+    isDirty = true;
+    document.getElementById('dirty').classList.add('on');
+    jadwalPreview();
+  });
+
+  // Rail sections
+  document.querySelectorAll('#rail button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#rail button').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var sec = btn.getAttribute('data-sec');
+      document.querySelectorAll('.panel section').forEach(function (s) {
+        s.classList.toggle('active', s.getAttribute('data-sec') === sec);
+      });
+    });
+  });
+
+  // Zoom
+  var phone = document.getElementById('phone');
+  function setZoom(z) {
+    document.querySelectorAll('[data-zoom]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-zoom') === String(z));
+    });
+    phone.style.transform = 'scale(' + z + ')';
+  }
+  document.querySelectorAll('[data-zoom]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setZoom(btn.getAttribute('data-zoom')); });
+  });
+  function fitZoom() {
+    if (window.innerWidth <= 900) { phone.style.transform = ''; return; }
+    var stage = document.querySelector('.stage');
+    var ruang = stage.clientHeight - 26;
+    if (ruang < 800) setZoom(ruang >= 640 ? 0.8 : 0.62);
+  }
+  window.addEventListener('resize', fitZoom);
+
+  // Mobile tabs
+  var mainRow = document.getElementById('mainRow');
+  var tabEdit = document.getElementById('tabEdit');
+  var tabPreview = document.getElementById('tabPreview');
+  function setView(v) {
+    mainRow.classList.toggle('view-edit', v === 'edit');
+    mainRow.classList.toggle('view-preview', v === 'preview');
+    tabEdit.classList.toggle('active', v === 'edit');
+    tabPreview.classList.toggle('active', v === 'preview');
+    if (v === 'preview') setTimeout(kirimPreview, 200);
+  }
+  tabEdit.addEventListener('click', function () { setView('edit'); });
+  tabPreview.addEventListener('click', function () { setView('preview'); });
+
+  // Simpan otomatis
+  var btnSave = document.getElementById('btnSave');
+  btnSave.addEventListener('click', async function () {
+    btnSave.disabled = true;
+    btnSave.textContent = 'Menyimpan...';
+    showBanner('busy', 'Sedang menyimpan perubahanmu...');
+    try {
+      var res = await fetch(WORKER + '/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: slug, token: token, data: collect() })
+      });
+      var j = await res.json().catch(function () { return {}; });
+      if (res.ok && j.ok) {
+        isDirty = false;
+        document.getElementById('dirty').classList.remove('on');
+        showBanner('ok', j.pesan || 'Perubahan tersimpan. Kartu akan berubah dalam 1 sampai 2 menit.');
+      } else {
+        showBanner('err', j.error || 'Gagal menyimpan. Coba lagi sebentar lagi.');
+      }
+    } catch (e) {
+      showBanner('err', 'Tidak bisa terhubung ke penyimpanan. Periksa koneksimu lalu coba lagi.');
+    }
+    btnSave.disabled = false;
+    btnSave.textContent = 'Simpan Perubahan';
+  });
+
   async function init() {
-    if (!slug || !token) { fail('Tautan edit tidak lengkap. Pakai tautan persis seperti yang kamu terima setelah pembayaran.'); return; }
+    if (!slug || !token) { gateMsg.textContent = 'Tautan edit tidak lengkap. Pakai tautan persis seperti yang kamu terima setelah pembayaran.'; return; }
     var reg;
     try {
       var r = await fetch('../kartu-registry.json?t=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) throw new Error('registry');
       reg = await r.json();
-    } catch (e) { fail('Daftar pesanan tidak bisa dimuat. Coba lagi sebentar lagi.'); return; }
+    } catch (e) { gateMsg.textContent = 'Daftar pesanan tidak bisa dimuat. Coba lagi sebentar lagi.'; return; }
     var hash = await sha256(token);
-    if (!reg[slug] || reg[slug] !== hash) { fail('Tautan edit tidak dikenal untuk kartu ini. Periksa lagi tautanmu, atau hubungi WebGampang bila merasa sudah benar.'); return; }
+    if (!reg[slug] || reg[slug] !== hash) { gateMsg.textContent = 'Tautan edit tidak dikenal untuk kartu ini. Periksa lagi tautanmu, atau hubungi WebGampang bila merasa sudah benar.'; return; }
     try {
       var r2 = await fetch('../kartu/' + slug + '/data.json?t=' + Date.now(), { cache: 'no-store' });
       if (!r2.ok) throw new Error('data');
       data = await r2.json();
-    } catch (e) { fail('Data kartu tidak bisa dimuat. Hubungi WebGampang untuk dibantu.'); return; }
+    } catch (e) { gateMsg.textContent = 'Data kartu tidak bisa dimuat. Hubungi WebGampang untuk dibantu.'; return; }
     fillForm(data);
-    document.getElementById('btnPreview').href = '../kartu/' + slug + '/';
-    form.classList.remove('hidden');
-    ok('Tautan edit terverifikasi. Silakan ubah isi kartumu di bawah ini.');
+    document.getElementById('docName').textContent = 'Kartu untuk ' + (data.penerima || slug);
+    document.getElementById('btnOpen').href = '../kartu/' + slug + '/';
+    frame.src = '../kartu/' + slug + '/';
+    gate.classList.add('hidden');
+    app.classList.remove('hidden');
+    fitZoom();
   }
-
-  document.getElementById('btnDownload').addEventListener('click', function () {
-    var d = collect();
-    var blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'data.json';
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-    ok('Berkas data.json sudah diunduh. Kirim berkas itu ke WhatsApp WebGampang sebagai dokumen agar perubahanmu diterbitkan.');
-  });
 
   init();
 })();
