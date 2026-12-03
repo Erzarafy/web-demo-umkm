@@ -44,7 +44,7 @@
 </script>
 <style>
 :root{
-  --wine:#3d0b1e; --wine-0:var(--wine-0); --wine-2:var(--wine-2); --wine-3:var(--wine-3);
+  --wine:#3d0b1e; --wine-0:#2a0716; --wine-2:#57122c; --wine-3:#7a1e3f;
   --rose:#b03060; --rose-soft:#d4698a; --rose-pale:#f6c6d0;
   --blush:#f9e9eb; --cream:#fdf6ef; --paper:#fffaf4;
   --gold:#c9a227; --gold-soft:#d9b96a;
@@ -627,6 +627,10 @@ document.addEventListener('pointerdown', tryPlayMusic, { once: true });
   function wgApplyData(d) {
     wgSetTema(temaDariUrl || d.tema);
     if (d.penerima) document.title = 'Selamat Ulang Tahun, ' + d.penerima + ' | Kartu dari ' + (d.pengirim || '');
+    var srOnly = document.querySelector('.sr-only');
+    if (srOnly && d.penerima) srOnly.textContent = 'Kartu ulang tahun untuk ' + d.penerima + ' dari ' + (d.pengirim || '') + '. ';
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && d.penerima) metaDesc.setAttribute('content', 'Kartu ucapan ulang tahun digital untuk ' + d.penerima + ' dari ' + (d.pengirim || '') + '.');
     setText('.cover-name', d.penerima);
     setText('.cover-date span:nth-child(2)', d.tanggal);
     setText('.cover-from b', d.pengirim);
@@ -656,10 +660,12 @@ document.addEventListener('pointerdown', tryPlayMusic, { once: true });
     }
     if (d.teksBesar) {
       var bs = document.querySelector('#penutup .big-script');
-      if (bs) bs.innerHTML = String(d.teksBesar).split(/\n|
-/).map(function (x) {
-        return x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-      }).join('<br>');
+      if (bs) {
+        var tb = String(d.teksBesar).split(String.fromCharCode(92) + 'n').join(String.fromCharCode(10));
+        bs.innerHTML = tb.split(String.fromCharCode(10)).map(function (x) {
+          return x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        }).join('<br>');
+      }
     }
     setText('#penutup .sub', d.subPenutup);
     if (d.waPengirim) {
