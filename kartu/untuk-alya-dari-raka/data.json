@@ -1,18 +1,22 @@
 {
-  "tema": "mawar-klasik",
   "penerima": "Alya",
   "pengirim": "Raka",
   "tanggal": "14 Februari 2027",
   "judulAmplop": "Ada surat untukmu",
   "ledeAmplop": "Surat ini kutulis pelan-pelan, sambil mengingat semua hal kecil yang membuatku jatuh cinta padamu.",
   "sapaan": "Alya sayang,",
+  "frasaPenutup": "Dengan seluruh hatiku,",
+  "teksBesar": "Selamat ulang tahun, sayang",
+  "subPenutup": "Semoga tahun ini membawamu ke semua tempat yang selama ini cuma berani kamu impikan. Aku ikut, ya.",
+  "waPengirim": "6287873092973",
+  "pesanBalas": "Halo Raka, aku sudah membaca kartunya. Terima kasih ya, sayang. Aku sayang kamu.",
+  "tema": "senja-terracotta",
   "surat": [
     "Selamat ulang tahun. Hari ini aku cuma mau bilang terima kasih, karena dari sekian banyak orang di dunia ini, kamu memilih untuk berjalan di sampingku.",
     "Aku masih ingat pertemuan pertama kita di kedai kopi dekat kampus. Kamu salah pesan, aku pura-pura tidak dengar, dan kita tertawa sampai sore. Sejak hari itu, hari-hariku tidak pernah sama lagi.",
     "Kamu membuat hal sederhana terasa istimewa. Makan mie instan berdua di teras kos, nonton hujan dari jendela mobil, sampai teleponan sampai ketiduran, semuanya jadi kenangan yang kusimpan baik-baik.",
     "Di tahun ini, semoga semua yang kamu impikan makin dekat. Aku tidak janji bisa memberimu segalanya, tapi aku janji akan selalu ada, di setiap langkahmu."
   ],
-  "frasaPenutup": "Dengan seluruh hatiku,",
   "alasan": [
     {
       "judul": "Senyummu",
@@ -47,9 +51,5 @@
       "judul": "Hari ini",
       "isi": "Ulang tahunmu. Satu tahun lagi bersamamu, dan aku masih memilihmu, hari ini dan seterusnya."
     }
-  ],
-  "teksBesar": "Selamat ulang tahun, sayang",
-  "subPenutup": "Semoga tahun ini membawamu ke semua tempat yang selama ini cuma berani kamu impikan. Aku ikut, ya.",
-  "waPengirim": "6287873092973",
-  "pesanBalas": "Halo Raka, aku sudah membaca kartunya. Terima kasih ya, sayang. Aku sayang kamu."
+  ]
 }
