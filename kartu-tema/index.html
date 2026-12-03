@@ -204,6 +204,11 @@
     fetch('../kartu/assets/tema-ultah-pacar.json').then(function (r) { return r.json(); })
   ]).then(function (res) {
     data.teman = res[0]; data.pacar = res[1];
+    if (new URLSearchParams(location.search).get('jenis') === 'pacar') {
+      aktif = 'pacar';
+      document.getElementById('tabPacar').classList.add('active');
+      document.getElementById('tabTeman').classList.remove('active');
+    }
     document.getElementById('tabTeman').textContent = 'Ultah Teman (' + res[0].length + ' tema)';
     document.getElementById('tabPacar').textContent = 'Ultah Pacar (' + res[1].length + ' tema)';
     render();
