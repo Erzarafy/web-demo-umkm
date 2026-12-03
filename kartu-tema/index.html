@@ -58,6 +58,7 @@
   <div class="tabs">
     <button type="button" id="tabTeman" class="active">Ultah Teman (101 tema)</button>
     <button type="button" id="tabPacar">Ultah Pacar (100 tema)</button>
+    <button type="button" id="tabWebinar">Webinar &amp; Event (101 tema)</button>
   </div>
 </header>
 
@@ -94,7 +95,7 @@
   link.href = 'https://fonts.googleapis.com/css2?family=' + Object.values(FONT_SPECS).join('&family=') + '&display=swap';
   document.head.appendChild(link);
 
-  var data = { teman: [], pacar: [] };
+  var data = { teman: [], pacar: [], webinar: [] };
   var aktif = 'teman';
   var tagAktif = '';
   var kata = '';
@@ -123,9 +124,19 @@
       '<div class="nama" style="font-family:\'' + t.fontDisplay + '\',sans-serif">' + contohNama + '</div>';
   }
 
+  function mockWebinarHtml(t) {
+    return '<span class="eyebrow">' + t.kategori + '</span>' +
+      '<div class="judul" style="font-family:\'' + t.fontDisplay + '\',sans-serif">Judul Acara Kamu</div>' +
+      '<div style="margin-top:12px;font-size:12.5px;opacity:.85">Minggu, 6 Desember 2026 &middot; 19.00 WIB</div>' +
+      '<div style="margin-top:16px;background:' + t.warna.aksen + ';color:' + t.warna.aksenInk + ';font-weight:800;font-size:13.5px;padding:11px 22px;border-radius:11px">Daftar via WhatsApp</div>';
+  }
+
   function render() {
     var list = data[aktif].filter(function (t) {
-      if (tagAktif && (t.suasana || []).indexOf(tagAktif) === -1) return false;
+      if (tagAktif) {
+        var daftar = aktif === 'webinar' ? [t.kategori] : (t.suasana || []);
+        if (daftar.indexOf(tagAktif) === -1) return false;
+      }
       if (kata) {
         var hay = (t.nama + ' ' + t.deskripsi + ' ' + (t.suasana || []).join(' ')).toLowerCase();
         if (hay.indexOf(kata) === -1) return false;
@@ -138,7 +149,12 @@
     list.forEach(function (t) {
       var card = document.createElement('div');
       card.className = 'card';
-      card.innerHTML = '<div class="mock" style="background-image:' + motifBg(t) + ';background-size:' + motifSize(t) + '">' + mockHtml(t, aktif === 'teman' ? 'Nisa' : 'Zahra') + '</div>' +
+      var isWeb = aktif === 'webinar';
+      var mockStyle = isWeb
+        ? 'background:linear-gradient(168deg,' + t.warna.bg + ' 0%,' + t.warna.bg2 + ' 100%);color:' + t.warna.ink
+        : 'background-image:' + motifBg(t) + ';background-size:' + motifSize(t);
+      var mockIsi = isWeb ? mockWebinarHtml(t) : mockHtml(t, aktif === 'teman' ? 'Nisa' : 'Zahra');
+      card.innerHTML = '<div class="mock" style="' + mockStyle + '">' + mockIsi + '</div>' +
         '<div class="meta"><h3>' + t.nama + '</h3><p>' + t.deskripsi + '</p>' +
         '<div class="tags">' + (t.suasana || []).map(function (s) { return '<span>' + s + '</span>'; }).join('') + '</div>' +
         '<button class="btn" type="button">Lihat tema ini</button></div>';
@@ -151,7 +167,10 @@
 
   function renderChips() {
     var freq = {};
-    data[aktif].forEach(function (t) { (t.suasana || []).forEach(function (s) { freq[s] = (freq[s] || 0) + 1; }); });
+    data[aktif].forEach(function (t) {
+      var daftar = aktif === 'webinar' ? [t.kategori] : (t.suasana || []);
+      daftar.forEach(function (s) { freq[s] = (freq[s] || 0) + 1; });
+    });
     var tags = Object.keys(freq).sort(function (a, b) { return freq[b] - freq[a]; }).slice(0, 14);
     var el = document.getElementById('chips');
     el.innerHTML = '';
@@ -172,19 +191,29 @@
   var dlg = document.getElementById('dlg');
   function bukaDialog(t) {
     var mock = document.getElementById('dlgMock');
-    mock.style.backgroundImage = motifBg(t);
-    mock.style.backgroundSize = motifSize(t);
-    mock.innerHTML = mockHtml(t, aktif === 'teman' ? 'Nisa' : 'Zahra');
+    if (aktif === 'webinar') {
+      mock.style.backgroundImage = '';
+      mock.style.background = 'linear-gradient(168deg,' + t.warna.bg + ' 0%,' + t.warna.bg2 + ' 100%)';
+      mock.style.color = t.warna.ink;
+      mock.innerHTML = mockWebinarHtml(t);
+    } else {
+      mock.style.background = '';
+      mock.style.backgroundImage = motifBg(t);
+      mock.style.backgroundSize = motifSize(t);
+      mock.style.color = '';
+      mock.innerHTML = mockHtml(t, aktif === 'teman' ? 'Nisa' : 'Zahra');
+    }
     document.getElementById('dlgNama').textContent = t.nama;
     document.getElementById('dlgDesc').textContent = t.deskripsi + ' Huruf judul ' + t.fontDisplay + ', huruf isi ' + t.fontBody + '.';
-    document.getElementById('dlgPalet').innerHTML = ['coral', 'yellow', 'teal', 'pink', 'g3', 'g4'].map(function (k) {
+    var kunciPalet = aktif === 'webinar' ? ['aksen', 'aksen2', 'ungu', 'bg', 'kartu', 'ink'] : ['coral', 'yellow', 'teal', 'pink', 'g3', 'g4'];
+    document.getElementById('dlgPalet').innerHTML = kunciPalet.map(function (k) {
       return '<span style="background:' + t.warna[k] + '" title="' + k + '"></span>';
     }).join('');
-    var jenis = aktif === 'teman' ? 'kartu ultah teman' : 'kartu ultah pacar';
+    var jenis = aktif === 'teman' ? 'kartu ultah teman' : (aktif === 'pacar' ? 'kartu ultah pacar' : 'undangan webinar/event');
     document.getElementById('dlgPesan').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Halo WebGampang, saya mau pesan ' + jenis + ' dengan tema "' + t.nama + '". Bagaimana caranya?');
     var asli = document.getElementById('dlgAsli');
     asli.style.display = '';
-    asli.href = (aktif === 'teman' ? '../kartu/template-teman/?tema=' : '../kartu/template-pacar/?tema=') + t.id;
+    asli.href = (aktif === 'teman' ? '../kartu/template-teman/?tema=' : (aktif === 'pacar' ? '../kartu/template-pacar/?tema=' : '../kartu/template-webinar/?tema=')) + t.id;
     dlg.showModal();
   }
   document.getElementById('dlgTutup').addEventListener('click', function () { dlg.close(); });
@@ -192,25 +221,32 @@
   document.getElementById('cari').addEventListener('input', function (e) { kata = e.target.value.trim().toLowerCase(); render(); });
   document.getElementById('tabTeman').addEventListener('click', function () {
     aktif = 'teman'; tagAktif = '';
-    this.classList.add('active'); document.getElementById('tabPacar').classList.remove('active'); render();
+    this.classList.add('active'); document.getElementById('tabPacar').classList.remove('active'); document.getElementById('tabWebinar').classList.remove('active'); render();
   });
   document.getElementById('tabPacar').addEventListener('click', function () {
     aktif = 'pacar'; tagAktif = '';
-    this.classList.add('active'); document.getElementById('tabTeman').classList.remove('active'); render();
+    this.classList.add('active'); document.getElementById('tabTeman').classList.remove('active'); document.getElementById('tabWebinar').classList.remove('active'); render();
+  });
+  document.getElementById('tabWebinar').addEventListener('click', function () {
+    aktif = 'webinar'; tagAktif = '';
+    this.classList.add('active'); document.getElementById('tabTeman').classList.remove('active'); document.getElementById('tabPacar').classList.remove('active'); render();
   });
 
   Promise.all([
     fetch('../kartu/assets/tema-ultah-teman.json').then(function (r) { return r.json(); }),
-    fetch('../kartu/assets/tema-ultah-pacar.json').then(function (r) { return r.json(); })
+    fetch('../kartu/assets/tema-ultah-pacar.json').then(function (r) { return r.json(); }),
+    fetch('../kartu/assets/tema-undangan-webinar.json').then(function (r) { return r.json(); })
   ]).then(function (res) {
-    data.teman = res[0]; data.pacar = res[1];
-    if (new URLSearchParams(location.search).get('jenis') === 'pacar') {
-      aktif = 'pacar';
-      document.getElementById('tabPacar').classList.add('active');
+    data.teman = res[0]; data.pacar = res[1]; data.webinar = res[2];
+    var jenisUrl = new URLSearchParams(location.search).get('jenis');
+    if (jenisUrl === 'pacar' || jenisUrl === 'webinar') {
+      aktif = jenisUrl;
       document.getElementById('tabTeman').classList.remove('active');
+      document.getElementById(jenisUrl === 'pacar' ? 'tabPacar' : 'tabWebinar').classList.add('active');
     }
     document.getElementById('tabTeman').textContent = 'Ultah Teman (' + res[0].length + ' tema)';
     document.getElementById('tabPacar').textContent = 'Ultah Pacar (' + res[1].length + ' tema)';
+    document.getElementById('tabWebinar').textContent = 'Webinar & Event (' + res[2].length + ' tema)';
     render();
   }).catch(function () {
     document.getElementById('count').textContent = 'Data tema gagal dimuat. Coba segarkan halaman.';

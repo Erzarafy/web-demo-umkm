@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editor Undangan Webinar | WebGampang</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background: #f0f0ee; color: #1c2b26; }
+  button { font: inherit; cursor: pointer; }
+
+  /* ===== Top bar ===== */
+  .topbar { height: 56px; background: #fff; border-bottom: 1px solid #e3e3e0; display: flex; align-items: center; gap: 12px; padding: 0 14px; position: sticky; top: 0; z-index: 20; }
+  .brand { font-weight: 800; font-size: 15px; white-space: nowrap; }
+  .brand span { color: #12b76a; }
+  .docname { color: #5a6b64; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar .spacer { flex: 1; }
+  .dirty { font-size: 12.5px; color: #b97f00; white-space: nowrap; display: none; }
+  .dirty.on { display: block; }
+  .btn { border: 0; border-radius: 9px; padding: 9px 16px; font-weight: 700; font-size: 13.5px; text-decoration: none; display: inline-block; }
+  .btn-save { background: #12b76a; color: #fff; }
+  .btn-save:disabled { background: #9fd8bb; cursor: wait; }
+  .btn-ghost { background: #eef4f1; color: #1c2b26; }
+
+  /* ===== Layout ===== */
+  .main { display: flex; align-items: stretch; min-height: calc(100vh - 56px); }
+  .rail { width: 74px; background: #fff; border-right: 1px solid #e3e3e0; display: flex; flex-direction: column; align-items: stretch; padding: 8px 6px; gap: 4px; position: sticky; top: 56px; height: calc(100vh - 56px); flex-shrink: 0; }
+  .rail button { background: none; border: 0; border-radius: 10px; padding: 9px 2px 7px; font-size: 10.5px; color: #44554d; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .rail button svg { width: 21px; height: 21px; }
+  .rail button.active { background: #e7f8ee; color: #0d7a4a; }
+  .panel { width: 322px; background: #fff; border-right: 1px solid #e3e3e0; overflow-y: auto; padding: 18px; flex-shrink: 0; position: sticky; top: 56px; height: calc(100vh - 56px); }
+  .panel h2 { font-size: 15px; margin-bottom: 4px; }
+  .panel .desc { font-size: 12.5px; color: #5a6b64; line-height: 1.5; margin-bottom: 8px; }
+  .panel section { display: none; }
+  .panel section.active { display: block; }
+  label { display: block; font-size: 12.5px; font-weight: 600; margin: 13px 0 5px; }
+  input, textarea { width: 100%; border: 1px solid #cbd8d2; border-radius: 9px; padding: 9px 11px; font: inherit; font-size: 13.5px; background: #fbfcfc; }
+  textarea { min-height: 68px; resize: vertical; line-height: 1.5; }
+  input:focus, textarea:focus { outline: 2px solid #2fe07a; border-color: transparent; }
+
+  /* ===== Canvas ===== */
+  .canvas { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .canvas-tools { height: 42px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .canvas-tools button { border: 1px solid #d8d8d4; background: #fff; border-radius: 8px; padding: 5px 12px; font-size: 12.5px; }
+  .canvas-tools button.active { background: #1c2b26; color: #fff; border-color: #1c2b26; }
+  .canvas-tools .lbl { font-size: 12.5px; color: #5a6b64; }
+  .stage { flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 14px 0 30px; }
+  .phone { width: 390px; height: 780px; background: #111; border-radius: 40px; padding: 10px; box-shadow: 0 18px 50px rgba(20, 30, 25, .28); flex-shrink: 0; }
+  .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 31px; background: #fff; display: block; }
+
+  /* ===== Status & gate ===== */
+  .banner { display: none; padding: 11px 16px; font-size: 13.5px; line-height: 1.5; }
+  .banner.err { display: block; background: #fdecec; color: #8c2323; }
+  .banner.ok { display: block; background: #e7f8ee; color: #0d6e42; }
+  .banner.busy { display: block; background: #fff6df; color: #7a5b00; }
+  .gate { max-width: 520px; margin: 60px auto; background: #fff; border-radius: 16px; padding: 26px; box-shadow: 0 10px 34px rgba(20,30,25,.10); }
+  .gate h1 { font-size: 20px; margin-bottom: 8px; }
+  .gate p { font-size: 14px; color: #44554d; line-height: 1.6; }
+  .tema-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 6px; }
+  .tema-chip { border: 2px solid transparent; border-radius: 11px; overflow: hidden; cursor: pointer; background: #fff; text-align: left; padding: 0; font: inherit; }
+  .tema-chip .sw { height: 54px; }
+  .tema-chip .nm { display: block; font-size: 11.5px; font-weight: 700; padding: 6px 8px 7px; color: #1c2b26; line-height: 1.3; }
+  .tema-chip.sel { border-color: #12b76a; box-shadow: 0 0 0 2px #b9ecd2; }
+  .hidden { display: none !important; }
+  .mobile-tabs { display: none; }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .main { flex-direction: column; height: auto; }
+    .mobile-tabs { display: flex; gap: 8px; padding: 10px 12px 0; }
+    .mobile-tabs button { flex: 1; border: 1px solid #d8d8d4; background: #fff; border-radius: 9px; padding: 9px; font-weight: 700; font-size: 13.5px; }
+    .mobile-tabs button.active { background: #1c2b26; color: #fff; }
+    .rail { flex-direction: row; width: 100%; border-right: 0; border-bottom: 1px solid #e3e3e0; overflow-x: auto; position: static; height: auto; }
+    .rail button { flex: 1; }
+    .panel { width: 100%; border-right: 0; overflow: visible; position: static; height: auto; }
+    .canvas { min-height: 70vh; }
+    .stage { padding: 10px 0 24px; }
+    .phone { width: min(390px, 94vw); height: min(780px, 195vw); }
+    .view-edit .canvas { display: none; }
+    .view-preview .panel, .view-preview .rail { display: none; }
+    .dirty { display: none !important; }
+    .docname { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <h1>Editor Undangan Webinar</h1>
+  <p id="gateMsg">Memeriksa tautan editmu...</p>
+</div>
+
+<div id="app" class="hidden">
+  <div class="topbar">
+    <div class="brand">Web<span>Gampang</span></div>
+    <div class="docname" id="docName">Undangan webinar</div>
+    <div class="spacer"></div>
+    <div class="dirty" id="dirty">Ada perubahan belum disimpan</div>
+    <a class="btn btn-ghost" id="btnOpen" href="#" target="_blank" rel="noopener">Lihat undangan</a>
+    <button class="btn btn-save" id="btnSave" type="button">Simpan Perubahan</button>
+  </div>
+  <div class="banner" id="banner"></div>
+
+  <div class="mobile-tabs">
+    <button type="button" id="tabEdit" class="active">Edit</button>
+    <button type="button" id="tabPreview">Pratinjau</button>
+  </div>
+
+  <div class="main view-edit" id="mainRow">
+    <nav class="rail" id="rail">
+      <button type="button" data-sec="acara" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg>Acara</button>
+      <button type="button" data-sec="waktu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Waktu</button>
+      <button type="button" data-sec="daftar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2.5-1-1 .5c-.7-.4-1.1-1-1.5-1.7l.5-1L9.5 6.5 9 9.5z" fill="currentColor" stroke="none"/></svg>Daftar</button>
+      <button type="button" data-sec="tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-.8-.6-1.3-.6-2.1 0-.9.7-1.6 1.8-1.6H17a4.5 4.5 0 0 0 4.5-4.5C21.3 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="11" cy="7.5" r="1.3" fill="currentColor"/><circle cx="16" cy="8.5" r="1.3" fill="currentColor"/></svg>Tema</button>
+      <button type="button" data-sec="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg>Agenda</button>
+      <button type="button" data-sec="pembicara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/></svg>Pembicara</button>
+      <button type="button" data-sec="rundown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3v18M6 6h12M6 12h9M6 18h12"/></svg>Rundown</button>
+      <button type="button" data-sec="langkah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg>Langkah</button>
+      <button type="button" data-sec="faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2V13"/><circle cx="12" cy="16.6" r=".4" fill="currentColor"/></svg>FAQ</button>
+      <button type="button" data-sec="marquee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 12h16M4 16h10"/></svg>Fasilitas</button>
+      <button type="button" data-sec="penutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg>Penutup</button>
+    </nav>
+
+    <div class="panel" id="panel">
+      <section data-sec="acara" class="active">
+        <h2>Tentang acara</h2>
+        <p class="desc">Bagian paling atas undangan: label, judul, dan keterangan singkat acara.</p>
+        <label>Label acara (badge)</label>
+        <input data-key="badge" type="text" maxlength="40">
+        <label>Platform (mis. via Zoom)</label>
+        <input data-key="platform" type="text" maxlength="30">
+        <label>Baris kecil di atas judul</label>
+        <input data-key="eyebrow" type="text" maxlength="90">
+        <label>Judul acara</label>
+        <input data-key="judul" type="text" maxlength="100">
+        <label>Frasa judul yang disorot (harus ada di judul)</label>
+        <input data-key="judulSorot" type="text" maxlength="50">
+        <label>Keterangan singkat di bawah judul</label>
+        <textarea data-key="sub" maxlength="350"></textarea>
+      </section>
+
+      <section data-sec="waktu">
+        <h2>Tanggal dan waktu</h2>
+        <p class="desc">Tanggal ISO dipakai untuk hitung mundur. Formatnya: 2026-12-06T19:00:00+07:00 (tanggal, huruf T, jam, zona waktu +07:00 untuk WIB).</p>
+        <label>Teks tanggal di kartu info (Enter untuk baris baru)</label>
+        <textarea data-key="tanggalTeks" maxlength="50" rows="2"></textarea>
+        <label>Tanggal dan jam mulai (format ISO)</label>
+        <input data-key="tanggalISO" type="text" maxlength="40">
+        <label>Teks waktu di kartu info (Enter untuk baris baru)</label>
+        <textarea data-key="waktuTeks" maxlength="50" rows="2"></textarea>
+        <label>Catatan di bawah hitung mundur</label>
+        <input data-key="countdownNote" type="text" maxlength="100">
+      </section>
+
+      <section data-sec="daftar">
+        <h2>Pendaftaran</h2>
+        <p class="desc">Semua tombol daftar membuka WhatsApp ke nomor ini dengan pesan yang sudah terisi.</p>
+        <label>Teks tombol daftar</label>
+        <input data-key="ctaTeks" type="text" maxlength="50">
+        <label>Catatan di bawah tombol</label>
+        <input data-key="ctaNote" type="text" maxlength="150">
+        <label>Nomor WhatsApp penerima pendaftaran (format 628xx)</label>
+        <input data-key="waDaftar" type="text" maxlength="20">
+        <label>Isi pesan pendaftaran otomatis</label>
+        <textarea data-key="pesanDaftar" maxlength="350"></textarea>
+      </section>
+
+      <section data-sec="tema">
+        <h2>Pilih tema</h2>
+        <p class="desc">Tema mengubah warna, huruf, dan suasana seluruh undangan. Pratinjau di kanan langsung berubah.</p>
+        <div class="tema-grid" id="temaGrid"></div>
+      </section>
+
+      <section data-sec="agenda">
+        <h2>Agenda dan manfaat</h2>
+        <p class="desc">Empat hal yang dibawa pulang peserta.</p>
+        <label>Judul bagian agenda</label>
+        <input data-key="agendaJudul" type="text" maxlength="70">
+        <label>Keterangan bagian agenda</label>
+        <textarea data-key="agendaSub" maxlength="220"></textarea>
+        <label>Poin 1, judul</label>
+        <input data-obj="agenda" data-idx="0" data-part="judul" type="text" maxlength="90">
+        <label>Poin 1, isi</label>
+        <textarea data-obj="agenda" data-idx="0" data-part="isi" maxlength="320"></textarea>
+        <label>Poin 2, judul</label>
+        <input data-obj="agenda" data-idx="1" data-part="judul" type="text" maxlength="90">
+        <label>Poin 2, isi</label>
+        <textarea data-obj="agenda" data-idx="1" data-part="isi" maxlength="320"></textarea>
+        <label>Poin 3, judul</label>
+        <input data-obj="agenda" data-idx="2" data-part="judul" type="text" maxlength="90">
+        <label>Poin 3, isi</label>
+        <textarea data-obj="agenda" data-idx="2" data-part="isi" maxlength="320"></textarea>
+        <label>Poin 4, judul</label>
+        <input data-obj="agenda" data-idx="3" data-part="judul" type="text" maxlength="90">
+        <label>Poin 4, isi</label>
+        <textarea data-obj="agenda" data-idx="3" data-part="isi" maxlength="320"></textarea>
+      </section>
+
+      <section data-sec="pembicara">
+        <h2>Pembicara</h2>
+        <p class="desc">Profil pembicara utama. Inisial lingkaran dibuat otomatis dari nama.</p>
+        <label>Nama pembicara</label>
+        <input data-pb="nama" type="text" maxlength="70">
+        <label>Peran atau jabatan</label>
+        <input data-pb="peran" type="text" maxlength="70">
+        <label>Bio singkat</label>
+        <textarea data-pb="bio" maxlength="550"></textarea>
+        <label>Kutipan pembicara</label>
+        <textarea data-pb="kutipan" maxlength="220"></textarea>
+      </section>
+
+      <section data-sec="rundown">
+        <h2>Rundown</h2>
+        <p class="desc">Jadwal acara dari awal sampai selesai.</p>
+        <label>Judul bagian rundown</label>
+        <input data-key="rundownJudul" type="text" maxlength="70">
+        <label>Sesi 1, waktu</label>
+        <input data-obj="rundown" data-idx="0" data-part="waktu" type="text" maxlength="30">
+        <label>Sesi 1, judul</label>
+        <input data-obj="rundown" data-idx="0" data-part="judul" type="text" maxlength="70">
+        <label>Sesi 1, isi</label>
+        <textarea data-obj="rundown" data-idx="0" data-part="isi" maxlength="220"></textarea>
+        <label>Sesi 2, waktu</label>
+        <input data-obj="rundown" data-idx="1" data-part="waktu" type="text" maxlength="30">
+        <label>Sesi 2, judul</label>
+        <input data-obj="rundown" data-idx="1" data-part="judul" type="text" maxlength="70">
+        <label>Sesi 2, isi</label>
+        <textarea data-obj="rundown" data-idx="1" data-part="isi" maxlength="220"></textarea>
+        <label>Sesi 3, waktu</label>
+        <input data-obj="rundown" data-idx="2" data-part="waktu" type="text" maxlength="30">
+        <label>Sesi 3, judul</label>
+        <input data-obj="rundown" data-idx="2" data-part="judul" type="text" maxlength="70">
+        <label>Sesi 3, isi</label>
+        <textarea data-obj="rundown" data-idx="2" data-part="isi" maxlength="220"></textarea>
+        <label>Sesi 4, waktu</label>
+        <input data-obj="rundown" data-idx="3" data-part="waktu" type="text" maxlength="30">
+        <label>Sesi 4, judul</label>
+        <input data-obj="rundown" data-idx="3" data-part="judul" type="text" maxlength="70">
+        <label>Sesi 4, isi</label>
+        <textarea data-obj="rundown" data-idx="3" data-part="isi" maxlength="220"></textarea>
+      </section>
+
+      <section data-sec="langkah">
+        <h2>Cara mengikuti</h2>
+        <p class="desc">Tiga langkah dari daftar sampai gabung acara.</p>
+        <label>Judul bagian cara mengikuti</label>
+        <input data-key="langkahJudul" type="text" maxlength="70">
+        <label>Langkah 1, judul</label>
+        <input data-obj="langkah" data-idx="0" data-part="judul" type="text" maxlength="70">
+        <label>Langkah 1, isi</label>
+        <textarea data-obj="langkah" data-idx="0" data-part="isi" maxlength="220"></textarea>
+        <label>Langkah 2, judul</label>
+        <input data-obj="langkah" data-idx="1" data-part="judul" type="text" maxlength="70">
+        <label>Langkah 2, isi</label>
+        <textarea data-obj="langkah" data-idx="1" data-part="isi" maxlength="220"></textarea>
+        <label>Langkah 3, judul</label>
+        <input data-obj="langkah" data-idx="2" data-part="judul" type="text" maxlength="70">
+        <label>Langkah 3, isi</label>
+        <textarea data-obj="langkah" data-idx="2" data-part="isi" maxlength="220"></textarea>
+      </section>
+
+      <section data-sec="faq">
+        <h2>Pertanyaan umum</h2>
+        <p class="desc">Tiga pertanyaan yang paling sering ditanyakan calon peserta.</p>
+        <label>Judul bagian FAQ</label>
+        <input data-key="faqJudul" type="text" maxlength="70">
+        <label>Pertanyaan 1</label>
+        <input data-obj="faq" data-idx="0" data-part="tanya" type="text" maxlength="130">
+        <label>Jawaban 1</label>
+        <textarea data-obj="faq" data-idx="0" data-part="jawab" maxlength="450"></textarea>
+        <label>Pertanyaan 2</label>
+        <input data-obj="faq" data-idx="1" data-part="tanya" type="text" maxlength="130">
+        <label>Jawaban 2</label>
+        <textarea data-obj="faq" data-idx="1" data-part="jawab" maxlength="450"></textarea>
+        <label>Pertanyaan 3</label>
+        <input data-obj="faq" data-idx="2" data-part="tanya" type="text" maxlength="130">
+        <label>Jawaban 3</label>
+        <textarea data-obj="faq" data-idx="2" data-part="jawab" maxlength="450"></textarea>
+      </section>
+
+      <section data-sec="marquee">
+        <h2>Pita fasilitas</h2>
+        <p class="desc">Teks berjalan di bawah tombol daftar: gratis, platform, durasi, fasilitas seperti e-sertifikat dan rekaman.</p>
+        <label>Item 1</label>
+        <input data-list="marquee" data-idx="0" type="text" maxlength="30">
+        <label>Item 2</label>
+        <input data-list="marquee" data-idx="1" type="text" maxlength="30">
+        <label>Item 3</label>
+        <input data-list="marquee" data-idx="2" type="text" maxlength="30">
+        <label>Item 4</label>
+        <input data-list="marquee" data-idx="3" type="text" maxlength="30">
+        <label>Item 5</label>
+        <input data-list="marquee" data-idx="4" type="text" maxlength="30">
+      </section>
+
+      <section data-sec="penutup">
+        <h2>Penutup</h2>
+        <p class="desc">Ajakan terakhir dan keterangan penyelenggara di kaki halaman.</p>
+        <label>Judul penutup</label>
+        <input data-key="judulPenutup" type="text" maxlength="70">
+        <label>Kalimat penutup</label>
+        <textarea data-key="subPenutup" maxlength="220"></textarea>
+        <label>Keterangan penyelenggara (kaki halaman)</label>
+        <input data-key="penyelenggara" type="text" maxlength="150">
+      </section>
+    </div>
+
+    <div class="canvas">
+      <div class="canvas-tools">
+        <span class="lbl">Pratinjau langsung</span>
+        <button type="button" data-zoom="0.62">62%</button>
+        <button type="button" data-zoom="0.8">80%</button>
+        <button type="button" data-zoom="1" class="active">100%</button>
+      </div>
+      <div class="stage">
+        <div class="phone" id="phone">
+          <iframe id="preview" title="Pratinjau undangan"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var WORKER = 'https://webgampang-kartu.muhammaderza09.workers.dev';
+  var params = new URLSearchParams(location.search);
+  var slug = params.get('s') || '';
+  var token = params.get('t') || '';
+  var gate = document.getElementById('gate');
+  var gateMsg = document.getElementById('gateMsg');
+  var app = document.getElementById('app');
+  var banner = document.getElementById('banner');
+  var data = null;
+  var isDirty = false;
+  var selectedTema = 'midnight-lime';
+  var daftarTema = [];
+
+  function showBanner(kind, msg) { banner.className = 'banner ' + kind; banner.textContent = msg; }
+  function hideBanner() { banner.className = 'banner'; banner.textContent = ''; }
+
+  async function sha256(text) {
+    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+
+  function fillForm(d) {
+    document.querySelectorAll('[data-key]').forEach(function (el) {
+      var k = el.getAttribute('data-key');
+      if (d[k] != null) el.value = d[k];
+    });
+    document.querySelectorAll('[data-list]').forEach(function (el) {
+      var arr = d[el.getAttribute('data-list')] || [];
+      var v = arr[Number(el.getAttribute('data-idx'))];
+      if (v != null) el.value = v;
+    });
+    document.querySelectorAll('[data-obj]').forEach(function (el) {
+      var item = (d[el.getAttribute('data-obj')] || [])[Number(el.getAttribute('data-idx'))] || {};
+      var v = item[el.getAttribute('data-part')];
+      if (v != null) el.value = v;
+    });
+    document.querySelectorAll('[data-pb]').forEach(function (el) {
+      var v = (d.pembicara || {})[el.getAttribute('data-pb')];
+      if (v != null) el.value = v;
+    });
+  }
+
+  function collect() {
+    var d = JSON.parse(JSON.stringify(data));
+    d.tema = selectedTema;
+    document.querySelectorAll('[data-key]').forEach(function (el) { d[el.getAttribute('data-key')] = el.value.trim(); });
+    document.querySelectorAll('[data-list]').forEach(function (el) {
+      var k = el.getAttribute('data-list');
+      d[k] = d[k] || [];
+      d[k][Number(el.getAttribute('data-idx'))] = el.value.trim();
+    });
+    document.querySelectorAll('[data-obj]').forEach(function (el) {
+      var k = el.getAttribute('data-obj');
+      var i = Number(el.getAttribute('data-idx'));
+      d[k] = d[k] || [];
+      d[k][i] = d[k][i] || {};
+      d[k][i][el.getAttribute('data-part')] = el.value.trim();
+    });
+    document.querySelectorAll('[data-pb]').forEach(function (el) {
+      d.pembicara = d.pembicara || {};
+      d.pembicara[el.getAttribute('data-pb')] = el.value.trim();
+    });
+    return d;
+  }
+
+  var frame = document.getElementById('preview');
+  var kirimTimer = null;
+  function kirimPreview() {
+    if (!frame.contentWindow || !data) return;
+    frame.contentWindow.postMessage({ type: 'wg-preview', data: collect() }, '*');
+  }
+  function jadwalPreview() {
+    clearTimeout(kirimTimer);
+    kirimTimer = setTimeout(kirimPreview, 120);
+  }
+  frame.addEventListener('load', function () { setTimeout(kirimPreview, 350); });
+
+  document.getElementById('panel').addEventListener('input', function () {
+    isDirty = true;
+    document.getElementById('dirty').classList.add('on');
+    jadwalPreview();
+  });
+
+  // Rail sections
+  document.querySelectorAll('#rail button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#rail button').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var sec = btn.getAttribute('data-sec');
+      document.querySelectorAll('.panel section').forEach(function (s) {
+        s.classList.toggle('active', s.getAttribute('data-sec') === sec);
+      });
+    });
+  });
+
+  // Zoom
+  var phone = document.getElementById('phone');
+  function setZoom(z) {
+    document.querySelectorAll('[data-zoom]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-zoom') === String(z));
+    });
+    phone.style.width = Math.round(390 * z) + 'px';
+    phone.style.height = Math.round(780 * z) + 'px';
+  }
+  document.querySelectorAll('[data-zoom]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setZoom(btn.getAttribute('data-zoom')); });
+  });
+  function fitZoom() {
+    if (window.innerWidth <= 900) { phone.style.width = ''; phone.style.height = ''; return; }
+    var canvas = document.querySelector('.canvas');
+    if (canvas && canvas.clientWidth < 440) setZoom(0.8);
+  }
+  window.addEventListener('resize', fitZoom);
+
+  // Mobile tabs
+  var mainRow = document.getElementById('mainRow');
+  var tabEdit = document.getElementById('tabEdit');
+  var tabPreview = document.getElementById('tabPreview');
+  function setView(v) {
+    mainRow.classList.toggle('view-edit', v === 'edit');
+    mainRow.classList.toggle('view-preview', v === 'preview');
+    tabEdit.classList.toggle('active', v === 'edit');
+    tabPreview.classList.toggle('active', v === 'preview');
+    if (v === 'preview') setTimeout(kirimPreview, 200);
+  }
+  tabEdit.addEventListener('click', function () { setView('edit'); });
+  tabPreview.addEventListener('click', function () { setView('preview'); });
+
+  // Simpan otomatis
+  var btnSave = document.getElementById('btnSave');
+  btnSave.addEventListener('click', async function () {
+    btnSave.disabled = true;
+    btnSave.textContent = 'Menyimpan...';
+    showBanner('busy', 'Sedang menyimpan perubahanmu...');
+    try {
+      var res = await fetch(WORKER + '/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: slug, token: token, data: collect() })
+      });
+      var j = await res.json().catch(function () { return {}; });
+      if (res.ok && j.ok) {
+        isDirty = false;
+        document.getElementById('dirty').classList.remove('on');
+        showBanner('ok', j.pesan || 'Perubahan tersimpan. Kartu akan berubah dalam 1 sampai 2 menit.');
+      } else {
+        showBanner('err', j.error || 'Gagal menyimpan. Coba lagi sebentar lagi.');
+      }
+    } catch (e) {
+      showBanner('err', 'Tidak bisa terhubung ke penyimpanan. Periksa koneksimu lalu coba lagi.');
+    }
+    btnSave.disabled = false;
+    btnSave.textContent = 'Simpan Perubahan';
+  });
+
+  function gradTema(w) {
+    return 'linear-gradient(168deg,' + w.bg + ' 0%,' + w.bg2 + ' 62%,' + w.aksen + ' 145%)';
+  }
+  function renderTemaGrid() {
+    var el = document.getElementById('temaGrid');
+    el.innerHTML = '';
+    daftarTema.forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tema-chip' + (t.id === selectedTema ? ' sel' : '');
+      b.innerHTML = '<span class="sw" style="display:block;background:' + gradTema(t.warna) + '"></span><span class="nm">' + t.nama + '</span>';
+      b.addEventListener('click', function () {
+        selectedTema = t.id;
+        isDirty = true;
+        document.getElementById('dirty').classList.add('on');
+        renderTemaGrid();
+        jadwalPreview();
+      });
+      el.appendChild(b);
+    });
+  }
+  function muatTema() {
+    fetch('../kartu/assets/tema-undangan-webinar.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (list) { daftarTema = list || []; renderTemaGrid(); })
+      .catch(function () { /* daftar tema gagal dimuat, editor tetap jalan */ });
+  }
+
+  async function init() {
+    if (!slug || !token) { gateMsg.textContent = 'Tautan edit tidak lengkap. Pakai tautan persis seperti yang kamu terima setelah pembayaran.'; return; }
+    var reg;
+    try {
+      var r = await fetch('../kartu-registry.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('registry');
+      reg = await r.json();
+    } catch (e) { gateMsg.textContent = 'Daftar pesanan tidak bisa dimuat. Coba lagi sebentar lagi.'; return; }
+    var hash = await sha256(token);
+    var entriReg = reg[slug];
+    var hashReg = (typeof entriReg === 'string') ? entriReg : (entriReg ? entriReg.h : null);
+    if (!entriReg || hashReg !== hash) { gateMsg.textContent = 'Tautan edit tidak dikenal untuk kartu ini. Periksa lagi tautanmu, atau hubungi WebGampang bila merasa sudah benar.'; return; }
+    try {
+      var r2 = await fetch('../kartu/' + slug + '/data.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r2.ok) throw new Error('data');
+      data = await r2.json();
+    } catch (e) { gateMsg.textContent = 'Data kartu tidak bisa dimuat. Hubungi WebGampang untuk dibantu.'; return; }
+    selectedTema = data.tema || 'midnight-lime';
+    fillForm(data);
+    muatTema();
+    document.getElementById('docName').textContent = data.judul || 'Undangan webinar';
+    document.getElementById('btnOpen').href = '../kartu/' + slug + '/';
+    frame.src = '../kartu/' + slug + '/';
+    gate.classList.add('hidden');
+    app.classList.remove('hidden');
+    fitZoom();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
