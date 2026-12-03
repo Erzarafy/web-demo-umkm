@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Kartu Ucapan | WebGampang</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background: #f6f8f7; color: #1c2b26; padding: 20px 14px 48px; }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  .sub { color: #5a6b64; font-size: 14px; line-height: 1.55; margin-bottom: 18px; }
+  .card { background: #fff; border: 1px solid #e2eae6; border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+  .card h2 { font-size: 15px; margin-bottom: 12px; color: #0d7a4a; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 5px; }
+  label:first-of-type { margin-top: 0; }
+  input, textarea { width: 100%; border: 1px solid #cbd8d2; border-radius: 9px; padding: 10px 12px; font: inherit; font-size: 14px; background: #fbfcfc; }
+  textarea { min-height: 74px; resize: vertical; line-height: 1.5; }
+  input:focus, textarea:focus { outline: 2px solid #2fe07a; border-color: transparent; }
+  .btn { display: inline-block; border: 0; cursor: pointer; border-radius: 10px; padding: 12px 18px; font: inherit; font-weight: 700; font-size: 14px; text-decoration: none; text-align: center; }
+  .btn-green { background: #12b76a; color: #fff; }
+  .btn-ghost { background: #eef4f1; color: #1c2b26; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .status { border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.55; margin-bottom: 14px; display: none; }
+  .status.err { background: #fdecec; color: #8c2323; display: block; }
+  .status.ok { background: #e7f8ee; color: #0d6e42; display: block; }
+  .hint { font-size: 12.5px; color: #5a6b64; line-height: 1.55; margin-top: 10px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Edit Kartu Ucapanmu</h1>
+  <p class="sub">Halaman ini hanya bisa dibuka lewat tautan rahasia yang kamu terima setelah pembayaran. Simpan tautannya baik-baik, jangan dibagikan ke orang lain.</p>
+
+  <div class="status" id="status"></div>
+
+  <form id="form" class="hidden">
+    <div class="card">
+      <h2>Nama dan sampul</h2>
+      <label for="f-penerima">Nama penerima</label>
+      <input id="f-penerima" data-key="penerima" type="text" maxlength="40">
+      <label for="f-panggilan">Nama panggilan penerima</label>
+      <input id="f-panggilan" data-key="panggilan" type="text" maxlength="24">
+      <label for="f-pengirim">Nama pengirim (kamu)</label>
+      <input id="f-pengirim" data-key="pengirim" type="text" maxlength="40">
+      <label for="f-teksCover">Teks di sampul, di bawah nama penerima</label>
+      <textarea id="f-teksCover" data-key="teksCover" maxlength="220"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Surat ucapan</h2>
+      <label for="f-kickerUcapan">Label kecil di atas judul surat</label>
+      <input id="f-kickerUcapan" data-key="kickerUcapan" type="text" maxlength="60">
+      <label for="f-judulUcapan">Judul surat</label>
+      <input id="f-judulUcapan" data-key="judulUcapan" type="text" maxlength="80">
+      <label for="f-subUcapan">Kalimat pendek di bawah judul</label>
+      <textarea id="f-subUcapan" data-key="subUcapan" maxlength="220"></textarea>
+      <label for="f-surat0">Isi surat, paragraf 1</label>
+      <textarea id="f-surat0" data-list="surat" data-idx="0" maxlength="600"></textarea>
+      <label for="f-surat1">Isi surat, paragraf 2</label>
+      <textarea id="f-surat1" data-list="surat" data-idx="1" maxlength="600"></textarea>
+      <label for="f-surat2">Isi surat, paragraf 3</label>
+      <textarea id="f-surat2" data-list="surat" data-idx="2" maxlength="600"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Tiga kartu doa</h2>
+      <label for="f-doa0j">Doa 1, judul</label>
+      <input id="f-doa0j" data-doa="0" data-part="judul" type="text" maxlength="40">
+      <label for="f-doa0i">Doa 1, isi</label>
+      <textarea id="f-doa0i" data-doa="0" data-part="isi" maxlength="500"></textarea>
+      <label for="f-doa1j">Doa 2, judul</label>
+      <input id="f-doa1j" data-doa="1" data-part="judul" type="text" maxlength="40">
+      <label for="f-doa1i">Doa 2, isi</label>
+      <textarea id="f-doa1i" data-doa="1" data-part="isi" maxlength="500"></textarea>
+      <label for="f-doa2j">Doa 3, judul</label>
+      <input id="f-doa2j" data-doa="2" data-part="judul" type="text" maxlength="40">
+      <label for="f-doa2i">Doa 3, isi</label>
+      <textarea id="f-doa2i" data-doa="2" data-part="isi" maxlength="500"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Kue dan penutup</h2>
+      <label for="f-judulKue">Judul bagian kue</label>
+      <input id="f-judulKue" data-key="judulKue" type="text" maxlength="80">
+      <label for="f-subKue">Kalimat pendek di bawah judul kue</label>
+      <textarea id="f-subKue" data-key="subKue" maxlength="220"></textarea>
+      <label for="f-teksWish">Teks setelah semua lilin padam</label>
+      <input id="f-teksWish" data-key="teksWish" type="text" maxlength="120">
+      <label for="f-kickerPenutup">Label kecil penutup</label>
+      <input id="f-kickerPenutup" data-key="kickerPenutup" type="text" maxlength="60">
+      <label for="f-judulPenutup">Judul penutup</label>
+      <input id="f-judulPenutup" data-key="judulPenutup" type="text" maxlength="80">
+      <label for="f-penutup0">Penutup, paragraf 1</label>
+      <textarea id="f-penutup0" data-list="penutup" data-idx="0" maxlength="500"></textarea>
+      <label for="f-penutup1">Penutup, paragraf 2</label>
+      <textarea id="f-penutup1" data-list="penutup" data-idx="1" maxlength="300"></textarea>
+      <label for="f-teksLove">Teks tanda tangan besar di akhir</label>
+      <input id="f-teksLove" data-key="teksLove" type="text" maxlength="60">
+    </div>
+
+    <div class="card">
+      <h2>Tombol balas WhatsApp</h2>
+      <label for="f-waPengirim">Nomor WhatsApp kamu (format 628xx)</label>
+      <input id="f-waPengirim" data-key="waPengirim" type="text" maxlength="20" inputmode="numeric">
+      <label for="f-pesanBalas">Isi pesan balas dari penerima</label>
+      <textarea id="f-pesanBalas" data-key="pesanBalas" maxlength="300"></textarea>
+      <p class="hint">Tombol ini ada di akhir kartu, supaya penerima bisa membalas ucapan langsung ke WhatsApp kamu.</p>
+    </div>
+
+    <div class="card">
+      <h2>Simpan perubahan</h2>
+      <div class="row">
+        <button type="button" class="btn btn-green" id="btnDownload">Unduh data kartu (data.json)</button>
+        <a class="btn btn-ghost" id="btnPreview" href="#" target="_blank" rel="noopener">Lihat kartu saya</a>
+      </div>
+      <p class="hint">Setelah mengunduh, kirim berkas data.json itu ke WhatsApp WebGampang sebagai dokumen, dan perubahanmu akan diterbitkan. Simpan juga berkasnya sebagai cadangan.</p>
+    </div>
+  </form>
+</div>
+
+<script>
+(function () {
+  var status = document.getElementById('status');
+  var form = document.getElementById('form');
+  var params = new URLSearchParams(location.search);
+  var slug = params.get('s') || '';
+  var token = params.get('t') || '';
+  var data = null;
+
+  function fail(msg) { status.className = 'status err'; status.textContent = msg; }
+  function ok(msg) { status.className = 'status ok'; status.textContent = msg; }
+
+  async function sha256(text) {
+    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+
+  function fillForm(d) {
+    document.querySelectorAll('[data-key]').forEach(function (el) {
+      var k = el.getAttribute('data-key');
+      if (d[k] != null) el.value = d[k];
+    });
+    document.querySelectorAll('[data-list]').forEach(function (el) {
+      var arr = d[el.getAttribute('data-list')] || [];
+      var v = arr[Number(el.getAttribute('data-idx'))];
+      if (v != null) el.value = v;
+    });
+    document.querySelectorAll('[data-doa]').forEach(function (el) {
+      var item = (d.doa || [])[Number(el.getAttribute('data-doa'))] || {};
+      var v = item[el.getAttribute('data-part')];
+      if (v != null) el.value = v;
+    });
+  }
+
+  function collect() {
+    var d = JSON.parse(JSON.stringify(data));
+    document.querySelectorAll('[data-key]').forEach(function (el) { d[el.getAttribute('data-key')] = el.value.trim(); });
+    document.querySelectorAll('[data-list]').forEach(function (el) {
+      var k = el.getAttribute('data-list');
+      d[k] = d[k] || [];
+      d[k][Number(el.getAttribute('data-idx'))] = el.value.trim();
+    });
+    document.querySelectorAll('[data-doa]').forEach(function (el) {
+      var i = Number(el.getAttribute('data-doa'));
+      d.doa = d.doa || [];
+      d.doa[i] = d.doa[i] || {};
+      d.doa[i][el.getAttribute('data-part')] = el.value.trim();
+    });
+    return d;
+  }
+
+  async function init() {
+    if (!slug || !token) { fail('Tautan edit tidak lengkap. Pakai tautan persis seperti yang kamu terima setelah pembayaran.'); return; }
+    var reg;
+    try {
+      var r = await fetch('../kartu-registry.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('registry');
+      reg = await r.json();
+    } catch (e) { fail('Daftar pesanan tidak bisa dimuat. Coba lagi sebentar lagi.'); return; }
+    var hash = await sha256(token);
+    if (!reg[slug] || reg[slug] !== hash) { fail('Tautan edit tidak dikenal untuk kartu ini. Periksa lagi tautanmu, atau hubungi WebGampang bila merasa sudah benar.'); return; }
+    try {
+      var r2 = await fetch('../kartu/' + slug + '/data.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r2.ok) throw new Error('data');
+      data = await r2.json();
+    } catch (e) { fail('Data kartu tidak bisa dimuat. Hubungi WebGampang untuk dibantu.'); return; }
+    fillForm(data);
+    document.getElementById('btnPreview').href = '../kartu/' + slug + '/';
+    form.classList.remove('hidden');
+    ok('Tautan edit terverifikasi. Silakan ubah isi kartumu di bawah ini.');
+  }
+
+  document.getElementById('btnDownload').addEventListener('click', function () {
+    var d = collect();
+    var blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'data.json';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    ok('Berkas data.json sudah diunduh. Kirim berkas itu ke WhatsApp WebGampang sebagai dokumen agar perubahanmu diterbitkan.');
+  });
+
+  init();
+})();
+</script>
+</body>
+</html>
