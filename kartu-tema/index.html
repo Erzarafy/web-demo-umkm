@@ -88,7 +88,7 @@
 <script>
 (function () {
   var WA = '6287873092973';
-  var FONT_SPECS = {'Baloo 2':'Baloo+2:wght@600;700;800','Fredoka':'Fredoka:wght@500;600;700','Quicksand':'Quicksand:wght@500;600;700','Poppins':'Poppins:wght@500;600;700;800','Montserrat':'Montserrat:wght@600;700;800','Playfair Display':'Playfair+Display:ital,wght@0,600;0,700;0,800;1,600','DM Serif Display':'DM+Serif+Display:ital@0;1','Fraunces':'Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900','Lora':'Lora:ital,wght@0,500;0,600;0,700;1,500','Pacifico':'Pacifico','Dancing Script':'Dancing+Script:wght@600;700','Great Vibes':'Great+Vibes','Caveat':'Caveat:wght@600;700','Comfortaa':'Comfortaa:wght@500;600;700','Rubik':'Rubik:wght@500;600;700;800','Outfit':'Outfit:wght@500;600;700;800','Sora':'Sora:wght@600;700;800','Manrope':'Manrope:wght@500;600;700;800','Plus Jakarta Sans':'Plus+Jakarta+Sans:wght@500;600;700;800','Nunito':'Nunito:wght@400;600;700;800','Kalam':'Kalam:wght@400;700','Josefin Sans':'Josefin+Sans:wght@500;600;700','Space Grotesk':'Space+Grotesk:wght@500;600;700','EB Garamond':'EB+Garamond:ital,wght@0,500;0,600;0,700;1,500','Libre Baskerville':'Libre+Baskerville:ital,wght@0,400;0,700;1,400','Sacramento':'Sacramento','Patrick Hand':'Patrick+Hand','Oswald':'Oswald:wght@500;600;700','Raleway':'Raleway:wght@500;600;700;800','Work Sans':'Work+Sans:wght@500;600;700;800'};
+  var FONT_SPECS = {'Baloo 2':'Baloo+2:wght@600;700;800','Fredoka':'Fredoka:wght@500;600;700','Quicksand':'Quicksand:wght@500;600;700','Poppins':'Poppins:wght@500;600;700;800','Montserrat':'Montserrat:wght@600;700;800','Playfair Display':'Playfair+Display:ital,wght@0,600;0,700;0,800;1,600','DM Serif Display':'DM+Serif+Display:ital@0;1','Fraunces':'Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900','Lora':'Lora:ital,wght@0,500;0,600;0,700;1,500','Pacifico':'Pacifico','Dancing Script':'Dancing+Script:wght@600;700','Great Vibes':'Great+Vibes','Caveat':'Caveat:wght@600;700','Comfortaa':'Comfortaa:wght@500;600;700','Rubik':'Rubik:wght@500;600;700;800','Outfit':'Outfit:wght@500;600;700;800','Sora':'Sora:wght@600;700;800','Manrope':'Manrope:wght@500;600;700;800','Plus Jakarta Sans':'Plus+Jakarta+Sans:wght@500;600;700;800','Nunito':'Nunito:wght@400;600;700;800','Kalam':'Kalam:wght@400;700','Josefin Sans':'Josefin+Sans:wght@500;600;700','Space Grotesk':'Space+Grotesk:wght@500;600;700','EB Garamond':'EB+Garamond:ital,wght@0,500;0,600;0,700;1,500','Libre Baskerville':'Libre+Baskerville:ital,wght@0,400;0,700;1,400','Sacramento':'Sacramento','Patrick Hand':'Patrick+Hand','Oswald':'Oswald:wght@500;600;700','Raleway':'Raleway:wght@500;600;700;800','Work Sans':'Work+Sans:wght@500;600;700;800','Cormorant Garamond':'Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500','Jost':'Jost:wght@400;500;600'};
   var link = document.createElement('link');
   link.rel = 'stylesheet';
   link.href = 'https://fonts.googleapis.com/css2?family=' + Object.values(FONT_SPECS).join('&family=') + '&display=swap';
@@ -183,12 +183,8 @@
     var jenis = aktif === 'teman' ? 'kartu ultah teman' : 'kartu ultah pacar';
     document.getElementById('dlgPesan').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Halo WebGampang, saya mau pesan ' + jenis + ' dengan tema "' + t.nama + '". Bagaimana caranya?');
     var asli = document.getElementById('dlgAsli');
-    if (aktif === 'teman') {
-      asli.style.display = '';
-      asli.href = '../kartu/template-teman/?tema=' + t.id;
-    } else {
-      asli.style.display = 'none';
-    }
+    asli.style.display = '';
+    asli.href = (aktif === 'teman' ? '../kartu/template-teman/?tema=' : '../kartu/template-pacar/?tema=') + t.id;
     dlg.showModal();
   }
   document.getElementById('dlgTutup').addEventListener('click', function () { dlg.close(); });

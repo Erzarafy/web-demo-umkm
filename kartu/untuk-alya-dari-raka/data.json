@@ -1,0 +1,55 @@
+{
+  "tema": "mawar-klasik",
+  "penerima": "Alya",
+  "pengirim": "Raka",
+  "tanggal": "14 Februari 2027",
+  "judulAmplop": "Ada surat untukmu",
+  "ledeAmplop": "Surat ini kutulis pelan-pelan, sambil mengingat semua hal kecil yang membuatku jatuh cinta padamu.",
+  "sapaan": "Alya sayang,",
+  "surat": [
+    "Selamat ulang tahun. Hari ini aku cuma mau bilang terima kasih, karena dari sekian banyak orang di dunia ini, kamu memilih untuk berjalan di sampingku.",
+    "Aku masih ingat pertemuan pertama kita di kedai kopi dekat kampus. Kamu salah pesan, aku pura-pura tidak dengar, dan kita tertawa sampai sore. Sejak hari itu, hari-hariku tidak pernah sama lagi.",
+    "Kamu membuat hal sederhana terasa istimewa. Makan mie instan berdua di teras kos, nonton hujan dari jendela mobil, sampai teleponan sampai ketiduran, semuanya jadi kenangan yang kusimpan baik-baik.",
+    "Di tahun ini, semoga semua yang kamu impikan makin dekat. Aku tidak janji bisa memberimu segalanya, tapi aku janji akan selalu ada, di setiap langkahmu."
+  ],
+  "frasaPenutup": "Dengan seluruh hatiku,",
+  "alasan": [
+    {
+      "judul": "Senyummu",
+      "isi": "Senyummu itu seperti tombol reset. Seberat apa pun hariku, satu senyummu membuat semuanya mulai dari nol lagi."
+    },
+    {
+      "judul": "Kesabaranmu",
+      "isi": "Kamu sabar menghadapi mood-ku yang naik turun, dan tidak pernah pergi saat aku sedang tidak mudah untuk disayangi."
+    },
+    {
+      "judul": "Dukunganmu",
+      "isi": "Kamu orang pertama yang percaya padaku, bahkan saat aku sendiri ragu. Itu tidak akan pernah kulupakan."
+    },
+    {
+      "judul": "Kehadiranmu",
+      "isi": "Kamu tidak selalu punya jawaban, tapi kamu selalu ada. Dan sering kali, itu lebih dari cukup."
+    }
+  ],
+  "momen": [
+    {
+      "ket": "Awal cerita",
+      "judul": "Kedai kopi dekat kampus",
+      "isi": "Kamu salah pesan, aku salah dengar, dan kita sama-sama tertawa. Ternyata itu awal dari cerita favoritku."
+    },
+    {
+      "ket": "Yang paling berkesan",
+      "judul": "Hujan di perjalanan pulang",
+      "isi": "Mobil mogok, hujan deras, dan kita berteduh di warung sambil makan bakso. Hari yang harusnya menyebalkan malah jadi kenangan terbaik."
+    },
+    {
+      "ket": "14 Februari 2027",
+      "judul": "Hari ini",
+      "isi": "Ulang tahunmu. Satu tahun lagi bersamamu, dan aku masih memilihmu, hari ini dan seterusnya."
+    }
+  ],
+  "teksBesar": "Selamat ulang tahun, sayang",
+  "subPenutup": "Semoga tahun ini membawamu ke semua tempat yang selama ini cuma berani kamu impikan. Aku ikut, ya.",
+  "waPengirim": "6287873092973",
+  "pesanBalas": "Halo Raka, aku sudah membaca kartunya. Terima kasih ya, sayang. Aku sayang kamu."
+}

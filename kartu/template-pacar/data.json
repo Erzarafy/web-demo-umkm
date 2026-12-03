@@ -1,0 +1,55 @@
+{
+  "tema": "mawar-klasik",
+  "penerima": "Zahra",
+  "pengirim": "Fajar",
+  "tanggal": "20 Desember 2026",
+  "judulAmplop": "Ada surat untukmu",
+  "ledeAmplop": "Aku menulisnya dengan hati-hati, kata demi kata. Buka perlahan, dan baca sampai habis ya.",
+  "sapaan": "Zahra sayang,",
+  "surat": [
+    "Hari ini kamu bertambah satu tahun, dan aku bersyukur masih diberi kesempatan untuk merayakannya bersamamu. Rasanya baru kemarin kita saling mengenal, tapi setiap hari bersamamu terasa seperti hadiah yang tidak pernah aku minta, namun selalu aku syukuri.",
+    "Kamu adalah alasan kenapa hari-hari biasa terasa lebih hangat. Caramu tertawa, caramu mendengarkan, bahkan caramu diam di sampingku, semuanya membuatku merasa pulang. Di dekatmu, aku tidak perlu menjadi siapa-siapa selain diriku sendiri.",
+    "Di ulang tahunmu ini, aku tidak punya hadiah yang cukup besar untuk membalas semua yang sudah kamu berikan. Yang aku punya hanya janji sederhana: aku akan tetap di sini, merayakanmu, di hari ini dan di semua hari setelahnya.",
+    "Selamat ulang tahun, sayang. Semoga tahun ini membawamu sedekat mungkin dengan semua yang kamu impikan."
+  ],
+  "frasaPenutup": "Dengan seluruh hatiku,",
+  "alasan": [
+    {
+      "judul": "Tawamu",
+      "isi": "Satu tawa darimu cukup untuk mengubah hari yang paling berat menjadi ringan."
+    },
+    {
+      "judul": "Caramu mendengarkan",
+      "isi": "Kamu mendengarkan bukan hanya dengan telinga, tapi dengan hati. Di dekatmu, aku merasa benar-benar didengar."
+    },
+    {
+      "judul": "Ketenanganmu",
+      "isi": "Di saat semuanya terasa kacau, kamu tetap tenang. Ketenanganmu menular, dan membuatku berani menghadapi apa pun."
+    },
+    {
+      "judul": "Caramu menyayangi",
+      "isi": "Kamu menyayangi dengan cara yang sederhana dan tulus, tanpa banyak kata, tapi selalu terasa."
+    }
+  ],
+  "momen": [
+    {
+      "ket": "Awal cerita",
+      "judul": "Pertama kali bertemu",
+      "isi": "Suatu sore yang biasa saja, sampai kamu datang dan mengubahnya menjadi awal dari segalanya."
+    },
+    {
+      "ket": "Yang tidak terlupakan",
+      "judul": "Kencan pertama",
+      "isi": "Gugup, canggung, dan terlalu banyak tertawa. Sejak hari itu, aku tahu aku ingin mengulanginya berkali-kali."
+    },
+    {
+      "ket": "20 Desember 2026",
+      "judul": "Hari ini",
+      "isi": "Ulang tahunmu, dan satu tahun lagi bersamamu. Cerita kita masih panjang, dan aku tidak sabar menjalaninya."
+    }
+  ],
+  "teksBesar": "Selamat ulang\\ntahun, sayang",
+  "subPenutup": "Semoga tahun ini seindah hatimu, dan semoga aku selalu ada di setiap ulang tahunmu setelah ini.",
+  "waPengirim": "6287873092973",
+  "pesanBalas": "Halo Fajar, aku sudah membaca kartunya. Terima kasih ya, sayang. Aku sayang kamu."
+}

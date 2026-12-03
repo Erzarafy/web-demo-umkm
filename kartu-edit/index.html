@@ -410,7 +410,9 @@
       reg = await r.json();
     } catch (e) { gateMsg.textContent = 'Daftar pesanan tidak bisa dimuat. Coba lagi sebentar lagi.'; return; }
     var hash = await sha256(token);
-    if (!reg[slug] || reg[slug] !== hash) { gateMsg.textContent = 'Tautan edit tidak dikenal untuk kartu ini. Periksa lagi tautanmu, atau hubungi WebGampang bila merasa sudah benar.'; return; }
+    var entriReg = reg[slug];
+    var hashReg = (typeof entriReg === 'string') ? entriReg : (entriReg ? entriReg.h : null);
+    if (!entriReg || hashReg !== hash) { gateMsg.textContent = 'Tautan edit tidak dikenal untuk kartu ini. Periksa lagi tautanmu, atau hubungi WebGampang bila merasa sudah benar.'; return; }
     try {
       var r2 = await fetch('../kartu/' + slug + '/data.json?t=' + Date.now(), { cache: 'no-store' });
       if (!r2.ok) throw new Error('data');

@@ -1,5 +1,45 @@
 [
  {
+  "id": "mawar-klasik",
+  "nama": "Mawar Klasik",
+  "suasana": [
+   "romantis",
+   "klasik"
+  ],
+  "deskripsi": "Tema asli WebGampang untuk pacar: merah anggur dalam dan emas, seperti surat cinta bersegel lilin.",
+  "motif": "polos",
+  "warna": {
+   "coral": "#b03060",
+   "coralDeep": "#8a2547",
+   "coralSoft": "#f6c6d0",
+   "yellow": "#d9b96a",
+   "yellowDeep": "#c9a227",
+   "yellowSoft": "#f9e9eb",
+   "teal": "#7a1e3f",
+   "tealDeep": "#57122c",
+   "tealSoft": "#f6c6d0",
+   "pink": "#d4698a",
+   "pinkDeep": "#b03060",
+   "ink": "#2a1219",
+   "ink2": "#7d5c64",
+   "cream": "#fdf6ef",
+   "g1": "#2a0716",
+   "g2": "#57122c",
+   "g3": "#7a1e3f",
+   "g4": "#57122c"
+  },
+  "fontDisplay": "Great Vibes",
+  "fontBody": "Cormorant Garamond",
+  "confetti": [
+   "#b03060",
+   "#d4698a",
+   "#c9a227",
+   "#f6c6d0",
+   "#7a1e3f",
+   "#ffffff"
+  ]
+ },
+ {
   "confetti": [
    "#c2273f",
    "#d4a24e",

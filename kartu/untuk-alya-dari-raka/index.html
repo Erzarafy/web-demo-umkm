@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<!-- Google tag (gtag.js) - GA4 WebGampang -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2Y0NZYXEB3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2Y0NZYXEB3');
+</script>
+<script>
+  // WebGampang: lacak klik tombol WhatsApp sebagai event GA4
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]') : null;
+    if (a && typeof gtag === 'function') {
+      gtag('event', 'whatsapp_click', {
+        link_url: a.href,
+        link_text: (a.textContent || '').trim().slice(0, 80),
+        page_path: location.pathname
+      });
+    }
+  });
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Zahra, Kartu Ulang Tahun dari Fajar | WebGampang</title>
+<meta name="description" content="Kartu ucapan ulang tahun digital untuk Zahra dari Fajar. Surat cinta, alasan sayang, dan momen indah dalam satu halaman yang romantis.">
+<link rel="canonical" href="https://erzarafy.github.io/web-demo-umkm/kartu-ultah-pacar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Untuk Zahra, Kartu Ulang Tahun dari Fajar">
+<meta property="og:description" content="Sebuah kartu ulang tahun digital yang romantis. Buka suratnya, baca alasannya, dan rayakan hari istimewa Zahra.">
+<meta property="og:url" content="https://erzarafy.github.io/web-demo-umkm/kartu-ultah-pacar/">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Untuk Zahra, Kartu Ulang Tahun dari Fajar">
+<meta name="twitter:description" content="Sebuah kartu ulang tahun digital yang romantis. Buka suratnya, baca alasannya, dan rayakan hari istimewa Zahra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="../assets/music-romantic.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Untuk Zahra, Kartu Ulang Tahun dari Fajar","description":"Kartu ucapan ulang tahun digital untuk Zahra dari Fajar, contoh kartu ucapan romantis buatan WebGampang.","inLanguage":"id-ID","url":"https://erzarafy.github.io/web-demo-umkm/kartu-ultah-pacar/"}
+</script>
+<style>
+:root{
+  --wine:#3d0b1e; --wine-0:var(--wine-0); --wine-2:var(--wine-2); --wine-3:var(--wine-3);
+  --rose:#b03060; --rose-soft:#d4698a; --rose-pale:#f6c6d0;
+  --blush:#f9e9eb; --cream:#fdf6ef; --paper:#fffaf4;
+  --gold:#c9a227; --gold-soft:#d9b96a;
+  --ink:#2a1219; --muted:#7d5c64;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --script:'Great Vibes','Snell Roundhand',cursive;
+  --sans:'Jost',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1100px 520px at 12% -8%, rgba(212,105,138,.28), transparent 60%),
+    radial-gradient(900px 480px at 92% 108%, rgba(201,162,39,.14), transparent 60%),
+    #20060f;
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.shell{max-width:480px;margin:0 auto;background:var(--cream);box-shadow:0 0 90px rgba(0,0,0,.55);position:relative;overflow:hidden}
+
+/* ---------- ornamen ---------- */
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px auto}
+.orn-line{width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft))}
+.orn-line:last-child{background:linear-gradient(90deg,var(--gold-soft),transparent)}
+.orn svg{width:13px;height:13px;fill:var(--rose-soft);flex:none}
+.eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.sec-title{font-family:var(--serif);font-size:35px;font-weight:500;line-height:1.2;color:var(--wine-2)}
+.sec-lede{color:var(--muted);font-weight:300;line-height:1.75;font-size:15.5px;max-width:36ch;margin:14px auto 0}
+.center{text-align:center}
+
+/* ---------- reveal on scroll ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.12s}.rv-d2{transition-delay:.24s}.rv-d3{transition-delay:.36s}
+
+/* ---------- cover ---------- */
+.cover{
+  min-height:100svh;min-height:100vh;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:76px 28px 70px;color:#fdf3f5;
+  background:linear-gradient(165deg,var(--wine-0) 0%,var(--wine-2) 52%,var(--wine-3) 100%);
+}
+.cover::before{content:"";position:absolute;inset:14px;border:1px solid rgba(217,185,106,.55);pointer-events:none;z-index:2}
+.cover::after{content:"";position:absolute;inset:20px;border:1px solid rgba(217,185,106,.26);pointer-events:none;z-index:2}
+.petals{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.petal{
+  position:absolute;top:0;left:var(--x);width:var(--s);height:calc(var(--s)*.78);
+  background:linear-gradient(135deg,var(--rose-pale),var(--rose-soft));
+  border-radius:90% 6% 90% 6%;opacity:0;
+  animation:fall var(--d) linear var(--delay) infinite;
+  box-shadow:0 0 6px rgba(246,198,208,.35);
+}
+@keyframes fall{
+  0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}
+  8%{opacity:.85}
+  50%{transform:translate3d(var(--sway),52vh,0) rotate(180deg)}
+  92%{opacity:.7}
+  100%{transform:translate3d(calc(var(--sway)*-.5),106vh,0) rotate(340deg);opacity:0}
+}
+.cover-inner{position:relative;z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rise{opacity:0;animation:rise .9s ease forwards}
+.rise-1{animation-delay:.15s}.rise-2{animation-delay:.4s}.rise-3{animation-delay:.65s}.rise-4{animation-delay:.9s}.rise-5{animation-delay:1.15s}
+.cover .eyebrow{color:var(--gold-soft)}
+.cover-name{
+  font-family:var(--script);font-weight:400;line-height:1.1;
+  font-size:clamp(76px,24vw,104px);margin:18px 0 6px;color:#fff;
+  text-shadow:0 4px 30px rgba(0,0,0,.35);
+}
+.cover-date{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
+.cover-date .rule{width:38px;height:1px;background:rgba(217,185,106,.7)}
+.cover-date span{font-family:var(--serif);font-size:19px;letter-spacing:.22em;color:#f3d9de}
+.cover-from{margin-top:16px;font-weight:300;letter-spacing:.14em;font-size:14px;color:#e9c3cb}
+.cover-from b{font-weight:500;color:#fff;letter-spacing:.14em}
+.scroll-cue{position:relative;z-index:1;text-align:center;color:#e9c3cb;margin-top:60px}
+.scroll-cue small{display:block;font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;margin-bottom:10px}
+.scroll-cue svg{width:20px;height:20px;stroke:#d9b96a;fill:none;stroke-width:1.6;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ---------- amplop ---------- */
+.amplop{background:linear-gradient(180deg,var(--blush),#fbeef0);padding:88px 24px 96px;text-align:center}
+.env-stage{padding-top:96px;margin-top:26px}
+.envelope{
+  width:min(320px,84vw);aspect-ratio:8/5;margin:0 auto;position:relative;
+  background:linear-gradient(150deg,var(--wine-3),var(--wine));border-radius:10px;
+  box-shadow:0 26px 50px rgba(61,11,30,.35);perspective:900px;
+}
+.env-letter{
+  position:absolute;left:5%;right:5%;top:6%;bottom:8%;z-index:1;
+  background:linear-gradient(180deg,#fffdf8,#fdf1e7);border-radius:6px;
+  box-shadow:0 8px 20px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  transition:transform .9s cubic-bezier(.22,.9,.3,1) .35s;
+}
+.env-letter svg{width:22px;height:22px;fill:var(--rose)}
+.env-letter .to{font-family:var(--script);font-size:30px;color:var(--wine-2);line-height:1}
+.env-letter .from{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.envelope.open .env-letter{transform:translateY(-48%)}
+.env-pocket{
+  position:absolute;inset:0;z-index:2;border-radius:10px;
+  background:linear-gradient(180deg,var(--wine-3),var(--wine-2));
+  clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);
+}
+.env-flap{
+  position:absolute;left:0;right:0;top:0;height:56%;z-index:3;
+  background:linear-gradient(180deg,var(--wine-3),var(--wine-3));
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  border-radius:10px 10px 0 0;transform-origin:top center;
+  transition:transform .75s ease, z-index 0s linear .38s;
+}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.env-seal{
+  position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:4;
+  width:54px;height:54px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--rose-soft),var(--wine-3) 72%);
+  box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,255,255,.14);
+  display:grid;place-items:center;
+  transition:opacity .4s ease,transform .4s ease;
+}
+.env-seal svg{width:22px;height:22px;fill:#fff}
+.envelope.open .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.6);pointer-events:none}
+.btn-open{
+  margin-top:36px;background:linear-gradient(135deg,var(--wine-3),var(--wine-2));color:#fff;
+  border:0;border-radius:999px;padding:16px 36px;cursor:pointer;
+  font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  box-shadow:0 14px 30px rgba(87,18,44,.35);
+  transition:transform .3s ease,box-shadow .3s ease,opacity .3s ease;
+}
+.btn-open:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(87,18,44,.42)}
+.btn-open:active{transform:translateY(0)}
+.btn-open:disabled{opacity:.6;cursor:default;transform:none;box-shadow:0 10px 22px rgba(87,18,44,.28)}
+.env-note{margin-top:16px;font-size:13.5px;font-weight:300;color:var(--muted);min-height:20px}
+
+/* ---------- surat ---------- */
+.surat{background:var(--cream);padding:88px 22px 92px;display:none}
+.surat.show{display:block}
+.letter-card{
+  background:var(--paper);border:1px solid rgba(201,162,39,.35);
+  box-shadow:0 20px 46px rgba(61,11,30,.13);
+  padding:46px 28px 42px;position:relative;
+}
+.letter-card::before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,162,39,.22);pointer-events:none}
+.letter-date{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);text-align:right}
+.letter-greet{font-family:var(--script);font-size:42px;color:var(--wine-2);margin:18px 0 20px;line-height:1}
+.letter-card p.body{font-family:var(--serif);font-size:19.5px;line-height:1.85;color:#4a2432;font-weight:500}
+.letter-card p.body + p.body{margin-top:18px}
+.letter-card .letter-greet + p.body::first-letter{
+  font-size:58px;float:left;line-height:.82;padding-right:10px;padding-top:5px;
+  color:var(--rose);font-weight:600;
+}
+.letter-close{margin-top:26px;text-align:right}
+.letter-close small{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.signature{font-family:var(--script);font-size:46px;color:var(--wine-2);line-height:1.2}
+
+/* ---------- alasan ---------- */
+.alasan{background:linear-gradient(180deg,#fbeef0,var(--blush));padding:88px 22px 92px}
+.reason-grid{display:grid;gap:16px;margin-top:38px}
+.reason{
+  background:#fff;border:1px solid rgba(212,105,138,.28);border-radius:18px;
+  padding:26px 24px 24px;box-shadow:0 12px 28px rgba(61,11,30,.07);
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.reason:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(61,11,30,.12)}
+.reason-top{display:flex;align-items:center;justify-content:space-between}
+.reason-num{font-family:var(--serif);color:var(--gold);font-size:16px;letter-spacing:.3em;font-weight:600}
+.reason-top svg{width:16px;height:16px;fill:var(--rose-pale)}
+.reason h3{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--wine-2);margin:10px 0 8px;line-height:1.25}
+.reason p{color:var(--muted);font-weight:300;line-height:1.75;font-size:15.5px}
+
+/* ---------- momen ---------- */
+.momen{background:var(--cream);padding:88px 22px 94px}
+.timeline{position:relative;margin-top:42px;padding-left:36px}
+.timeline::before{
+  content:"";position:absolute;left:9px;top:8px;bottom:8px;width:1px;
+  background:linear-gradient(var(--gold-soft),var(--rose-soft));
+}
+.moment{position:relative;padding-bottom:40px}
+.moment:last-child{padding-bottom:0}
+.moment::before{
+  content:"";position:absolute;left:-32px;top:5px;width:11px;height:11px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--rose);box-shadow:0 0 0 4px var(--cream);
+}
+.moment .when{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.moment h3{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--wine-2);margin:7px 0 8px;line-height:1.25}
+.moment p{color:var(--muted);font-weight:300;line-height:1.75;font-size:15.5px;max-width:34ch}
+
+/* ---------- penutup ---------- */
+.penutup{
+  background:linear-gradient(165deg,var(--wine-0),var(--wine-2) 60%,var(--wine-3));color:#fdf3f5;
+  text-align:center;padding:100px 26px 104px;position:relative;overflow:hidden;
+}
+.penutup::before{content:"";position:absolute;inset:14px;border:1px solid rgba(217,185,106,.4);pointer-events:none}
+.float-hearts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.f-heart{position:absolute;bottom:-30px;left:var(--x);opacity:0;animation:floatUp var(--d) linear var(--delay) infinite}
+.f-heart svg{width:var(--s);height:var(--s);fill:rgba(246,198,208,.5)}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(-8deg);opacity:0}
+  12%{opacity:.8}
+  100%{transform:translateY(-560px) rotate(10deg);opacity:0}
+}
+.penutup-inner{position:relative;z-index:1}
+.penutup .big-script{font-family:var(--script);font-size:54px;line-height:1.2;color:#fff;text-shadow:0 4px 26px rgba(0,0,0,.35)}
+.penutup .sub{margin-top:18px;font-weight:300;line-height:1.8;color:#f3d9de;font-size:16px;max-width:32ch;margin-left:auto;margin-right:auto}
+.btn-wa{
+  display:inline-flex;align-items:center;gap:10px;margin-top:32px;
+  background:#25d366;color:#06130b;text-decoration:none;font-weight:500;
+  font-size:15px;letter-spacing:.06em;padding:16px 30px;border-radius:999px;
+  box-shadow:0 14px 30px rgba(0,0,0,.35);
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(0,0,0,.4)}
+.btn-wa svg{width:20px;height:20px;fill:#06130b;flex:none}
+.wa-note{margin-top:14px;font-size:13px;font-weight:300;color:#d9aeb8}
+
+/* ---------- CTA WebGampang ---------- */
+.cta{background:#20060f;color:#e8d5d9;text-align:center;padding:52px 24px 64px}
+.cta h2{font-family:var(--serif);font-size:29px;font-weight:500;color:#fdf3f5;line-height:1.3}
+.cta p{margin-top:12px;font-weight:300;line-height:1.75;font-size:15px;color:#c9a7ae;max-width:38ch;margin-left:auto;margin-right:auto}
+.btn-cta{
+  display:inline-block;margin-top:22px;text-decoration:none;
+  border:1px solid var(--gold-soft);color:var(--gold-soft);
+  border-radius:999px;padding:13px 28px;font-size:14px;font-weight:500;letter-spacing:.1em;
+  transition:background .3s ease,color .3s ease;
+}
+.btn-cta:hover{background:var(--gold-soft);color:#20060f}
+.cta small{display:block;margin-top:26px;font-size:12px;letter-spacing:.14em;color:#8d6a72}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+  .rise{opacity:1;animation:none}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- COVER -->
+  <header class="cover" id="cover">
+    <div class="petals" id="petals" aria-hidden="true"></div>
+    <div class="cover-inner">
+      <p class="eyebrow rise rise-1">Sebuah kartu untukmu</p>
+      <h1 class="rise rise-2"><span class="sr-only">Kartu ulang tahun untuk Zahra dari Fajar. </span><span class="cover-name">Zahra</span></h1>
+      <div class="cover-date rise rise-3"><span class="rule"></span><span>20 Desember 2026</span><span class="rule"></span></div>
+      <p class="cover-from rise rise-4">dengan cinta, dari <b>Fajar</b></p>
+      <div class="orn rise rise-5" aria-hidden="true"><span class="orn-line"></span><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="orn-line"></span></div>
+    </div>
+    <div class="scroll-cue rise rise-5" aria-hidden="true">
+      <small>Gulir ke bawah</small>
+      <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </header>
+
+  <main>
+    <!-- AMPLOP -->
+    <section class="amplop" id="amplop">
+      <p class="eyebrow rv">Ada sesuatu untukmu</p>
+      <h2 class="sec-title rv rv-d1" style="margin-top:12px">Ada surat untukmu</h2>
+      <p class="sec-lede rv rv-d2">Aku menulisnya dengan hati-hati, kata demi kata. Buka perlahan, dan baca sampai habis ya.</p>
+      <div class="env-stage rv rv-d2">
+        <div class="envelope" id="envelope" aria-label="Amplop surat tertutup">
+          <div class="env-letter" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="to">Untuk Zahra</span>
+            <span class="from">dari Fajar</span>
+          </div>
+          <div class="env-pocket" aria-hidden="true"></div>
+          <div class="env-flap" aria-hidden="true"></div>
+          <div class="env-seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        </div>
+      </div>
+      <button class="btn-open rv rv-d3" id="btnOpen" type="button">Buka surat</button>
+      <p class="env-note" id="envNote"></p>
+    </section>
+
+    <!-- SURAT -->
+    <section class="surat" id="surat" aria-hidden="true">
+      <div class="letter-card">
+        <p class="letter-date">20 Desember 2026</p>
+        <p class="letter-greet">Zahra sayang,</p>
+        <p class="body">Hari ini kamu bertambah satu tahun, dan aku bersyukur masih diberi kesempatan untuk merayakannya bersamamu. Rasanya baru kemarin kita saling mengenal, tapi setiap hari bersamamu terasa seperti hadiah yang tidak pernah aku minta, namun selalu aku syukuri.</p>
+        <p class="body">Kamu adalah alasan kenapa hari-hari biasa terasa lebih hangat. Caramu tertawa, caramu mendengarkan, bahkan caramu diam di sampingku, semuanya membuatku merasa pulang. Di dekatmu, aku tidak perlu menjadi siapa-siapa selain diriku sendiri.</p>
+        <p class="body">Di ulang tahunmu ini, aku tidak punya hadiah yang cukup besar untuk membalas semua yang sudah kamu berikan. Yang aku punya hanya janji sederhana: aku akan tetap di sini, merayakanmu, di hari ini dan di semua hari setelahnya.</p>
+        <p class="body">Selamat ulang tahun, sayang. Semoga tahun ini membawamu sedekat mungkin dengan semua yang kamu impikan.</p>
+        <div class="letter-close">
+          <small>Dengan seluruh hatiku,</small>
+          <p class="signature">Fajar</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALASAN -->
+    <section class="alasan" id="alasan">
+      <div class="center">
+        <p class="eyebrow rv">Empat saja, dari sekian banyak</p>
+        <h2 class="sec-title rv rv-d1" style="margin-top:12px">Alasan aku sayang kamu</h2>
+      </div>
+      <div class="reason-grid">
+        <article class="reason rv">
+          <div class="reason-top"><span class="reason-num">I</span><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <h3>Tawamu</h3>
+          <p>Satu tawa darimu cukup untuk mengubah hari yang paling berat menjadi ringan.</p>
+        </article>
+        <article class="reason rv rv-d1">
+          <div class="reason-top"><span class="reason-num">II</span><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <h3>Caramu mendengarkan</h3>
+          <p>Kamu mendengarkan bukan hanya dengan telinga, tapi dengan hati. Di dekatmu, aku merasa benar-benar didengar.</p>
+        </article>
+        <article class="reason rv rv-d2">
+          <div class="reason-top"><span class="reason-num">III</span><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <h3>Ketenanganmu</h3>
+          <p>Di saat semuanya terasa kacau, kamu tetap tenang. Ketenanganmu menular, dan membuatku berani menghadapi apa pun.</p>
+        </article>
+        <article class="reason rv rv-d3">
+          <div class="reason-top"><span class="reason-num">IV</span><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <h3>Caramu menyayangi</h3>
+          <p>Kamu menyayangi dengan cara yang sederhana dan tulus, tanpa banyak kata, tapi selalu terasa.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MOMEN -->
+    <section class="momen" id="momen">
+      <div class="center">
+        <p class="eyebrow rv">Cerita kita, sejauh ini</p>
+        <h2 class="sec-title rv rv-d1" style="margin-top:12px">Momen kita</h2>
+      </div>
+      <div class="timeline">
+        <div class="moment rv">
+          <p class="when">Awal cerita</p>
+          <h3>Pertama kali bertemu</h3>
+          <p>Suatu sore yang biasa saja, sampai kamu datang dan mengubahnya menjadi awal dari segalanya.</p>
+        </div>
+        <div class="moment rv rv-d1">
+          <p class="when">Yang tidak terlupakan</p>
+          <h3>Kencan pertama</h3>
+          <p>Gugup, canggung, dan terlalu banyak tertawa. Sejak hari itu, aku tahu aku ingin mengulanginya berkali-kali.</p>
+        </div>
+        <div class="moment rv rv-d2">
+          <p class="when">20 Desember 2026</p>
+          <h3>Hari ini</h3>
+          <p>Ulang tahunmu, dan satu tahun lagi bersamamu. Cerita kita masih panjang, dan aku tidak sabar menjalaninya.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENUTUP -->
+    <section class="penutup" id="penutup">
+      <div class="float-hearts" id="floatHearts" aria-hidden="true"></div>
+      <div class="penutup-inner">
+        <p class="eyebrow rv" style="color:var(--gold-soft)">Untuk hari istimewamu</p>
+        <p class="big-script rv rv-d1" style="margin-top:20px">Selamat ulang<br>tahun, sayang</p>
+        <div class="orn rv rv-d2" aria-hidden="true"><span class="orn-line"></span><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="orn-line"></span></div>
+        <p class="sub rv rv-d2">Semoga tahun ini seindah hatimu, dan semoga aku selalu ada di setiap ulang tahunmu setelah ini.</p>
+        <a class="btn-wa rv rv-d3" href="https://wa.me/6287873092973?text=Halo%20Fajar%2C%20aku%20sudah%20membaca%20kartunya.%20Terima%20kasih%20ya%2C%20sayang.%20Aku%20sayang%20kamu." target="_blank" rel="noopener">Balas ucapan ini
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+        <p class="wa-note rv rv-d3">Terbuka di WhatsApp</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- CTA WEBGAMPANG -->
+  <footer class="cta">
+    <h2>Mau kartu seperti ini?</h2>
+    <p>WebGampang membuatkan kartu ucapan dan undangan digital yang dirancang khusus untuk ceritamu.</p>
+    <a class="btn-cta" href="https://erzarafy.github.io/web-demo-umkm/#minta-demo">Pesan di WebGampang</a>
+    <small>DEMO KARTU UCAPAN OLEH WEBGAMPANG</small>
+  </footer>
+</div>
+
+<!-- Watermark demo standar WebGampang -->
+<div style="position:fixed;left:12px;bottom:12px;z-index:999999;pointer-events:none;max-width:min(340px,calc(100vw - 96px));background:rgba(0,0,0,.82);color:#fff;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:11px;line-height:1.5;padding:10px 13px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.35)"><b style="font-size:12px;letter-spacing:.3px">Website Demo Created By WebGampang</b><br><span>Demo ini hanya contoh. Dilarang dipakai untuk keperluan resmi. Untuk pemakaian resmi, hubungi WebGampang. Pemakaian tanpa izin merupakan pelanggaran hak cipta.</span></div>
+
+<!-- Musik latar: sumber diisi nanti lewat konstanta MUSIC_SRC di bawah -->
+<audio id="bgMusic" loop preload="auto"></audio>
+<button class="music-btn" id="musicBtn" type="button" aria-label="Putar atau hentikan musik latar" aria-pressed="false">
+  <span class="music-disc" id="musicDisc" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  </span>
+</button>
+
+<style>
+.music-btn{
+  position:fixed;right:14px;bottom:14px;z-index:999998;
+  width:50px;height:50px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(217,185,106,.7);
+  background:linear-gradient(135deg,var(--wine-2),#3d0b1e);
+  box-shadow:0 8px 22px rgba(0,0,0,.4);
+  display:grid;place-items:center;padding:0;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.music-btn:hover{transform:scale(1.06)}
+.music-btn:active{transform:scale(.97)}
+.music-disc{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(217,185,106,.35)}
+.music-disc svg{width:20px;height:20px;fill:none;stroke:#f3d9de;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.music-btn.playing .music-disc{animation:spinDisc 3s linear infinite}
+.music-btn.playing{box-shadow:0 8px 22px rgba(0,0,0,.4),0 0 0 4px rgba(217,185,106,.18)}
+@keyframes spinDisc{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  .music-btn.playing .music-disc{animation:none}
+}
+</style>
+
+<script>
+// Musik latar: isi MUSIC_SRC dengan path file audio (mis. 'musik.mp3').
+// Dibiarkan kosong sampai file audionya tersedia. Tanpa sumber, tombol
+// musik tetap tampil tapi tidak memutar apa pun.
+var MUSIC_SRC = window.KARTU_MUSIC_ROMANTIC || '';
+var bgMusic = document.getElementById('bgMusic');
+var musicBtn = document.getElementById('musicBtn');
+if (MUSIC_SRC) { bgMusic.src = MUSIC_SRC; }
+bgMusic.volume = 0.5;
+
+function tryPlayMusic() {
+  if (!MUSIC_SRC || !bgMusic.paused) { return; }
+  var p = bgMusic.play();
+  if (p && p.catch) { p.catch(function () { /* ditolak browser, tunggu interaksi */ }); }
+}
+function syncMusicBtn() {
+  var playing = !bgMusic.paused && !bgMusic.ended;
+  musicBtn.classList.toggle('playing', playing);
+  musicBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  musicBtn.setAttribute('aria-label', playing ? 'Hentikan musik latar' : 'Putar musik latar');
+}
+bgMusic.addEventListener('play', syncMusicBtn);
+bgMusic.addEventListener('pause', syncMusicBtn);
+musicBtn.addEventListener('click', function () {
+  if (!MUSIC_SRC) { return; }
+  if (bgMusic.paused) { tryPlayMusic(); } else { bgMusic.pause(); }
+});
+// Coba putar saat load; kalau browser menolak (butuh interaksi),
+// mulai pada pointerdown pertama, sekali saja.
+tryPlayMusic();
+document.addEventListener('pointerdown', tryPlayMusic, { once: true });
+
+// Kelopak bunga jatuh di cover (deterministik, tanpa Math.random liar)
+(function () {
+  var wrap = document.getElementById('petals');
+  if (!wrap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+  for (var i = 0; i < 14; i++) {
+    var s = document.createElement('span');
+    s.className = 'petal';
+    var seed = Math.sin(i * 127.1) * 43758.5453;
+    var r = seed - Math.floor(seed);
+    var seed2 = Math.sin(i * 311.7) * 12543.1234;
+    var r2 = seed2 - Math.floor(seed2);
+    s.style.setProperty('--x', (r * 96).toFixed(1) + '%');
+    s.style.setProperty('--s', (11 + r2 * 11).toFixed(0) + 'px');
+    s.style.setProperty('--d', (9 + r * 7).toFixed(1) + 's');
+    s.style.setProperty('--delay', (-(r2 * 14)).toFixed(1) + 's');
+    s.style.setProperty('--sway', ((r - 0.5) * 70).toFixed(0) + 'px');
+    wrap.appendChild(s);
+  }
+})();
+
+// Hati-hati melayang di penutup
+(function () {
+  var wrap = document.getElementById('floatHearts');
+  if (!wrap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+  var heart = '<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+  for (var i = 0; i < 8; i++) {
+    var s = document.createElement('span');
+    s.className = 'f-heart';
+    s.innerHTML = heart;
+    var seed = Math.sin(i * 97.3) * 23421.6312;
+    var r = seed - Math.floor(seed);
+    s.style.setProperty('--x', (6 + r * 88).toFixed(1) + '%');
+    s.style.setProperty('--s', (12 + r * 16).toFixed(0) + 'px');
+    s.style.setProperty('--d', (10 + r * 6).toFixed(1) + 's');
+    s.style.setProperty('--delay', (-(r * 12)).toFixed(1) + 's');
+    wrap.appendChild(s);
+  }
+})();
+
+// Amplop: buka flap, surat naik, lalu tampilkan surat lengkap
+(function () {
+  var btn = document.getElementById('btnOpen');
+  var env = document.getElementById('envelope');
+  var surat = document.getElementById('surat');
+  var note = document.getElementById('envNote');
+  if (!btn || !env || !surat) { return; }
+  btn.addEventListener('click', function () {
+    if (env.classList.contains('open')) { return; }
+    tryPlayMusic();
+    env.classList.add('open');
+    env.setAttribute('aria-label', 'Amplop surat terbuka');
+    btn.disabled = true;
+    btn.textContent = 'Surat terbuka';
+    note.textContent = 'Dibaca perlahan ya, sayang.';
+    setTimeout(function () {
+      surat.classList.add('show');
+      surat.setAttribute('aria-hidden', 'false');
+      surat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 1100);
+  });
+})();
+
+// Reveal on scroll
+(function () {
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+
+<script>
+(function () {
+  function setText(sel, txt) { if (txt == null) return; var el = document.querySelector(sel); if (el) el.textContent = txt; }
+  function setAll(sel, arr) { if (!arr) return; var els = document.querySelectorAll(sel); els.forEach(function (el, i) { if (arr[i] != null) el.textContent = arr[i]; }); }
+  var FONT_SPECS = {'Baloo 2':'Baloo+2:wght@600;700;800','Fredoka':'Fredoka:wght@500;600;700','Quicksand':'Quicksand:wght@500;600;700','Poppins':'Poppins:wght@500;600;700;800','Montserrat':'Montserrat:wght@600;700;800','Playfair Display':'Playfair+Display:ital,wght@0,600;0,700;0,800;1,600','DM Serif Display':'DM+Serif+Display:ital@0;1','Fraunces':'Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900','Lora':'Lora:ital,wght@0,500;0,600;0,700;1,500','Pacifico':'Pacifico','Dancing Script':'Dancing+Script:wght@600;700','Great Vibes':'Great+Vibes','Caveat':'Caveat:wght@600;700','Comfortaa':'Comfortaa:wght@500;600;700','Rubik':'Rubik:wght@500;600;700;800','Outfit':'Outfit:wght@500;600;700;800','Sora':'Sora:wght@600;700;800','Manrope':'Manrope:wght@500;600;700;800','Plus Jakarta Sans':'Plus+Jakarta+Sans:wght@500;600;700;800','Nunito':'Nunito:wght@400;600;700;800','Kalam':'Kalam:wght@400;700','Josefin Sans':'Josefin+Sans:wght@500;600;700','Space Grotesk':'Space+Grotesk:wght@500;600;700','EB Garamond':'EB+Garamond:ital,wght@0,500;0,600;0,700;1,500','Libre Baskerville':'Libre+Baskerville:ital,wght@0,400;0,700;1,400','Sacramento':'Sacramento','Patrick Hand':'Patrick+Hand','Oswald':'Oswald:wght@500;600;700','Raleway':'Raleway:wght@500;600;700;800','Work Sans':'Work+Sans:wght@500;600;700;800','Cormorant Garamond':'Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500','Jost':'Jost:wght@400;500;600'};
+  var SERIF = {'Playfair Display':1,'DM Serif Display':1,'Fraunces':1,'Lora':1,'EB Garamond':1,'Libre Baskerville':1,'Cormorant Garamond':1};
+  var SCRIPT = {'Pacifico':1,'Dancing Script':1,'Great Vibes':1,'Sacramento':1,'Caveat':1,'Kalam':1,'Patrick Hand':1};
+  function shade(hex, f) {
+    var r = Math.round(parseInt(hex.substr(1,2),16)*f), g = Math.round(parseInt(hex.substr(3,2),16)*f), b = Math.round(parseInt(hex.substr(5,2),16)*f);
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+  function tint(hex, f) {
+    var r = Math.round(parseInt(hex.substr(1,2),16)+(255-parseInt(hex.substr(1,2),16))*f), g = Math.round(parseInt(hex.substr(3,2),16)+(255-parseInt(hex.substr(3,2),16))*f), b = Math.round(parseInt(hex.substr(5,2),16)+(255-parseInt(hex.substr(5,2),16))*f);
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+  var temaCache = null, temaDipasang = null;
+  function wgAmbilTema() {
+    if (!temaCache) {
+      temaCache = fetch('../assets/tema-ultah-pacar.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.json(); }).catch(function () { return []; });
+    }
+    return temaCache;
+  }
+  function wgPasangTema(t) {
+    var w = t.warna || {};
+    var root = document.documentElement.style;
+    if (w.g4) { root.setProperty('--wine-2', w.g4); root.setProperty('--wine', shade(w.g4, .7)); root.setProperty('--wine-0', shade(w.g4, .45)); }
+    if (w.g3) root.setProperty('--wine-3', w.g3);
+    if (w.coral) {
+      root.setProperty('--rose', w.coral);
+      root.setProperty('--rose-soft', tint(w.coral, .3));
+      root.setProperty('--rose-pale', tint(w.coral, .78));
+      root.setProperty('--blush', tint(w.coral, .92));
+    }
+    if (w.cream) { root.setProperty('--cream', w.cream); root.setProperty('--paper', tint(w.cream, .55)); }
+    if (w.yellowDeep) root.setProperty('--gold', w.yellowDeep);
+    if (w.yellow) root.setProperty('--gold-soft', w.yellow);
+    if (w.ink) root.setProperty('--ink', w.ink);
+    if (w.ink2) root.setProperty('--muted', w.ink2);
+    var display = t.fontDisplay, body = t.fontBody;
+    var serif = SCRIPT[display] ? (SERIF[body] ? body : 'Cormorant Garamond') : display;
+    var sans = SERIF[body] ? 'Jost' : body;
+    root.setProperty('--serif', "'" + serif + "',Georgia,serif");
+    root.setProperty('--script', "'" + display + "',cursive");
+    root.setProperty('--sans', "'" + sans + "',-apple-system,sans-serif");
+    var fams = [];
+    [display, serif, sans].forEach(function (f) { if (FONT_SPECS[f] && fams.indexOf(FONT_SPECS[f]) === -1) fams.push(FONT_SPECS[f]); });
+    if (fams.length) {
+      var link = document.getElementById('wg-font-tema');
+      if (!link) { link = document.createElement('link'); link.id = 'wg-font-tema'; link.rel = 'stylesheet'; document.head.appendChild(link); }
+      link.href = 'https://fonts.googleapis.com/css2?family=' + fams.join('&family=') + '&display=swap';
+    }
+    if (t.confetti) window.WG_CONFETTI = t.confetti;
+  }
+  function wgSetTema(id) {
+    if (!id || id === temaDipasang) return;
+    temaDipasang = id;
+    wgAmbilTema().then(function (list) {
+      var t = null;
+      (list || []).forEach(function (x) { if (x.id === id) t = x; });
+      if (t) wgPasangTema(t);
+    });
+  }
+  var temaDariUrl = new URLSearchParams(location.search).get('tema');
+  function wgApplyData(d) {
+    wgSetTema(temaDariUrl || d.tema);
+    if (d.penerima) document.title = 'Selamat Ulang Tahun, ' + d.penerima + ' | Kartu dari ' + (d.pengirim || '');
+    setText('.cover-name', d.penerima);
+    setText('.cover-date span:nth-child(2)', d.tanggal);
+    setText('.cover-from b', d.pengirim);
+    setText('.env-letter .to', d.penerima ? 'Untuk ' + d.penerima : null);
+    setText('.env-letter .from', d.pengirim ? 'dari ' + d.pengirim : null);
+    setText('#amplop .sec-title', d.judulAmplop);
+    setText('#amplop .sec-lede', d.ledeAmplop);
+    setText('.letter-date', d.tanggal);
+    setText('.letter-greet', d.sapaan);
+    setAll('.surat .body', d.surat);
+    setText('.letter-close small', d.frasaPenutup);
+    setText('.signature', d.pengirim);
+    if (d.alasan) {
+      document.querySelectorAll('.reason').forEach(function (el, i) {
+        var it = d.alasan[i]; if (!it) return;
+        var h = el.querySelector('h3'); if (h) h.textContent = it.judul;
+        var p = el.querySelector('p'); if (p) p.textContent = it.isi;
+      });
+    }
+    if (d.momen) {
+      document.querySelectorAll('.moment').forEach(function (el, i) {
+        var it = d.momen[i]; if (!it) return;
+        var w = el.querySelector('.when'); if (w) w.textContent = it.ket;
+        var h = el.querySelector('h3'); if (h) h.textContent = it.judul;
+        var p = el.querySelector('p:not(.when)'); if (p) p.textContent = it.isi;
+      });
+    }
+    if (d.teksBesar) {
+      var bs = document.querySelector('#penutup .big-script');
+      if (bs) bs.innerHTML = String(d.teksBesar).split(/\n|
+/).map(function (x) {
+        return x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      }).join('<br>');
+    }
+    setText('#penutup .sub', d.subPenutup);
+    if (d.waPengirim) {
+      var a = document.querySelector('.btn-wa');
+      if (a) {
+        var msg = d.pesanBalas || ('Halo ' + (d.pengirim || '') + ', aku sudah membaca kartunya. Terima kasih ya, sayang.');
+        a.href = 'https://wa.me/' + d.waPengirim + '?text=' + encodeURIComponent(msg);
+      }
+    }
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'wg-preview' && e.data.data) wgApplyData(e.data.data);
+  });
+  fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('no data'); return r.json(); })
+    .then(function (d) { wgApplyData(d); })
+    .catch(function () { /* tanpa data.json, tampilkan isi bawaan template */ });
+})();
+</script>
+</body>
+</html>
