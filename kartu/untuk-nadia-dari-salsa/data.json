@@ -6,10 +6,22 @@
   "kickerUcapan": "Untuk teman sekosku",
   "judulUcapan": "Nad, selamat bertambah dewasa",
   "subUcapan": "Tenang, angkanya tidak aku tulis di sini. Biar jadi rahasia kita berdua saja.",
+  "judulKue": "Tiup lilinnya, Nad!",
+  "subKue": "Ketuk lilinnya satu per satu sampai padam. Jangan lupa ucapkan doa dalam hati dulu.",
+  "teksWish": "Yeay, semua lilin padam! Doanya pasti terkabul. Amin!",
+  "kickerPenutup": "Terakhir, dari Salsa",
+  "judulPenutup": "Sekali lagi, selamat ulang tahun!",
+  "teksLove": "Teman selamanya",
+  "waPengirim": "6287873092973",
+  "pesanBalas": "Halo Salsa, makasih kartu ulang tahunnya! Lucu banget, aku suka!",
   "surat": [
     "Hai, Nadia. Selamat ulang tahun ya. Makasih sudah jadi teman sekos yang selalu siap sedia, dari menemani begadang mengerjakan tugas sampai berbagi mi instan di akhir bulan.",
     "Semoga tahun ini kamu makin bahagia, makin kuat, dan IPK-nya makin bersinar. Kalau ada rezeki lebih, jangan lupa traktir aku seperti biasa.",
     "Seriusnya, aku bangga sama kamu. Terus jadi Nadia yang aku kenal ya, yang kalemnya pas, baiknya kebangetan, dan ketawanya paling gampang ketularan."
+  ],
+  "penutup": [
+    "Terima kasih sudah jadi teman sekos terbaik. Sampai lulus dan sesudahnya, tetap temenan ya.",
+    "Peluk jauh dari Salsa."
   ],
   "doa": [
     {
@@ -24,17 +36,5 @@
       "judul": "Doa Bahagia",
       "isi": "Semoga tahun ini penuh hal baik, orang baik, dan kabar baik. Dan semoga kita tetap sekos dan tetap berteman sampai lulus nanti."
     }
-  ],
-  "judulKue": "Tiup lilinnya, Nad!",
-  "subKue": "Ketuk lilinnya satu per satu sampai padam. Jangan lupa ucapkan doa dalam hati dulu.",
-  "teksWish": "Yeay, semua lilin padam! Doanya pasti terkabul. Amin!",
-  "kickerPenutup": "Terakhir, dari Salsa",
-  "judulPenutup": "Sekali lagi, selamat ulang tahun!",
-  "penutup": [
-    "Terima kasih sudah jadi teman sekos terbaik. Sampai lulus dan sesudahnya, tetap temenan ya.",
-    "Peluk jauh dari Salsa."
-  ],
-  "teksLove": "Teman selamanya",
-  "waPengirim": "6287873092973",
-  "pesanBalas": "Halo Salsa, makasih kartu ulang tahunnya! Lucu banget, aku suka!"
+  ]
 }
