@@ -623,8 +623,94 @@
     }
     return katalogMusikCache;
   }
-  function wgSetMusik(id) {
+  var wgYt = null, wgSudahSentuh = false;
+  function wgSetKreditMusik(teks) {
+    var el = document.querySelector('.wg-kredit-musik');
+    if (el) { el.textContent = teks || ''; el.style.display = teks ? 'block' : 'none'; }
+  }
+  function wgYtMuatApi() {
+    return new Promise(function (res) {
+      if (window.YT && YT.Player) { res(); return; }
+      var tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+      var n = 0;
+      var t = setInterval(function () {
+        n++;
+        if ((window.YT && YT.Player) || n > 30) { clearInterval(t); res(); }
+      }, 200);
+    });
+  }
+  function wgYtMain() { if (wgYt && wgYt.player && wgYt.player.playVideo) { try { wgYt.player.playVideo(); } catch (e) {} } }
+  function wgYtJeda() { if (wgYt && wgYt.player && wgYt.player.pauseVideo) { try { wgYt.player.pauseVideo(); } catch (e) {} } }
+  function wgYtSiapkan(idYt) {
+    wgYtMuatApi().then(function () {
+      if (!window.YT || !YT.Player) return;
+      if (wgYt && wgYt.id === idYt && wgYt.player) { if (wgSudahSentuh) wgYtMain(); return; }
+      var wadah = document.getElementById('wgYtWadah');
+      if (!wadah) {
+        wadah = document.createElement('div');
+        wadah.id = 'wgYtWadah';
+        wadah.style.cssText = 'position:fixed;width:4px;height:4px;left:-8px;top:-8px;overflow:hidden;opacity:0;pointer-events:none';
+        wadah.innerHTML = '<div id="wgYtPlayer"></div>';
+        document.body.appendChild(wadah);
+      }
+      wgYt = { id: idYt, player: null };
+      new YT.Player('wgYtPlayer', {
+        videoId: idYt,
+        playerVars: { autoplay: 0, loop: 1, playlist: idYt, controls: 0, playsinline: 1 },
+        events: {
+          onReady: function (e) {
+            if (wgYt) wgYt.player = e.target;
+            try { e.target.setVolume(50); } catch (err) {}
+            if (wgSudahSentuh && musikAktif === 'youtube') wgYtMain();
+          },
+          onStateChange: function (e) {
+            var au = document.getElementById('bgMusic');
+            if (!au) return;
+            if (e.data === YT.PlayerState.PLAYING) au.dispatchEvent(new Event('play'));
+            else if (e.data === YT.PlayerState.PAUSED) au.dispatchEvent(new Event('pause'));
+          }
+        }
+      });
+    });
+  }
+  document.addEventListener('pointerdown', function (e) {
+    wgSudahSentuh = true;
+    if (musikAktif === 'youtube' && !(e.target.closest && e.target.closest('#musicBtn'))) wgYtMain();
+  }, true);
+  (function () {
+    var b = document.getElementById('musicBtn');
+    if (b) b.addEventListener('click', function () {
+      if (musikAktif !== 'youtube' || !wgYt || !wgYt.player || !wgYt.player.getPlayerState) return;
+      if (wgYt.player.getPlayerState() === 1) wgYtJeda(); else wgYtMain();
+    });
+  })();
+  function wgSetMusik(id, ytId) {
     if (!id) return;
+    if (id === 'youtube') {
+      wgSetKreditMusik('Musik diputar dari YouTube');
+      if (musikAktif === 'youtube' && wgYt && wgYt.id === ytId) return;
+      musikAktif = 'youtube';
+      var auY = document.getElementById('bgMusic');
+      if (auY) { try { auY.pause(); } catch (e) {} auY.removeAttribute('src'); auY.load(); }
+      if (ytId) wgYtSiapkan(ytId);
+      return;
+    }
+    if (wgYt) wgYtJeda();
+    if (id === 'kustom') {
+      wgSetKreditMusik('Musik pilihan pengirim kartu');
+      if (musikAktif === 'kustom') return;
+      musikAktif = 'kustom';
+      var auK = document.getElementById('bgMusic');
+      if (auK) {
+        var sedangMainK = !auK.paused && !auK.ended;
+        auK.src = 'musik-kustom.mp3';
+        auK.load();
+        if (sedangMainK) { var pK = auK.play(); if (pK) pK.catch(function () {}); }
+      }
+      return;
+    }
     wgKatalogMusik().then(function (list) {
       var el = document.querySelector('.wg-kredit-musik');
       var t = null;
@@ -644,7 +730,7 @@
     document.head.appendChild(sc);
   }
   function wgApplyData(d) {
-    wgSetMusik(d.musik);
+    wgSetMusik(d.musik, d.musikYoutube);
     wgSetTema(temaDariUrl || d.tema);
     if (d.judul) document.title = d.judul + ' | WebGampang';
     if (d.tanggalISO) window.WG_TARGET_ISO = d.tanggalISO;

@@ -64,6 +64,11 @@
   .musik-row .nm { flex: 1; font-size: 13px; font-weight: 700; line-height: 1.3; }
   .musik-row .ar { font-size: 11px; color: #5a6b64; font-weight: 400; display: block; }
   .musik-play { border: 1px solid #cbd8d2; background: #fbfcfc; border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; flex-shrink: 0; cursor: pointer; }
+  .sumber-row { display: flex; align-items: center; gap: 9px; border: 1px solid #e0e7e3; border-radius: 10px; padding: 9px 11px; margin-bottom: 7px; cursor: pointer; background: #fff; font-size: 13px; font-weight: 700; }
+  .sumber-row.sel { border-color: #12b76a; background: #e7f8ee; }
+  .sumber-row .ket { display: block; font-size: 11px; font-weight: 400; color: #5a6b64; }
+  .musik-panel { margin: 4px 0 10px; }
+  .musik-status { font-size: 12px; color: #40514a; margin-top: 7px; line-height: 1.5; }
   .tema-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 6px; }
   .tema-chip { border: 2px solid transparent; border-radius: 11px; overflow: hidden; cursor: pointer; background: #fff; text-align: left; padding: 0; font: inherit; }
   .tema-chip .sw { height: 54px; }
@@ -148,8 +153,24 @@
 
       <section data-sec="musik">
         <h2>Pilih lagu latar</h2>
-        <p class="desc">Klik Putar untuk mendengar cuplikannya, lalu klik lagunya untuk memilih. Lagu tetap menyala otomatis saat halaman dibuka, seperti biasa.</p>
-        <div id="musikList"></div>
+        <p class="desc">Ada tiga cara mengisi lagu latar kartumu: pilih dari perpustakaan kami, unggah MP3 milikmu, atau tempel link YouTube.</p>
+        <div class="sumber-row" data-sumber="pustaka">Perpustakaan lagu<span class="ket">Lagu bebas lisensi, siap pakai</span></div>
+        <div class="sumber-row" data-sumber="unggah">Unggah MP3 sendiri<span class="ket">Lagu favoritmu, berkas MP3 sampai 6 MB</span></div>
+        <div class="sumber-row" data-sumber="youtube">Link YouTube<span class="ket">Diputar langsung dari YouTube</span></div>
+        <div class="musik-panel" id="panelPustaka">
+          <p class="desc">Klik Putar untuk mendengar cuplikannya, lalu klik lagunya untuk memilih. Lagu menyala otomatis saat kartu dibuka, seperti biasa.</p>
+          <div id="musikList"></div>
+        </div>
+        <div class="musik-panel" id="panelUnggah" style="display:none">
+          <p class="desc">Pilih berkas MP3 dari perangkatmu, lalu tekan Simpan Perubahan untuk memasangnya. Pakai lagu yang memang berhak kamu gunakan.</p>
+          <input id="fileMusik" type="file" accept="audio/mpeg,.mp3">
+          <p class="musik-status" id="statusUnggah"></p>
+        </div>
+        <div class="musik-panel" id="panelYoutube" style="display:none">
+          <p class="desc">Tempel link video YouTube lagu pilihanmu. Musik diputar dari YouTube, jadi videonya harus tetap tersedia dan bisa disematkan di situs lain. Di sebagian HP musik baru mulai setelah layar disentuh, dan ketukan pertama tamu akan memulainya.</p>
+          <input id="ytLink" type="text" placeholder="https://www.youtube.com/watch?v=...">
+          <p class="musik-status" id="ytInfo"></p>
+        </div>
       </section>
 
       <section data-sec="surat">
@@ -283,7 +304,8 @@
   function collect() {
     var d = JSON.parse(JSON.stringify(data));
     d.tema = selectedTema;
-    d.musik = selectedMusik;
+    d.musik = musikSumber === 'unggah' ? 'kustom' : (musikSumber === 'youtube' ? 'youtube' : selectedMusik);
+    d.musikYoutube = musikSumber === 'youtube' ? ytIdVal : '';
     document.querySelectorAll('[data-key]').forEach(function (el) { d[el.getAttribute('data-key')] = el.value.trim(); });
     document.querySelectorAll('[data-list]').forEach(function (el) {
       var k = el.getAttribute('data-list');
@@ -368,6 +390,38 @@
     btnSave.disabled = true;
     btnSave.textContent = 'Menyimpan...';
     showBanner('busy', 'Sedang menyimpan perubahanmu...');
+    if (musikSumber === 'youtube' && !ytIdVal) {
+      showBanner('err', 'Link YouTube belum valid. Tempel link video YouTube yang benar, atau ganti sumber lagu.');
+      btnSave.disabled = false;
+      btnSave.textContent = 'Simpan Perubahan';
+      return;
+    }
+    if (musikSumber === 'unggah' && berkasMusikBaru) {
+      showBanner('busy', 'Mengunggah lagumu dulu...');
+      try {
+        var ru = await fetch(WORKER + '/musik-upload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug: slug, token: token, b64: berkasMusikBaru.b64 })
+        });
+        var ju = await ru.json().catch(function () { return {}; });
+        if (!ru.ok || !ju.ok) {
+          showBanner('err', ju.error || 'Gagal mengunggah lagu. Coba lagi sebentar lagi.');
+          btnSave.disabled = false;
+          btnSave.textContent = 'Simpan Perubahan';
+          return;
+        }
+        berkasMusikBaru = null;
+        var su = document.getElementById('statusUnggah');
+        if (su) su.textContent = 'Lagu unggahan tersimpan di kartu ini.';
+      } catch (e) {
+        showBanner('err', 'Tidak bisa terhubung untuk mengunggah lagu. Periksa koneksimu lalu coba lagi.');
+        btnSave.disabled = false;
+        btnSave.textContent = 'Simpan Perubahan';
+        return;
+      }
+      showBanner('busy', 'Sedang menyimpan perubahanmu...');
+    }
     try {
       var res = await fetch(WORKER + '/save', {
         method: 'POST',
@@ -393,6 +447,64 @@
   var audioPreview = null, previewMusikId = null;
   var LABEL_SUASANA = { tren: 'Sedang Tren', ceria: 'Ceria', romantis: 'Romantis & Lembut', santai: 'Santai', semangat: 'Semangat', megah: 'Megah & Sinematik', timur: 'Nuansa Timur', tradisional: 'Tradisional' };
   var URUTAN_SUASANA = ['tren', 'ceria', 'romantis', 'santai', 'semangat', 'megah', 'timur', 'tradisional'];
+  var musikSumber = 'pustaka';
+  var ytIdVal = '';
+  var berkasMusikBaru = null;
+  function ytAmbilId(s) {
+    s = (s || '').trim();
+    if (/^[A-Za-z0-9_-]{6,20}$/.test(s)) return s;
+    var m = s.match(/[?&]v=([A-Za-z0-9_-]{6,20})/) || s.match(/youtu\.be\/([A-Za-z0-9_-]{6,20})/) || s.match(/shorts\/([A-Za-z0-9_-]{6,20})/) || s.match(/embed\/([A-Za-z0-9_-]{6,20})/) || s.match(/live\/([A-Za-z0-9_-]{6,20})/);
+    return m ? m[1] : '';
+  }
+  function tandaiKotor() {
+    isDirty = true;
+    document.getElementById('dirty').classList.add('on');
+  }
+  function renderSumberMusik() {
+    document.querySelectorAll('[data-sumber]').forEach(function (r) {
+      r.classList.toggle('sel', r.getAttribute('data-sumber') === musikSumber);
+    });
+    var pp = document.getElementById('panelPustaka'); if (pp) pp.style.display = musikSumber === 'pustaka' ? '' : 'none';
+    var pu = document.getElementById('panelUnggah'); if (pu) pu.style.display = musikSumber === 'unggah' ? '' : 'none';
+    var py = document.getElementById('panelYoutube'); if (py) py.style.display = musikSumber === 'youtube' ? '' : 'none';
+  }
+  function initSumberMusik() {
+    document.querySelectorAll('[data-sumber]').forEach(function (r) {
+      r.addEventListener('click', function () {
+        musikSumber = r.getAttribute('data-sumber');
+        tandaiKotor();
+        renderSumberMusik();
+        jadwalPreview();
+      });
+    });
+    var yl = document.getElementById('ytLink');
+    if (yl) yl.addEventListener('input', function () {
+      ytIdVal = ytAmbilId(yl.value);
+      var info = document.getElementById('ytInfo');
+      if (info) info.textContent = yl.value.trim() === '' ? '' : (ytIdVal ? 'Video terdeteksi. Musik akan diputar dari YouTube.' : 'Link ini belum terbaca sebagai video YouTube. Periksa lagi linknya.');
+      tandaiKotor();
+      jadwalPreview();
+    });
+    var fm = document.getElementById('fileMusik');
+    if (fm) fm.addEventListener('change', function () {
+      var st = document.getElementById('statusUnggah');
+      var f = fm.files && fm.files[0];
+      if (!f) { berkasMusikBaru = null; return; }
+      if (!/\.mp3$/i.test(f.name) && f.type !== 'audio/mpeg') { if (st) st.textContent = 'Berkas harus MP3.'; berkasMusikBaru = null; return; }
+      if (f.size > 6 * 1024 * 1024) { if (st) st.textContent = 'Ukuran lagu ' + (f.size / 1048576).toFixed(1) + ' MB, melebihi batas 6 MB. Pilih lagu yang lebih kecil.'; berkasMusikBaru = null; return; }
+      var rd = new FileReader();
+      rd.onload = function () {
+        var hasil = String(rd.result || '');
+        var koma = hasil.indexOf(',');
+        berkasMusikBaru = { b64: koma >= 0 ? hasil.slice(koma + 1) : hasil };
+        if (st) st.textContent = 'Siap diunggah: ' + f.name + ' (' + (f.size / 1048576).toFixed(1) + ' MB). Tekan Simpan Perubahan untuk memasangnya.';
+        tandaiKotor();
+      };
+      rd.onerror = function () { if (st) st.textContent = 'Berkas tidak bisa dibaca. Coba berkas lain.'; };
+      rd.readAsDataURL(f);
+    });
+    renderSumberMusik();
+  }
   function renderMusikList() {
     var el = document.getElementById('musikList');
     if (!el) return;
@@ -422,6 +534,7 @@
         btn.addEventListener('click', function (ev) { ev.stopPropagation(); putarPreviewMusik(t, btn); });
         row.appendChild(btn);
         row.addEventListener('click', function () {
+          musikSumber = 'pustaka'; renderSumberMusik();
           selectedMusik = t.id;
           isDirty = true;
           document.getElementById('dirty').classList.add('on');
@@ -507,9 +620,12 @@
     } catch (e) { gateMsg.textContent = 'Data kartu tidak bisa dimuat. Hubungi WebGampang untuk dibantu.'; return; }
     selectedTema = data.tema || 'pesta-klasik';
     selectedMusik = data.musik || 'ceria-utama';
+    if (data.musik === 'kustom') { musikSumber = 'unggah'; var su0 = document.getElementById('statusUnggah'); if (su0) su0.textContent = 'Kartu ini memakai lagu unggahan. Pilih berkas baru bila mau menggantinya.'; }
+    if (data.musik === 'youtube') { musikSumber = 'youtube'; ytIdVal = data.musikYoutube || ''; var yl0 = document.getElementById('ytLink'); if (yl0 && ytIdVal) yl0.value = 'https://www.youtube.com/watch?v=' + ytIdVal; var yi0 = document.getElementById('ytInfo'); if (yi0 && ytIdVal) yi0.textContent = 'Video terdeteksi. Musik akan diputar dari YouTube.'; }
     fillForm(data);
     muatTema();
     muatMusik();
+    initSumberMusik();
     document.getElementById('docName').textContent = 'Kartu untuk ' + (data.penerima || slug);
     document.getElementById('btnOpen').href = '../kartu/' + slug + '/';
     frame.src = '../kartu/' + slug + '/';
