@@ -555,6 +555,7 @@
   })();
 </script>
 
+<p class="wg-kredit-musik" style="display:none;text-align:center;font-size:10px;line-height:1.5;opacity:.55;padding:12px 18px 6px"></p>
 <script>
 (function () {
   function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
@@ -615,7 +616,35 @@
     });
   }
   var temaDariUrl = new URLSearchParams(location.search).get('tema');
+    var musikAktif = null, katalogMusikCache = null;
+  function wgKatalogMusik() {
+    if (!katalogMusikCache) {
+      katalogMusikCache = fetch('../assets/musik-katalog.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return []; });
+    }
+    return katalogMusikCache;
+  }
+  function wgSetMusik(id) {
+    if (!id) return;
+    wgKatalogMusik().then(function (list) {
+      var el = document.querySelector('.wg-kredit-musik');
+      var t = null;
+      (list || []).forEach(function (x) { if (x.id === id) t = x; });
+      if (el) { el.textContent = t && t.kredit ? t.kredit : ''; el.style.display = t && t.kredit ? 'block' : 'none'; }
+    });
+    if (id === musikAktif) return;
+    musikAktif = id;
+    var sc = document.createElement('script');
+    sc.src = '../assets/musik/' + id + '.js';
+    sc.onload = function () {
+      var uri = window.KARTU_MUSIK_PILIHAN;
+      if (!uri) return;
+      var au = document.getElementById('bgMusic');
+      if (au) { var sedangMain = !au.paused && !au.ended; au.src = uri; au.load(); if (sedangMain) { var p = au.play(); if (p) p.catch(function () {}); } }
+    };
+    document.head.appendChild(sc);
+  }
   function wgApplyData(d) {
+    wgSetMusik(d.musik);
     wgSetTema(temaDariUrl || d.tema);
     if (d.judul) document.title = d.judul + ' | WebGampang';
     if (d.tanggalISO) window.WG_TARGET_ISO = d.tanggalISO;

@@ -58,6 +58,12 @@
   .gate { max-width: 520px; margin: 60px auto; background: #fff; border-radius: 16px; padding: 26px; box-shadow: 0 10px 34px rgba(20,30,25,.10); }
   .gate h1 { font-size: 20px; margin-bottom: 8px; }
   .gate p { font-size: 14px; color: #44554d; line-height: 1.6; }
+  .musik-grup { font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #5a6b64; margin: 14px 0 6px; }
+  .musik-row { display: flex; align-items: center; gap: 9px; border: 1px solid #e0e7e3; border-radius: 10px; padding: 8px 10px; margin-bottom: 7px; cursor: pointer; background: #fff; }
+  .musik-row.sel { border-color: #12b76a; background: #e7f8ee; }
+  .musik-row .nm { flex: 1; font-size: 13px; font-weight: 700; line-height: 1.3; }
+  .musik-row .ar { font-size: 11px; color: #5a6b64; font-weight: 400; display: block; }
+  .musik-play { border: 1px solid #cbd8d2; background: #fbfcfc; border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; flex-shrink: 0; cursor: pointer; }
   .tema-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 6px; }
   .tema-chip { border: 2px solid transparent; border-radius: 11px; overflow: hidden; cursor: pointer; background: #fff; text-align: left; padding: 0; font: inherit; }
   .tema-chip .sw { height: 54px; }
@@ -112,6 +118,7 @@
     <nav class="rail" id="rail">
       <button type="button" data-sec="sampul" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 4-4 5 5"/></svg>Sampul</button>
       <button type="button" data-sec="tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-.8-.6-1.3-.6-2.1 0-.9.7-1.6 1.8-1.6H17a4.5 4.5 0 0 0 4.5-4.5C21.3 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="11" cy="7.5" r="1.3" fill="currentColor"/><circle cx="16" cy="8.5" r="1.3" fill="currentColor"/></svg>Tema</button>
+      <button type="button" data-sec="musik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18.5V6l11-2v11.5"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></svg>Musik</button>
       <button type="button" data-sec="surat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Surat</button>
       <button type="button" data-sec="alasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.3-9-9c-1.2-3 .8-6 3.7-6C9 5 11 7 12 9c1-2 3-4 5.3-4C20.2 5 22.2 8 21 11c-2 4.7-9 9-9 9z"/></svg>Alasan</button>
       <button type="button" data-sec="momen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21h16M5 21v-6h14v6M5 15c2 1.5 4-1 7 0s5-1.5 7 0M12 11V8M12 5.5a1.3 1.3 0 1 0 0 .01"/></svg>Momen</button>
@@ -135,6 +142,12 @@
         <h2>Pilih tema</h2>
         <p class="desc">Tema mengubah warna, huruf, dan suasana seluruh kartu. Pratinjau di kanan langsung berubah.</p>
         <div class="tema-grid" id="temaGrid"></div>
+      </section>
+
+      <section data-sec="musik">
+        <h2>Pilih lagu latar</h2>
+        <p class="desc">Klik Putar untuk mendengar cuplikannya, lalu klik lagunya untuk memilih. Lagu tetap menyala otomatis saat halaman dibuka, seperti biasa.</p>
+        <div id="musikList"></div>
       </section>
 
       <section data-sec="surat">
@@ -250,6 +263,8 @@
   var data = null;
   var isDirty = false;
   var selectedTema = 'mawar-klasik';
+  var selectedMusik = 'romantis-utama';
+  var daftarMusik = [];
   var daftarTema = [];
 
   function showBanner(kind, msg) { banner.className = 'banner ' + kind; banner.textContent = msg; }
@@ -280,6 +295,7 @@
   function collect() {
     var d = JSON.parse(JSON.stringify(data));
     d.tema = selectedTema;
+    d.musik = selectedMusik;
     document.querySelectorAll('[data-key]').forEach(function (el) { d[el.getAttribute('data-key')] = el.value.trim(); });
     document.querySelectorAll('[data-list]').forEach(function (el) {
       var k = el.getAttribute('data-list');
@@ -386,6 +402,77 @@
     btnSave.textContent = 'Simpan Perubahan';
   });
 
+  var cacheMusikUri = {};
+  var audioPreview = null, previewMusikId = null;
+  var LABEL_SUASANA = { tren: 'Sedang Tren', ceria: 'Ceria', romantis: 'Romantis & Lembut', santai: 'Santai', semangat: 'Semangat', megah: 'Megah & Sinematik', timur: 'Nuansa Timur', tradisional: 'Tradisional' };
+  var URUTAN_SUASANA = ['tren', 'ceria', 'romantis', 'santai', 'semangat', 'megah', 'timur', 'tradisional'];
+  function renderMusikList() {
+    var el = document.getElementById('musikList');
+    if (!el) return;
+    el.innerHTML = '';
+    URUTAN_SUASANA.forEach(function (k) {
+      var grup = daftarMusik.filter(function (t) { return t.suasana === k; });
+      if (!grup.length) return;
+      var g = document.createElement('div');
+      g.className = 'musik-grup';
+      g.textContent = LABEL_SUASANA[k] || k;
+      el.appendChild(g);
+      grup.forEach(function (t) {
+        var row = document.createElement('div');
+        row.className = 'musik-row' + (t.id === selectedMusik ? ' sel' : '');
+        var nm = document.createElement('div');
+        nm.className = 'nm';
+        nm.textContent = t.nama;
+        var ar = document.createElement('span');
+        ar.className = 'ar';
+        ar.textContent = t.artis || '';
+        nm.appendChild(ar);
+        row.appendChild(nm);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'musik-play';
+        btn.textContent = previewMusikId === t.id ? 'Berhenti' : 'Putar';
+        btn.addEventListener('click', function (ev) { ev.stopPropagation(); putarPreviewMusik(t, btn); });
+        row.appendChild(btn);
+        row.addEventListener('click', function () {
+          selectedMusik = t.id;
+          isDirty = true;
+          document.getElementById('dirty').classList.add('on');
+          renderMusikList();
+          jadwalPreview();
+        });
+        el.appendChild(row);
+      });
+    });
+  }
+  function putarPreviewMusik(t, btn) {
+    if (previewMusikId === t.id && audioPreview) {
+      audioPreview.pause(); audioPreview = null; previewMusikId = null;
+      renderMusikList();
+      return;
+    }
+    function main(uri) {
+      if (audioPreview) audioPreview.pause();
+      audioPreview = new Audio(uri);
+      previewMusikId = t.id;
+      var p = audioPreview.play();
+      if (p) p.catch(function () {});
+      renderMusikList();
+    }
+    if (cacheMusikUri[t.id]) { main(cacheMusikUri[t.id]); return; }
+    btn.textContent = 'Memuat...';
+    var sc = document.createElement('script');
+    sc.src = '../kartu/assets/musik/' + t.id + '.js';
+    sc.onload = function () { cacheMusikUri[t.id] = window.KARTU_MUSIK_PILIHAN; main(cacheMusikUri[t.id]); };
+    sc.onerror = function () { btn.textContent = 'Gagal'; };
+    document.head.appendChild(sc);
+  }
+  function muatMusik() {
+    fetch('../kartu/assets/musik-katalog.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (list) { daftarMusik = list || []; renderMusikList(); })
+      .catch(function () { /* daftar lagu gagal dimuat, editor tetap jalan */ });
+  }
   function gradTema(w) {
     return 'linear-gradient(168deg,' + w.g1 + ' 0%,' + w.g2 + ' 38%,' + w.g3 + ' 78%,' + w.g4 + ' 100%)';
   }
@@ -432,8 +519,10 @@
       data = await r2.json();
     } catch (e) { gateMsg.textContent = 'Data kartu tidak bisa dimuat. Hubungi WebGampang untuk dibantu.'; return; }
     selectedTema = data.tema || 'mawar-klasik';
+    selectedMusik = data.musik || 'romantis-utama';
     fillForm(data);
     muatTema();
+    muatMusik();
     document.getElementById('docName').textContent = 'Kartu untuk ' + (data.penerima || slug);
     document.getElementById('btnOpen').href = '../kartu/' + slug + '/';
     frame.src = '../kartu/' + slug + '/';
