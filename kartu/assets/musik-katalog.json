@@ -1,0 +1,216 @@
+[
+ {
+  "id": "event-utama",
+  "nama": "Lagu Bawaan Event",
+  "artis": "WebGampang",
+  "suasana": "semangat"
+ },
+ {
+  "id": "romantis-utama",
+  "nama": "Lagu Bawaan Romantis",
+  "artis": "WebGampang",
+  "suasana": "romantis"
+ },
+ {
+  "id": "ceria-utama",
+  "nama": "Lagu Bawaan Ceria",
+  "artis": "WebGampang",
+  "suasana": "ceria"
+ },
+ {
+  "id": "monkeys-spinning-monkeys",
+  "nama": "Monkeys Spinning Monkeys",
+  "artis": "Kevin MacLeod",
+  "suasana": "tren",
+  "kredit": "Musik: \"Monkeys Spinning Monkeys\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "sneaky-snitch",
+  "nama": "Sneaky Snitch",
+  "artis": "Kevin MacLeod",
+  "suasana": "tren",
+  "kredit": "Musik: \"Sneaky Snitch\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "local-forecast-elevator",
+  "nama": "Local Forecast - Elevator",
+  "artis": "Kevin MacLeod",
+  "suasana": "tren",
+  "kredit": "Musik: \"Local Forecast - Elevator\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "fluffing-a-duck",
+  "nama": "Fluffing a Duck",
+  "artis": "Kevin MacLeod",
+  "suasana": "tren",
+  "kredit": "Musik: \"Fluffing a Duck\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "carefree",
+  "nama": "Carefree",
+  "artis": "Kevin MacLeod",
+  "suasana": "tren",
+  "kredit": "Musik: \"Carefree\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "wallpaper",
+  "nama": "Wallpaper",
+  "artis": "Kevin MacLeod",
+  "suasana": "tren",
+  "kredit": "Musik: \"Wallpaper\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "merry-go",
+  "nama": "Merry Go",
+  "artis": "Kevin MacLeod",
+  "suasana": "ceria",
+  "kredit": "Musik: \"Merry Go\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "life-of-riley",
+  "nama": "Life of Riley",
+  "artis": "Kevin MacLeod",
+  "suasana": "ceria",
+  "kredit": "Musik: \"Life of Riley\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "jaunty-gumption",
+  "nama": "Jaunty Gumption",
+  "artis": "Kevin MacLeod",
+  "suasana": "ceria",
+  "kredit": "Musik: \"Jaunty Gumption\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "the-builder",
+  "nama": "The Builder",
+  "artis": "Kevin MacLeod",
+  "suasana": "ceria",
+  "kredit": "Musik: \"The Builder\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "gymnopedie-no-1",
+  "nama": "Gymnopedie No 1",
+  "artis": "Kevin MacLeod",
+  "suasana": "romantis",
+  "kredit": "Musik: \"Gymnopedie No 1\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "inspired",
+  "nama": "Inspired",
+  "artis": "Kevin MacLeod",
+  "suasana": "romantis",
+  "kredit": "Musik: \"Inspired\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "heart-of-nowhere",
+  "nama": "Heart of Nowhere",
+  "artis": "Kevin MacLeod",
+  "suasana": "romantis",
+  "kredit": "Musik: \"Heart of Nowhere\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "inner-light",
+  "nama": "Inner Light",
+  "artis": "Kevin MacLeod",
+  "suasana": "romantis",
+  "kredit": "Musik: \"Inner Light\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "backbay-lounge",
+  "nama": "Backbay Lounge",
+  "artis": "Kevin MacLeod",
+  "suasana": "santai",
+  "kredit": "Musik: \"Backbay Lounge\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "bossa-antigua",
+  "nama": "Bossa Antigua",
+  "artis": "Kevin MacLeod",
+  "suasana": "santai",
+  "kredit": "Musik: \"Bossa Antigua\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "lobby-time",
+  "nama": "Lobby Time",
+  "artis": "Kevin MacLeod",
+  "suasana": "santai",
+  "kredit": "Musik: \"Lobby Time\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "funk-game-loop",
+  "nama": "Funk Game Loop",
+  "artis": "Kevin MacLeod",
+  "suasana": "semangat",
+  "kredit": "Musik: \"Funk Game Loop\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "itty-bitty-8-bit",
+  "nama": "Itty Bitty 8 Bit",
+  "artis": "Kevin MacLeod",
+  "suasana": "semangat",
+  "kredit": "Musik: \"Itty Bitty 8 Bit\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "pixel-peeker-polka",
+  "nama": "Pixel Peeker Polka - faster",
+  "artis": "Kevin MacLeod",
+  "suasana": "semangat",
+  "kredit": "Musik: \"Pixel Peeker Polka - faster\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "george-street-shuffle",
+  "nama": "George Street Shuffle",
+  "artis": "Kevin MacLeod",
+  "suasana": "semangat",
+  "kredit": "Musik: \"George Street Shuffle\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "five-armies",
+  "nama": "Five Armies",
+  "artis": "Kevin MacLeod",
+  "suasana": "megah",
+  "kredit": "Musik: \"Five Armies\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "sovereign",
+  "nama": "Sovereign",
+  "artis": "Kevin MacLeod",
+  "suasana": "megah",
+  "kredit": "Musik: \"Sovereign\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "lightless-dawn",
+  "nama": "Lightless Dawn",
+  "artis": "Kevin MacLeod",
+  "suasana": "megah",
+  "kredit": "Musik: \"Lightless Dawn\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "ibn-al-noor",
+  "nama": "Ibn Al-Noor",
+  "artis": "Kevin MacLeod",
+  "suasana": "timur",
+  "kredit": "Musik: \"Ibn Al-Noor\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "desert-city",
+  "nama": "Desert City",
+  "artis": "Kevin MacLeod",
+  "suasana": "timur",
+  "kredit": "Musik: \"Desert City\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "pamgaea",
+  "nama": "Pamgaea",
+  "artis": "Kevin MacLeod",
+  "suasana": "timur",
+  "kredit": "Musik: \"Pamgaea\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ },
+ {
+  "id": "thatched-villagers",
+  "nama": "Thatched Villagers",
+  "artis": "Kevin MacLeod",
+  "suasana": "tradisional",
+  "kredit": "Musik: \"Thatched Villagers\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+ }
+]

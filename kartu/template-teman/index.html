@@ -477,11 +477,40 @@ const MUSIC_SRC = window.KARTU_MUSIC_CHEERFUL || ''; // diisi nanti: file audio 
 })();
 </script>
 
+<p class="wg-kredit-musik" style="display:none;text-align:center;font-size:10px;line-height:1.5;opacity:.55;padding:12px 18px 6px"></p>
 <script>
 (function () {
   function setText(sel, txt) { if (txt == null) return; var el = document.querySelector(sel); if (el) el.textContent = txt; }
   function setAll(sel, arr) { if (!arr) return; var els = document.querySelectorAll(sel); els.forEach(function (el, i) { if (arr[i] != null) el.textContent = arr[i]; }); }
+    var musikAktif = null, katalogMusikCache = null;
+  function wgKatalogMusik() {
+    if (!katalogMusikCache) {
+      katalogMusikCache = fetch('../assets/musik-katalog.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return []; });
+    }
+    return katalogMusikCache;
+  }
+  function wgSetMusik(id) {
+    if (!id) return;
+    wgKatalogMusik().then(function (list) {
+      var el = document.querySelector('.wg-kredit-musik');
+      var t = null;
+      (list || []).forEach(function (x) { if (x.id === id) t = x; });
+      if (el) { el.textContent = t && t.kredit ? t.kredit : ''; el.style.display = t && t.kredit ? 'block' : 'none'; }
+    });
+    if (id === musikAktif) return;
+    musikAktif = id;
+    var sc = document.createElement('script');
+    sc.src = '../assets/musik/' + id + '.js';
+    sc.onload = function () {
+      var uri = window.KARTU_MUSIK_PILIHAN;
+      if (!uri) return;
+      var au = document.getElementById('bgMusic');
+      if (au) { var sedangMain = !au.paused && !au.ended; au.src = uri; au.load(); if (sedangMain) { var p = au.play(); if (p) p.catch(function () {}); } }
+    };
+    document.head.appendChild(sc);
+  }
   function wgApplyData(d) {
+    wgSetMusik(d.musik);
     wgSetTema(temaDariUrl || d.tema);
       if (d.penerima) document.title = 'Selamat Ulang Tahun, ' + d.penerima + '! | Kartu Ucapan dari ' + (d.pengirim || '');
       setText('.cover .nama', d.penerima);
