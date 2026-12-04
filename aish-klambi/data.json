@@ -1,0 +1,134 @@
+{
+  "usaha": {
+    "nama": "Aish Klambi",
+    "tagline": "Fashion for Beauty",
+    "wa": "6287775887629",
+    "email": "aishklambi@gmail.com",
+    "instagram": "https://www.instagram.com/aishgrosir",
+    "alamat": "Jl. Lumba-Lumba No. 6A, Gayam, Sukoharjo, Jawa Tengah",
+    "jam": "Senin - Sabtu, 08.00 - 17.00 WIB"
+  },
+  "produk": [
+    {
+      "id": "outer-batik-cendana",
+      "nama": "Outer Batik Cendana",
+      "kategori": "Outer & Vest Batik",
+      "harga": "Rp38.000 - Rp60.000",
+      "coret": null,
+      "terjual": "2RB+ terjual",
+      "rating": "4,8",
+      "ket": "Rompi batik tanpa lengan untuk kerja dan acara formal. Pilihan warna Berry, Forest, Sapphire, dan Violet. Ukuran bebas sampai BB 95 kg.",
+      "badge": "Paling Laris"
+    },
+    {
+      "id": "classy-blouse",
+      "nama": "Classy Blouse",
+      "kategori": "Atasan",
+      "harga": "Rp39.000 - Rp68.000",
+      "coret": null,
+      "terjual": "2RB+ terjual",
+      "rating": "4,5",
+      "ket": "Blouse kerja yang rapi dan mudah dipadukan, salah satu produk terlaris Aish Klambi di marketplace.",
+      "badge": "Paling Laris"
+    },
+    {
+      "id": "aisyah-tunik-brokat",
+      "nama": "Aisyah Tunik Brokat",
+      "kategori": "Atasan",
+      "harga": "Rp49.000",
+      "coret": null,
+      "terjual": null,
+      "rating": "4,7",
+      "ket": "Tunik kombinasi brokat dengan potongan anggun untuk acara spesial dan pengajian.",
+      "badge": null
+    },
+    {
+      "id": "setelan-gendis",
+      "nama": "Setelan Gendis",
+      "kategori": "Setelan",
+      "harga": "Rp57.000 - Rp60.000",
+      "coret": null,
+      "terjual": "205 terjual",
+      "rating": "4,9",
+      "ket": "Satu set vest dan rok plisket, tampil lengkap tanpa perlu padu padan lagi.",
+      "badge": null
+    },
+    {
+      "id": "fatimah-abaya",
+      "nama": "Fatimah Abaya Crinkle Premium",
+      "kategori": "Gamis & Dress",
+      "harga": "Rp49.000 - Rp75.000",
+      "coret": null,
+      "terjual": null,
+      "rating": null,
+      "ket": "Abaya bahan crinkle premium, busui friendly, jatuh dan tidak menerawang.",
+      "badge": null
+    },
+    {
+      "id": "dirgahayu-one-set",
+      "nama": "Setelan Aish Dirgahayu One Set",
+      "kategori": "Setelan",
+      "harga": "Rp45.000",
+      "coret": "Rp210.000",
+      "terjual": null,
+      "rating": "4,7",
+      "ket": "One set praktis untuk tampilan rapi seharian, dari lini kolaborasi by Ka Ve.",
+      "badge": null
+    },
+    {
+      "id": "jasmine-maxi-dress",
+      "nama": "Jasmine Maxi Dress Gamis + Hijab",
+      "kategori": "Gamis & Dress",
+      "harga": null,
+      "coret": null,
+      "terjual": "739 terjual",
+      "rating": "4,3",
+      "ket": "Satu set gamis dan hijab, termasuk produk terlaris pilihan pembeli di Shopee.",
+      "badge": null
+    },
+    {
+      "id": "rok-celana-jenny",
+      "nama": "Rok Celana Aish Jenny",
+      "kategori": "Bawahan",
+      "harga": null,
+      "coret": null,
+      "terjual": "520 terjual",
+      "rating": "4,6",
+      "ket": "Rok celana bahan Monalisa, leluasa bergerak dengan tampilan tetap seperti rok.",
+      "badge": null
+    },
+    {
+      "id": "rok-shimmer",
+      "nama": "Rok Shimmer",
+      "kategori": "Bawahan",
+      "harga": null,
+      "coret": null,
+      "terjual": "114 terjual",
+      "rating": "4,6",
+      "ket": "Rok satin shimmer panjang 95 cm dengan kilau lembut untuk acara formal.",
+      "badge": null
+    },
+    {
+      "id": "nuna-top",
+      "nama": "Nuna Top Blouse Satin Velvet",
+      "kategori": "Atasan",
+      "harga": null,
+      "coret": null,
+      "terjual": "33 terjual",
+      "rating": "4,6",
+      "ket": "Atasan satin velvet dengan tekstur mewah untuk tampilan malam atau acara resmi.",
+      "badge": null
+    },
+    {
+      "id": "belt-mutiara",
+      "nama": "Belt Karet Motif Mutiara",
+      "kategori": "Aksesori",
+      "harga": "Rp14.000",
+      "coret": null,
+      "terjual": null,
+      "rating": "4,8",
+      "ket": "Ikat pinggang elastis motif mutiara, pelengkap elegan untuk dress dan gamis.",
+      "badge": null
+    }
+  ]
+}
