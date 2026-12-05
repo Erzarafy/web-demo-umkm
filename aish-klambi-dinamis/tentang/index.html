@@ -147,7 +147,35 @@ section[id]{scroll-margin-top:84px}
 .gmaps .gk svg{width:26px;height:auto;display:block}
 .gmaps b{display:block;font-size:16px}
 .gmaps .tx{font-size:13px;color:var(--redup)}
-@media(max-width:720px){.galeri{grid-template-columns:1fr 1fr;gap:10px}.galeri .tile .cap{font-size:11.5px;padding:16px 8px 7px}.galeri .tile span{font-size:12.5px}}
+.vault{display:none}
+.galeri-titik,.galeri-hitung{display:none}
+@media(max-width:720px){
+.vault{display:flex;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;overflow:hidden;animation:vaultHilang .45s ease 2.3s both}
+.vault .pintu{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(160deg,var(--arang2),var(--arang) 70%)}
+.vault .pintu.kiri{left:0;border-right:1px solid rgba(198,161,91,.35);animation:bukaKiri .95s cubic-bezier(.72,0,.18,1) .85s both}
+.vault .pintu.kanan{right:0;border-left:1px solid rgba(198,161,91,.35);animation:bukaKanan .95s cubic-bezier(.72,0,.18,1) .85s both}
+.vault-isi{position:relative;z-index:2;text-align:center;color:var(--emas2);animation:vaultIsi .5s ease 1.05s both}
+.vault-isi .cincin{width:104px;height:104px;margin:0 auto 14px;border:1px solid rgba(198,161,91,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;animation:vaultMasuk .7s ease both}
+.vault-isi .cincin:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(198,161,91,.55);animation:vaultPutar 1.7s linear both}
+.vault-isi .cincin .lotus{width:52px}
+.vault-nm{font-family:'Playfair Display',serif;font-size:27px}
+.vault-sub{font-size:10.5px;letter-spacing:.42em;color:var(--emas);margin-top:5px}
+@keyframes vaultMasuk{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@keyframes vaultPutar{from{transform:rotate(0)}to{transform:rotate(170deg)}}
+@keyframes vaultIsi{to{opacity:0;transform:scale(1.07)}}
+@keyframes bukaKiri{to{transform:translateX(-102%)}}
+@keyframes bukaKanan{to{transform:translateX(102%)}}
+@keyframes vaultHilang{to{opacity:0;visibility:hidden}}
+.galeri-bungkus{overflow:hidden;margin:0 -6px;padding:8px 6px}
+.galeri{display:flex;gap:12px;will-change:transform}
+.galeri .tile{flex:0 0 84%;transition:transform .45s ease,opacity .45s ease}
+.galeri .tile.redup{transform:scale(.93);opacity:.5}
+.galeri-titik{display:flex;gap:7px;justify-content:center;margin-top:14px}
+.galeri-titik i{width:7px;height:7px;border-radius:99px;background:#d8cbaa;transition:all .35s ease}
+.galeri-titik i.aktif{background:var(--emas);width:22px}
+.galeri-hitung{display:block;text-align:center;font-size:11.5px;color:var(--redup);margin-top:8px;letter-spacing:.22em}
+}
+@media (prefers-reduced-motion: reduce){.vault{display:none}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ClothingStore", "name": "Aish Klambi", "description": "Aish Klambi adalah produsen pakaian wanita dari Sukoharjo, berproduksi sejak 2022 di bawah Ace Fashion Group, dari desain, cutting, jahit, sampai quality control.", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Lumba-Lumba No. 6A, Gayam", "addressLocality": "Sukoharjo", "addressRegion": "Jawa Tengah", "addressCountry": "ID"}, "telephone": "+62-877-7588-7629", "email": "aishklambi@gmail.com", "openingHours": "Mo-Sa 08:00-17:00", "priceRange": "Rp14.000 - Rp210.000", "sameAs": ["https://www.instagram.com/aishgrosir"]}</script></head><body><div class="topbar">Jl. Lumba-Lumba No. 6A, Gayam, Sukoharjo, Jawa Tengah &middot; Senin - Sabtu, 08.00 - 17.00 WIB</div><header class="site"><div class="wrap header-in"><a class="logo" href="../"><img class="logo-img" alt="Logo Aish Klambi"><span class="nm">Aish Klambi<small>Fashion for Beauty</small></span></a><nav class="main"><a href="../">Beranda</a><a href="../produk/">Produk</a><a href="../tentang/" class="aktif">Tentang</a><a href="../galeri/">Galeri</a><a href="../kontak/">Pemesanan</a></nav></div></header><section class="hero" style="padding:48px 0 40px"><video class="bg" id="heroVideo" autoplay muted loop playsinline></video><div class="lapisan"></div><div class="wrap"><div class="lotus"><svg viewBox="0 0 64 40" fill="none" aria-hidden="true"><path d="M32 34c-4-5-6-10-6-16 2-4 4-7 6-9 2 2 4 5 6 9 0 6-2 11-6 16Z" fill="currentColor" opacity=".95"/><path d="M18 32c-6-2-10-6-13-12 4-1 9 0 13 2 3 2 5 5 6 8-2 1-4 2-6 2Z" fill="currentColor" opacity=".65"/><path d="M46 32c6-2 10-6 13-12-4-1-9 0-13 2-3 2-5 5-6 8 2 1 4 2 6 2Z" fill="currentColor" opacity=".65"/><path d="M10 36c6 2 13 3 22 3s16-1 22-3c-2 3-5 5-9 5H19c-4 0-7-2-9-5Z" fill="currentColor" opacity=".45"/></svg></div><h1 style="font-size:clamp(28px,4.6vw,40px)">Tentang Kami</h1><p>Produsen, bukan pedagang kulakan. Semua produk kami lewati prosesnya di rumah produksi kami sendiri.</p></div></section><section><div class="wrap"><div class="kicker">Cerita Kami</div><h2 class="judul">Dari Sukoharjo sejak 2022</h2><p class="sub" style="max-width:720px">Aish Klambi mulai berproduksi pada Oktober 2022 di Gayam, Sukoharjo, di bawah Ace Fashion Group. Fokus kami adalah busana wanita yang elegan dan terjangkau: vest dan outer batik sebagai kekhasan kami, one set, blouse, tunik brokat, gamis dan abaya, rok, dan dress, dengan ukuran sampai XXL. Selain website ini, produk kami tersedia di Shopee, Tokopedia, dan TikTok Shop.</p><div class="kicker" style="margin-top:20px">Proses Produksi</div><h2 class="judul">Empat Tahap, Satu Atap</h2><p class="sub"></p><div class="langkah" style="color:var(--teks)"><div style="background:#fff;border-color:var(--garis)"><b>1</b><p style="color:var(--redup)">Desain dan pola dibuat mengikuti tren busana wanita, lalu dipilih bahan yang sesuai.</p></div><div style="background:#fff;border-color:var(--garis)"><b>2</b><p style="color:var(--redup)">Cutting bahan dilakukan presisi supaya ukuran konsisten di setiap potong.</p></div><div style="background:#fff;border-color:var(--garis)"><b>3</b><p style="color:var(--redup)">Penjahitan oleh tim kami sendiri, bukan dilempar ke pihak luar.</p></div><div style="background:#fff;border-color:var(--garis)"><b>4</b><p style="color:var(--redup)">Quality control satu per satu sebelum produk dikemas dan dikirim.</p></div></div></div></section><footer><div class="wrap"><div class="lotus"><svg viewBox="0 0 64 40" fill="none" aria-hidden="true"><path d="M32 34c-4-5-6-10-6-16 2-4 4-7 6-9 2 2 4 5 6 9 0 6-2 11-6 16Z" fill="currentColor" opacity=".95"/><path d="M18 32c-6-2-10-6-13-12 4-1 9 0 13 2 3 2 5 5 6 8-2 1-4 2-6 2Z" fill="currentColor" opacity=".65"/><path d="M46 32c6-2 10-6 13-12-4-1-9 0-13 2-3 2-5 5-6 8 2 1 4 2 6 2Z" fill="currentColor" opacity=".65"/><path d="M10 36c6 2 13 3 22 3s16-1 22-3c-2 3-5 5-9 5H19c-4 0-7-2-9-5Z" fill="currentColor" opacity=".45"/></svg></div><div class="nm">Aish Klambi</div><p>Produsen busana wanita dari Sukoharjo. Produksi sendiri dari desain, cutting, jahit, sampai quality control.</p><p style="margin-top:10px">Jl. Lumba-Lumba No. 6A, Gayam, Sukoharjo, Jawa Tengah<br>Senin - Sabtu, 08.00 - 17.00 WIB &middot; aishklambi@gmail.com</p><p style="margin-top:14px;font-size:12px;color:#8a7d5f">Demo website oleh WebGampang</p></div></footer>
 <script>
 fetch('../logo.b64').then(function(r){return r.text()}).then(function(t){
