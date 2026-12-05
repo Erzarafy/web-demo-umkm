@@ -147,9 +147,6 @@ section[id]{scroll-margin-top:84px}
 .gmaps .gk svg{width:26px;height:auto;display:block}
 .gmaps b{display:block;font-size:16px}
 .gmaps .tx{font-size:13px;color:var(--redup)}
-.vault{display:none}
-.galeri-titik,.galeri-hitung{display:none}
-@media(max-width:720px){
 .vault{display:flex;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;overflow:hidden;animation:vaultHilang .45s ease 2.3s both}
 .vault .pintu{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(160deg,var(--arang2),var(--arang) 70%)}
 .vault .pintu.kiri{left:0;border-right:1px solid rgba(198,161,91,.35);animation:bukaKiri .95s cubic-bezier(.72,0,.18,1) .85s both}
@@ -166,6 +163,8 @@ section[id]{scroll-margin-top:84px}
 @keyframes bukaKiri{to{transform:translateX(-102%)}}
 @keyframes bukaKanan{to{transform:translateX(102%)}}
 @keyframes vaultHilang{to{opacity:0;visibility:hidden}}
+.galeri-titik,.galeri-hitung{display:none}
+@media(max-width:720px){
 .galeri-bungkus{overflow:hidden;margin:0 -6px;padding:8px 6px}
 .galeri{display:flex;gap:12px;will-change:transform;touch-action:pan-y}
 .galeri.seret .tile{transition:none}
