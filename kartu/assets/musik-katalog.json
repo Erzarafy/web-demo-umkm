@@ -1,216 +1,916 @@
 [
- {
-  "id": "event-utama",
-  "nama": "Lagu Bawaan Event",
-  "artis": "WebGampang",
-  "suasana": "semangat"
- },
- {
-  "id": "romantis-utama",
-  "nama": "Lagu Bawaan Romantis",
-  "artis": "WebGampang",
-  "suasana": "romantis"
- },
- {
-  "id": "ceria-utama",
-  "nama": "Lagu Bawaan Ceria",
-  "artis": "WebGampang",
-  "suasana": "ceria"
- },
- {
-  "id": "monkeys-spinning-monkeys",
-  "nama": "Monkeys Spinning Monkeys",
-  "artis": "Kevin MacLeod",
-  "suasana": "tren",
-  "kredit": "Musik: \"Monkeys Spinning Monkeys\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "sneaky-snitch",
-  "nama": "Sneaky Snitch",
-  "artis": "Kevin MacLeod",
-  "suasana": "tren",
-  "kredit": "Musik: \"Sneaky Snitch\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "local-forecast-elevator",
-  "nama": "Local Forecast - Elevator",
-  "artis": "Kevin MacLeod",
-  "suasana": "tren",
-  "kredit": "Musik: \"Local Forecast - Elevator\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "fluffing-a-duck",
-  "nama": "Fluffing a Duck",
-  "artis": "Kevin MacLeod",
-  "suasana": "tren",
-  "kredit": "Musik: \"Fluffing a Duck\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "carefree",
-  "nama": "Carefree",
-  "artis": "Kevin MacLeod",
-  "suasana": "tren",
-  "kredit": "Musik: \"Carefree\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "wallpaper",
-  "nama": "Wallpaper",
-  "artis": "Kevin MacLeod",
-  "suasana": "tren",
-  "kredit": "Musik: \"Wallpaper\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "merry-go",
-  "nama": "Merry Go",
-  "artis": "Kevin MacLeod",
-  "suasana": "ceria",
-  "kredit": "Musik: \"Merry Go\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "life-of-riley",
-  "nama": "Life of Riley",
-  "artis": "Kevin MacLeod",
-  "suasana": "ceria",
-  "kredit": "Musik: \"Life of Riley\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "jaunty-gumption",
-  "nama": "Jaunty Gumption",
-  "artis": "Kevin MacLeod",
-  "suasana": "ceria",
-  "kredit": "Musik: \"Jaunty Gumption\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "the-builder",
-  "nama": "The Builder",
-  "artis": "Kevin MacLeod",
-  "suasana": "ceria",
-  "kredit": "Musik: \"The Builder\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "gymnopedie-no-1",
-  "nama": "Gymnopedie No 1",
-  "artis": "Kevin MacLeod",
-  "suasana": "romantis",
-  "kredit": "Musik: \"Gymnopedie No 1\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "inspired",
-  "nama": "Inspired",
-  "artis": "Kevin MacLeod",
-  "suasana": "romantis",
-  "kredit": "Musik: \"Inspired\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "heart-of-nowhere",
-  "nama": "Heart of Nowhere",
-  "artis": "Kevin MacLeod",
-  "suasana": "romantis",
-  "kredit": "Musik: \"Heart of Nowhere\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "inner-light",
-  "nama": "Inner Light",
-  "artis": "Kevin MacLeod",
-  "suasana": "romantis",
-  "kredit": "Musik: \"Inner Light\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "backbay-lounge",
-  "nama": "Backbay Lounge",
-  "artis": "Kevin MacLeod",
-  "suasana": "santai",
-  "kredit": "Musik: \"Backbay Lounge\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "bossa-antigua",
-  "nama": "Bossa Antigua",
-  "artis": "Kevin MacLeod",
-  "suasana": "santai",
-  "kredit": "Musik: \"Bossa Antigua\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "lobby-time",
-  "nama": "Lobby Time",
-  "artis": "Kevin MacLeod",
-  "suasana": "santai",
-  "kredit": "Musik: \"Lobby Time\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "funk-game-loop",
-  "nama": "Funk Game Loop",
-  "artis": "Kevin MacLeod",
-  "suasana": "semangat",
-  "kredit": "Musik: \"Funk Game Loop\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "itty-bitty-8-bit",
-  "nama": "Itty Bitty 8 Bit",
-  "artis": "Kevin MacLeod",
-  "suasana": "semangat",
-  "kredit": "Musik: \"Itty Bitty 8 Bit\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "pixel-peeker-polka",
-  "nama": "Pixel Peeker Polka - faster",
-  "artis": "Kevin MacLeod",
-  "suasana": "semangat",
-  "kredit": "Musik: \"Pixel Peeker Polka - faster\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "george-street-shuffle",
-  "nama": "George Street Shuffle",
-  "artis": "Kevin MacLeod",
-  "suasana": "semangat",
-  "kredit": "Musik: \"George Street Shuffle\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "five-armies",
-  "nama": "Five Armies",
-  "artis": "Kevin MacLeod",
-  "suasana": "megah",
-  "kredit": "Musik: \"Five Armies\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "sovereign",
-  "nama": "Sovereign",
-  "artis": "Kevin MacLeod",
-  "suasana": "megah",
-  "kredit": "Musik: \"Sovereign\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "lightless-dawn",
-  "nama": "Lightless Dawn",
-  "artis": "Kevin MacLeod",
-  "suasana": "megah",
-  "kredit": "Musik: \"Lightless Dawn\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "ibn-al-noor",
-  "nama": "Ibn Al-Noor",
-  "artis": "Kevin MacLeod",
-  "suasana": "timur",
-  "kredit": "Musik: \"Ibn Al-Noor\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "desert-city",
-  "nama": "Desert City",
-  "artis": "Kevin MacLeod",
-  "suasana": "timur",
-  "kredit": "Musik: \"Desert City\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "pamgaea",
-  "nama": "Pamgaea",
-  "artis": "Kevin MacLeod",
-  "suasana": "timur",
-  "kredit": "Musik: \"Pamgaea\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- },
- {
-  "id": "thatched-villagers",
-  "nama": "Thatched Villagers",
-  "artis": "Kevin MacLeod",
-  "suasana": "tradisional",
-  "kredit": "Musik: \"Thatched Villagers\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
- }
+  {
+    "id": "event-utama",
+    "nama": "Lagu Bawaan Event",
+    "artis": "WebGampang",
+    "suasana": "semangat"
+  },
+  {
+    "id": "romantis-utama",
+    "nama": "Lagu Bawaan Romantis",
+    "artis": "WebGampang",
+    "suasana": "romantis"
+  },
+  {
+    "id": "ceria-utama",
+    "nama": "Lagu Bawaan Ceria",
+    "artis": "WebGampang",
+    "suasana": "ceria"
+  },
+  {
+    "id": "monkeys-spinning-monkeys",
+    "nama": "Monkeys Spinning Monkeys",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "Musik: \"Monkeys Spinning Monkeys\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "sneaky-snitch",
+    "nama": "Sneaky Snitch",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "Musik: \"Sneaky Snitch\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "local-forecast-elevator",
+    "nama": "Local Forecast - Elevator",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "Musik: \"Local Forecast - Elevator\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "fluffing-a-duck",
+    "nama": "Fluffing a Duck",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "Musik: \"Fluffing a Duck\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "carefree",
+    "nama": "Carefree",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "Musik: \"Carefree\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "wallpaper",
+    "nama": "Wallpaper",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "Musik: \"Wallpaper\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "merry-go",
+    "nama": "Merry Go",
+    "artis": "Kevin MacLeod",
+    "suasana": "ceria",
+    "kredit": "Musik: \"Merry Go\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "life-of-riley",
+    "nama": "Life of Riley",
+    "artis": "Kevin MacLeod",
+    "suasana": "ceria",
+    "kredit": "Musik: \"Life of Riley\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "jaunty-gumption",
+    "nama": "Jaunty Gumption",
+    "artis": "Kevin MacLeod",
+    "suasana": "ceria",
+    "kredit": "Musik: \"Jaunty Gumption\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "the-builder",
+    "nama": "The Builder",
+    "artis": "Kevin MacLeod",
+    "suasana": "ceria",
+    "kredit": "Musik: \"The Builder\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "gymnopedie-no-1",
+    "nama": "Gymnopedie No 1",
+    "artis": "Kevin MacLeod",
+    "suasana": "romantis",
+    "kredit": "Musik: \"Gymnopedie No 1\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "inspired",
+    "nama": "Inspired",
+    "artis": "Kevin MacLeod",
+    "suasana": "romantis",
+    "kredit": "Musik: \"Inspired\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "heart-of-nowhere",
+    "nama": "Heart of Nowhere",
+    "artis": "Kevin MacLeod",
+    "suasana": "romantis",
+    "kredit": "Musik: \"Heart of Nowhere\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "inner-light",
+    "nama": "Inner Light",
+    "artis": "Kevin MacLeod",
+    "suasana": "romantis",
+    "kredit": "Musik: \"Inner Light\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "backbay-lounge",
+    "nama": "Backbay Lounge",
+    "artis": "Kevin MacLeod",
+    "suasana": "santai",
+    "kredit": "Musik: \"Backbay Lounge\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "bossa-antigua",
+    "nama": "Bossa Antigua",
+    "artis": "Kevin MacLeod",
+    "suasana": "santai",
+    "kredit": "Musik: \"Bossa Antigua\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "lobby-time",
+    "nama": "Lobby Time",
+    "artis": "Kevin MacLeod",
+    "suasana": "santai",
+    "kredit": "Musik: \"Lobby Time\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "funk-game-loop",
+    "nama": "Funk Game Loop",
+    "artis": "Kevin MacLeod",
+    "suasana": "semangat",
+    "kredit": "Musik: \"Funk Game Loop\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "itty-bitty-8-bit",
+    "nama": "Itty Bitty 8 Bit",
+    "artis": "Kevin MacLeod",
+    "suasana": "semangat",
+    "kredit": "Musik: \"Itty Bitty 8 Bit\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "pixel-peeker-polka",
+    "nama": "Pixel Peeker Polka - faster",
+    "artis": "Kevin MacLeod",
+    "suasana": "semangat",
+    "kredit": "Musik: \"Pixel Peeker Polka - faster\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "george-street-shuffle",
+    "nama": "George Street Shuffle",
+    "artis": "Kevin MacLeod",
+    "suasana": "semangat",
+    "kredit": "Musik: \"George Street Shuffle\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "five-armies",
+    "nama": "Five Armies",
+    "artis": "Kevin MacLeod",
+    "suasana": "megah",
+    "kredit": "Musik: \"Five Armies\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "sovereign",
+    "nama": "Sovereign",
+    "artis": "Kevin MacLeod",
+    "suasana": "megah",
+    "kredit": "Musik: \"Sovereign\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "lightless-dawn",
+    "nama": "Lightless Dawn",
+    "artis": "Kevin MacLeod",
+    "suasana": "megah",
+    "kredit": "Musik: \"Lightless Dawn\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "ibn-al-noor",
+    "nama": "Ibn Al-Noor",
+    "artis": "Kevin MacLeod",
+    "suasana": "timur",
+    "kredit": "Musik: \"Ibn Al-Noor\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "desert-city",
+    "nama": "Desert City",
+    "artis": "Kevin MacLeod",
+    "suasana": "timur",
+    "kredit": "Musik: \"Desert City\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "pamgaea",
+    "nama": "Pamgaea",
+    "artis": "Kevin MacLeod",
+    "suasana": "timur",
+    "kredit": "Musik: \"Pamgaea\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "thatched-villagers",
+    "nama": "Thatched Villagers",
+    "artis": "Kevin MacLeod",
+    "suasana": "tradisional",
+    "kredit": "Musik: \"Thatched Villagers\" oleh Kevin MacLeod (incompetech.com), lisensi Creative Commons Attribution 4.0."
+  },
+  {
+    "id": "whispers-in-the-wind",
+    "nama": "Whispers in the Wind",
+    "artis": "Adeline Yeo (HP)",
+    "suasana": "tren",
+    "kredit": "\"Whispers in the Wind\" oleh Adeline Yeo (HP), lisensi CC-BY 4.0"
+  },
+  {
+    "id": "sound-of-a-heartbeat",
+    "nama": "Sound of a Heartbeat",
+    "artis": "Adeline Yeo (HP)",
+    "suasana": "tren",
+    "kredit": "\"Sound of a Heartbeat\" oleh Adeline Yeo (HP), lisensi CC-BY 4.0"
+  },
+  {
+    "id": "after-you-left",
+    "nama": "After You Left",
+    "artis": "Adeline Yeo (HP)",
+    "suasana": "tren",
+    "kredit": "\"After You Left\" oleh Adeline Yeo (HP), lisensi CC-BY 4.0"
+  },
+  {
+    "id": "vikings-are-coming",
+    "nama": "Vikings Are Coming!",
+    "artis": "Scott Holmes Music",
+    "suasana": "tren",
+    "kredit": "\"Vikings Are Coming!\" oleh Scott Holmes Music, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "vast-skyline",
+    "nama": "Vast Skyline",
+    "artis": "Scott Holmes Music",
+    "suasana": "tren",
+    "kredit": "\"Vast Skyline\" oleh Scott Holmes Music, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "touching-light",
+    "nama": "Touching Light",
+    "artis": "Scott Holmes Music",
+    "suasana": "tren",
+    "kredit": "\"Touching Light\" oleh Scott Holmes Music, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "spaceship-fly-by",
+    "nama": "Spaceship Fly By",
+    "artis": "Scott Holmes Music",
+    "suasana": "tren",
+    "kredit": "\"Spaceship Fly By\" oleh Scott Holmes Music, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "something-in-the-distance",
+    "nama": "Something In The Distance",
+    "artis": "Scott Holmes Music",
+    "suasana": "tren",
+    "kredit": "\"Something In The Distance\" oleh Scott Holmes Music, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "shimmer-scott-holmes",
+    "nama": "Shimmer",
+    "artis": "Scott Holmes Music",
+    "suasana": "tren",
+    "kredit": "\"Shimmer\" oleh Scott Holmes Music, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "broke-shane-ivers",
+    "nama": "Broke",
+    "artis": "Shane Ivers",
+    "suasana": "tren",
+    "kredit": "\"Broke\" oleh Shane Ivers, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "zen-garden-shane-ivers",
+    "nama": "Zen Garden",
+    "artis": "Shane Ivers",
+    "suasana": "tren",
+    "kredit": "\"Zen Garden\" oleh Shane Ivers, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "zebra-township",
+    "nama": "Zebra Township",
+    "artis": "Shane Ivers",
+    "suasana": "tren",
+    "kredit": "\"Zebra Township\" oleh Shane Ivers, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "your-new-coolmaster",
+    "nama": "Your New CoolMaster",
+    "artis": "Shane Ivers",
+    "suasana": "tren",
+    "kredit": "\"Your New CoolMaster\" oleh Shane Ivers, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "yearning-shane-ivers",
+    "nama": "Yearning",
+    "artis": "Shane Ivers",
+    "suasana": "tren",
+    "kredit": "\"Yearning\" oleh Shane Ivers, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "yeah-shane-ivers",
+    "nama": "Yeah",
+    "artis": "Shane Ivers",
+    "suasana": "tren",
+    "kredit": "\"Yeah\" oleh Shane Ivers, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "the-great-broke-for-free",
+    "nama": "The Great",
+    "artis": "Broke For Free",
+    "suasana": "tren",
+    "kredit": "\"The Great\" oleh Broke For Free, lisensi CC-BY 3.0"
+  },
+  {
+    "id": "something-elated",
+    "nama": "Something Elated",
+    "artis": "Broke For Free",
+    "suasana": "tren",
+    "kredit": "\"Something Elated\" oleh Broke For Free, lisensi CC-BY 3.0"
+  },
+  {
+    "id": "simple-hop",
+    "nama": "Simple Hop",
+    "artis": "Broke For Free",
+    "suasana": "tren",
+    "kredit": "\"Simple Hop\" oleh Broke For Free, lisensi CC-BY 3.0"
+  },
+  {
+    "id": "you-know-why",
+    "nama": "You Know Why",
+    "artis": "Loyalty Freak Music",
+    "suasana": "tren",
+    "kredit": "\"You Know Why\" oleh Loyalty Freak Music (CC0 1.0, domain publik)"
+  },
+  {
+    "id": "yippee",
+    "nama": "Yippee!",
+    "artis": "Loyalty Freak Music",
+    "suasana": "tren",
+    "kredit": "\"Yippee!\" oleh Loyalty Freak Music (CC0 1.0, domain publik)"
+  },
+  {
+    "id": "work-loyalty-freak",
+    "nama": "Work",
+    "artis": "Loyalty Freak Music",
+    "suasana": "tren",
+    "kredit": "\"Work\" oleh Loyalty Freak Music (CC0 1.0, domain publik)"
+  },
+  {
+    "id": "walking-shoes",
+    "nama": "Walking Shoes",
+    "artis": "Loyalty Freak Music",
+    "suasana": "tren",
+    "kredit": "\"Walking Shoes\" oleh Loyalty Freak Music (CC0 1.0, domain publik)"
+  },
+  {
+    "id": "yeux-monplaisir",
+    "nama": "Yeux",
+    "artis": "Monplaisir",
+    "suasana": "tren",
+    "kredit": "\"Yeux\" oleh Monplaisir (CC0 1.0, domain publik)"
+  },
+  {
+    "id": "tes-monplaisir",
+    "nama": "Tes",
+    "artis": "Monplaisir",
+    "suasana": "tren",
+    "kredit": "\"Tes\" oleh Monplaisir (CC0 1.0, domain publik)"
+  },
+  {
+    "id": "que-monplaisir",
+    "nama": "Que",
+    "artis": "Monplaisir",
+    "suasana": "tren",
+    "kredit": "\"Que\" oleh Monplaisir (CC0 1.0, domain publik)"
+  },
+  {
+    "id": "you-yourself-and-the-main-character",
+    "nama": "You, Yourself and the Main Character",
+    "artis": "Komiku",
+    "suasana": "tren",
+    "kredit": "\"You, Yourself and the Main Character\" oleh Komiku (CC0 1.0, domain publik)"
+  },
+  {
+    "id": "you-need-to-dodge-that-spell",
+    "nama": "You Need to Dodge That Spell",
+    "artis": "Komiku",
+    "suasana": "tren",
+    "kredit": "\"You Need to Dodge That Spell\" oleh Komiku (CC0 1.0, domain publik)"
+  },
+  {
+    "id": "you-have-200-seconds-to-escape",
+    "nama": "You Have 200 Seconds to Escape",
+    "artis": "Komiku",
+    "suasana": "tren",
+    "kredit": "\"You Have 200 Seconds to Escape\" oleh Komiku (CC0 1.0, domain publik)"
+  },
+  {
+    "id": "you-cant-beat-the-machine",
+    "nama": "You Can't Beat the Machine",
+    "artis": "Komiku",
+    "suasana": "tren",
+    "kredit": "\"You Can't Beat the Machine\" oleh Komiku (CC0 1.0, domain publik)"
+  },
+  {
+    "id": "xenobiological-forest",
+    "nama": "Xenobiological Forest",
+    "artis": "Komiku",
+    "suasana": "tren",
+    "kredit": "\"Xenobiological Forest\" oleh Komiku (CC0 1.0, domain publik)"
+  },
+  {
+    "id": "priceless-tadz",
+    "nama": "Priceless",
+    "artis": "Tadz",
+    "suasana": "tren",
+    "kredit": "\"Priceless\" oleh Tadz (CC0 1.0, domain publik)"
+  },
+  {
+    "id": "zero-steve-combs",
+    "nama": "Zero",
+    "artis": "Steve Combs",
+    "suasana": "tren",
+    "kredit": "\"Zero\" oleh Steve Combs, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "winter-village-loop",
+    "nama": "Winter Village (Loop)",
+    "artis": "Visager",
+    "suasana": "tren",
+    "kredit": "\"Winter Village (Loop)\" oleh Visager, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "tom-yam-andrey-petrov",
+    "nama": "Tom Yam",
+    "artis": "Andrey Petrov",
+    "suasana": "tren",
+    "kredit": "\"Tom Yam\" oleh Andrey Petrov, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "by-the-eiffel-tower",
+    "nama": "By the Eiffel Tower",
+    "artis": "Andrey Petrov",
+    "suasana": "tren",
+    "kredit": "\"By the Eiffel Tower\" oleh Andrey Petrov, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "kick-shock",
+    "nama": "Kick Shock",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "\"Kick Shock\" oleh Kevin MacLeod, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "laser-groove",
+    "nama": "Laser Groove",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "\"Laser Groove\" oleh Kevin MacLeod, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "shiny-tech",
+    "nama": "Shiny Tech",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "\"Shiny Tech\" oleh Kevin MacLeod, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "vibe-ace",
+    "nama": "Vibe Ace",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "\"Vibe Ace\" oleh Kevin MacLeod, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "quirky-dog",
+    "nama": "Quirky Dog",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "\"Quirky Dog\" oleh Kevin MacLeod, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "volatile-reaction",
+    "nama": "Volatile Reaction",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "\"Volatile Reaction\" oleh Kevin MacLeod, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "neon-laser-horizon",
+    "nama": "Neon Laser Horizon",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "\"Neon Laser Horizon\" oleh Kevin MacLeod, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "raving-energy",
+    "nama": "Raving Energy",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "\"Raving Energy\" oleh Kevin MacLeod, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "voxel-revolution",
+    "nama": "Voxel Revolution",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "\"Voxel Revolution\" oleh Kevin MacLeod, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "glitter-blast",
+    "nama": "Glitter Blast",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "\"Glitter Blast\" oleh Kevin MacLeod, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "protofunk",
+    "nama": "Protofunk",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "\"Protofunk\" oleh Kevin MacLeod, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "gamelan-jawa-kinanti-1931",
+    "nama": "Gamelan Jawa Klasik - Kinanti (Rekaman 1931)",
+    "artis": "Tradisional",
+    "suasana": "tradisional",
+    "kredit": "Rekaman gamelan Jawa tahun 1931 (Musik des Orients), domain publik, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-jawa-sekar-gadung-1931",
+    "nama": "Gamelan Jawa Klasik - Sekar Gadung (Rekaman 1931)",
+    "artis": "Tradisional",
+    "suasana": "tradisional",
+    "kredit": "Rekaman gamelan Jawa tahun 1931 (Musik des Orients), domain publik, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-bali-berong-pengetjet-1931",
+    "nama": "Gamelan Bali Klasik - Berong Pengetjet (Rekaman 1931)",
+    "artis": "Tradisional",
+    "suasana": "tradisional",
+    "kredit": "Rekaman gamelan Bali tahun 1931 (Musik des Orients), domain publik, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-bali-djoged-1931",
+    "nama": "Gamelan Bali Klasik - Djoged (Rekaman 1931)",
+    "artis": "Tradisional",
+    "suasana": "tradisional",
+    "kredit": "Rekaman gamelan Bali tahun 1931 (Musik des Orients), domain publik, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-bali-kebiar-1931",
+    "nama": "Gamelan Bali Klasik - Gong Kebiar (Rekaman 1931)",
+    "artis": "Tradisional",
+    "suasana": "tradisional",
+    "kredit": "Rekaman gamelan Bali tahun 1931 (Musik des Orients), domain publik, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-bali-djanger-1931",
+    "nama": "Gamelan Bali Klasik - Djanger (Rekaman 1931)",
+    "artis": "Tradisional",
+    "suasana": "tradisional",
+    "kredit": "Rekaman gamelan Bali tahun 1931 (Musik des Orients), domain publik, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-bali-gender-wayang-1931",
+    "nama": "Gamelan Bali - Gender Wayang Selendero (Rekaman 1931)",
+    "artis": "Tradisional",
+    "suasana": "tradisional",
+    "kredit": "Rekaman gender wayang Bali tahun 1931 (Musik des Orients), domain publik, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-bali-gender-wayang-1928",
+    "nama": "Gamelan Bali - Gender Wayang (Rekaman 1928)",
+    "artis": "Tradisional",
+    "suasana": "tradisional",
+    "kredit": "Rekaman gender wayang Bali tahun 1928 (Odeon), domain publik, via Wikimedia Commons"
+  },
+  {
+    "id": "degung-sunda-udan-mas-1931",
+    "nama": "Degung Sunda Klasik - Udan Mas (Rekaman 1931)",
+    "artis": "Tradisional",
+    "suasana": "tradisional",
+    "kredit": "Rekaman degung Sunda tahun 1931 (Musik des Orients), domain publik, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-osing-gendjer-gendjer",
+    "nama": "Gamelan Banyuwangi - Gendjer Gendjer",
+    "artis": "Muhammad Arief",
+    "suasana": "tradisional",
+    "kredit": "\"Gendjer Gendjer Gamelan\" oleh Muhammad Arief, domain publik, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-bali-rindik-bambu",
+    "nama": "Gamelan Bali - Rindik Bambu",
+    "artis": "thedialogueproject",
+    "suasana": "tradisional",
+    "kredit": "\"Bali xylophone\" oleh thedialogueproject, CC0, via Wikimedia Commons"
+  },
+  {
+    "id": "melayu-rasa-sayang",
+    "nama": "Lagu Melayu - Rasa Sayang (Instrumental)",
+    "artis": "Syntax Media",
+    "suasana": "tradisional",
+    "kredit": "\"Rasa Sayang\" oleh Syntax Media, CC0, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-keraton-yogyakarta-1",
+    "nama": "Gamelan Keraton Yogyakarta 1",
+    "artis": "RTB45",
+    "suasana": "tradisional",
+    "kredit": "\"Gamelan angka 1 Kraton Ngayogyakarta\" oleh RTB45, CC-BY 4.0, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-keraton-yogyakarta-2",
+    "nama": "Gamelan Keraton Yogyakarta 2",
+    "artis": "RTB45",
+    "suasana": "tradisional",
+    "kredit": "\"Gamelan angka 2 Kraton Ngayogyakarta\" oleh RTB45, CC-BY 4.0, via Wikimedia Commons"
+  },
+  {
+    "id": "rebab-jawa-borobudur",
+    "nama": "Rebab Jawa Solo - Borobudur",
+    "artis": "RTB45",
+    "suasana": "tradisional",
+    "kredit": "\"Rebab ing Borobudur\" oleh RTB45, CC-BY 4.0, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-sunda-dongkari",
+    "nama": "Gamelan Sunda Kontemporer - Dongkari",
+    "artis": "Juli Kartawinata",
+    "suasana": "tradisional",
+    "kredit": "\"Dongkari\" oleh Juli Kartawinata, CC-BY 3.0, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-jawa-ladrang-wilujeng",
+    "nama": "Gamelan Jawa - Ladrang Wilujeng",
+    "artis": "Karawitan Marta Yogiswara",
+    "suasana": "tradisional",
+    "kredit": "\"Ladrang Wilujeng Slendro Manyura\" oleh Karawitan Marta Yogiswara, CC-BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-jawa-lancaran-dolan-menyang-sala",
+    "nama": "Gamelan Jawa - Lancaran Dolan Menyang Sala",
+    "artis": "Karawitan Marta Yogiswara",
+    "suasana": "tradisional",
+    "kredit": "\"Lancaran Dolan Menyang Sala\" oleh Karawitan Marta Yogiswara, CC-BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-jawa-lancaran-gudheg-jogja",
+    "nama": "Gamelan Jawa - Lancaran Gudheg Jogja",
+    "artis": "Karawitan Marta Yogiswara",
+    "suasana": "tradisional",
+    "kredit": "\"Lancaran Gudheg Jogja Pelog Nem\" oleh Karawitan Marta Yogiswara, CC-BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-jawa-lancaran-gula-klapa",
+    "nama": "Gamelan Jawa - Lancaran Gula Klapa",
+    "artis": "Karawitan Marta Yogiswara",
+    "suasana": "tradisional",
+    "kredit": "\"Lancaran Gula Klapa Pelog Nem\" oleh Karawitan Marta Yogiswara, CC-BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-jawa-lancaran-rondha-kampung",
+    "nama": "Gamelan Jawa - Lancaran Rondha Kampung",
+    "artis": "Karawitan Marta Yogiswara",
+    "suasana": "tradisional",
+    "kredit": "\"Lancaran Rondha Kampung\" oleh Karawitan Marta Yogiswara, CC-BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-banjar-radap-rahayu",
+    "nama": "Gamelan Banjar - Iringan Tari Radap Rahayu",
+    "artis": "Ardzun",
+    "suasana": "tradisional",
+    "kredit": "\"Musik Pengiring Tari Radap Rahayu\" oleh Ardzun, CC-BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-banjar-baksa-kembang",
+    "nama": "Gamelan Banjar - Iringan Tari Baksa Kembang",
+    "artis": "Ardzun",
+    "suasana": "tradisional",
+    "kredit": "\"Musik Pengiring Tari Baksa Kembang\" oleh Ardzun, CC-BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-banjar-japin-sigam",
+    "nama": "Gamelan Banjar - Iringan Tari Japin Sigam",
+    "artis": "Ardzun",
+    "suasana": "tradisional",
+    "kredit": "\"Musik Pengiring Tari Japin Sigam\" oleh Ardzun, CC-BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "id": "angklung-sunda-manuk-dadali",
+    "nama": "Angklung Sunda - Manuk Dadali",
+    "artis": "Spider9385",
+    "suasana": "tradisional",
+    "kredit": "\"Manuk dadali (angklung)\" oleh Spider9385, CC-BY-SA 3.0, via Wikimedia Commons"
+  },
+  {
+    "id": "kacapi-sunda-catrik",
+    "nama": "Kacapi Sunda - Catrik",
+    "artis": "DiN",
+    "suasana": "tradisional",
+    "kredit": "\"Catrik\" (kacapi indung dan rincik) oleh DiN, CC-BY-SA 3.0, via Wikimedia Commons"
+  },
+  {
+    "id": "gamelan-keraton-yogyakarta-3",
+    "nama": "Gamelan Keraton Yogyakarta 3",
+    "artis": "RTB45",
+    "suasana": "tradisional",
+    "kredit": "\"Javanese Court Gamelan 3 - Indonesia\" oleh RTB45, CC-BY 4.0, via Freesound"
+  },
+  {
+    "id": "gamelan-bali-angklung-bambu",
+    "nama": "Gamelan Bali - Angklung Bambu",
+    "artis": "RTB45",
+    "suasana": "tradisional",
+    "kredit": "\"Angklung (xylophone) - Bali\" oleh RTB45, CC-BY 4.0, via Freesound"
+  },
+  {
+    "id": "angklung-jawa-rtb45",
+    "nama": "Angklung Jawa - Musik Tradisional",
+    "artis": "RTB45",
+    "suasana": "tradisional",
+    "kredit": "\"Javanese Angklung Music - Indonesia\" oleh RTB45, CC-BY 4.0, via Freesound"
+  },
+  {
+    "id": "suling-bali-gambuh",
+    "nama": "Suling Bali - Seruling Gambuh",
+    "artis": "RTB45",
+    "suasana": "tradisional",
+    "kredit": "\"Suling Flute - Bali\" oleh RTB45, CC-BY 4.0, via Freesound"
+  },
+  {
+    "id": "kacaping-makassar-1",
+    "nama": "Kacaping Makassar - Musik Tradisional Bugis 1",
+    "artis": "RTB45",
+    "suasana": "tradisional",
+    "kredit": "\"Pakacaping Music 1 - Makassar, Indonesia\" oleh RTB45, CC-BY 4.0, via Freesound"
+  },
+  {
+    "id": "kacaping-makassar-2",
+    "nama": "Kacaping Makassar - Musik Tradisional Bugis 2",
+    "artis": "RTB45",
+    "suasana": "tradisional",
+    "kredit": "\"Pakacaping Music 2 - Makassar, Indonesia\" oleh RTB45, CC-BY 4.0, via Freesound"
+  },
+  {
+    "id": "gamelan-bali-beleganjur-ngaben",
+    "nama": "Gamelan Bali - Beleganjur Upacara Ngaben (Pembuka)",
+    "artis": "RTB45",
+    "suasana": "tradisional",
+    "kredit": "\"Bali Cremation Ceremony - Prelude\" oleh RTB45, CC-BY 4.0, via Freesound"
+  },
+  {
+    "id": "gamelan-bali-beleganjur-penutup",
+    "nama": "Gamelan Bali - Beleganjur Upacara Ngaben (Penutup)",
+    "artis": "RTB45",
+    "suasana": "tradisional",
+    "kredit": "\"Bali Cremation Ceremony - Conclusion\" oleh RTB45, CC-BY 4.0, via Freesound"
+  },
+  {
+    "id": "gamelan-bali-selonding",
+    "nama": "Gamelan Bali Kuno - Selonding",
+    "artis": "kpaul",
+    "suasana": "tradisional",
+    "kredit": "\"gamelanselonding\" oleh kpaul, CC-BY 4.0, via Freesound"
+  },
+  {
+    "id": "gamelan-bali-ansambel-gong",
+    "nama": "Gamelan Bali - Ansambel Gong",
+    "artis": "tripboxer",
+    "suasana": "tradisional",
+    "kredit": "\"Bali Gamelan Orchestra rehearsal\" oleh tripboxer, CC0, via Freesound"
+  },
+  {
+    "id": "gamelan-sendratari-ramayana",
+    "nama": "Gamelan - Iringan Sendratari Ramayana",
+    "artis": "egovind",
+    "suasana": "tradisional",
+    "kredit": "\"Ramayana ballet\" oleh egovind, CC0, via Freesound"
+  },
+  {
+    "id": "nuansa-bali-balinese-chimes",
+    "nama": "Nuansa Bali - Balinese Chimes",
+    "artis": "laffik",
+    "suasana": "tradisional",
+    "kredit": "\"Balinese Chimes\" oleh laffik, CC0, via Freesound"
+  },
+  {
+    "id": "gamelan-melodi-tradisional",
+    "nama": "Gamelan - Melodi Tradisional",
+    "artis": "shinobidragon04",
+    "suasana": "tradisional",
+    "kredit": "\"gamelan melody\" oleh shinobidragon04, CC0, via Freesound"
+  },
+  {
+    "id": "gamelan-modern-ngayau",
+    "nama": "Gamelan Modern - Ngayau",
+    "artis": "Irama Gema",
+    "suasana": "tradisional",
+    "kredit": "\"Therapeutic Hypothermia/Ngayau\" oleh Irama Gema, CC-BY 4.0, via Free Music Archive"
+  },
+  {
+    "id": "gamelan-modern-ramanujan",
+    "nama": "Gamelan Modern - Ramanujan",
+    "artis": "Irama Gema",
+    "suasana": "tradisional",
+    "kredit": "\"Ramanujan\" oleh Irama Gema, CC-BY 4.0, via Free Music Archive"
+  },
+  {
+    "id": "gamelan-modern-makasih-abang",
+    "nama": "Gamelan Modern - Makasih Abang",
+    "artis": "Irama Gema",
+    "suasana": "tradisional",
+    "kredit": "\"Makasih Abang\" oleh Irama Gema, CC-BY 4.0, via Free Music Archive"
+  },
+  {
+    "id": "nuansa-bali-back-to-bali",
+    "nama": "Nuansa Bali - Back to Bali",
+    "artis": "John Bartmann",
+    "suasana": "tradisional",
+    "kredit": "\"Back to Bali\" oleh John Bartmann, CC0, via Free Music Archive"
+  },
+  {
+    "id": "nuansa-jawa-spirit-of-java",
+    "nama": "Nuansa Jawa - Spirit of Java",
+    "artis": "John Bartmann",
+    "suasana": "tradisional",
+    "kredit": "\"Spirit Of Java\" oleh John Bartmann, CC0, via Free Music Archive"
+  },
+  {
+    "id": "nuansa-bali-ala-bali",
+    "nama": "Nuansa Bali - On My Mind (Ala Bali)",
+    "artis": "Play House",
+    "suasana": "tradisional",
+    "kredit": "\"On My Mind (Ala Bali)\" oleh Play House, CC0, via Free Music Archive"
+  },
+  {
+    "id": "nuansa-jawa-isla-de-java",
+    "nama": "Nuansa Jawa - Isla de Java",
+    "artis": "ZAIRE",
+    "suasana": "tradisional",
+    "kredit": "\"ISLA DE JAVA\" oleh ZAIRE, CC0, via Free Music Archive"
+  },
+  {
+    "id": "gamelan-megah-mountain-emperor",
+    "nama": "Gamelan Megah - Mountain Emperor",
+    "artis": "Kevin MacLeod",
+    "suasana": "tradisional",
+    "kredit": "\"Mountain Emperor\" oleh Kevin MacLeod, CC-BY 4.0, via incompetech.com"
+  },
+  {
+    "id": "zigzag",
+    "nama": "ZigZag",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "\"ZigZag\" oleh Kevin MacLeod, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "funkorama",
+    "nama": "Funkorama",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "\"Funkorama\" oleh Kevin MacLeod, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "electro-cabello",
+    "nama": "Electro Cabello",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "\"Electro Cabello\" oleh Kevin MacLeod, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "chill-wave",
+    "nama": "Chill Wave",
+    "artis": "Kevin MacLeod",
+    "suasana": "tren",
+    "kredit": "\"Chill Wave\" oleh Kevin MacLeod, lisensi CC-BY 4.0"
+  },
+  {
+    "id": "gamelan-bali-upacara-1",
+    "nama": "Gamelan Bali - Musik Upacara Bagian 1",
+    "artis": "RTB45",
+    "suasana": "tradisional",
+    "kredit": "\"Bali Gamelan - Part 1\" oleh RTB45, CC-BY 4.0, via Freesound"
+  },
+  {
+    "id": "gamelan-syahdu-mystic-force",
+    "nama": "Gamelan Syahdu - Mystic Force",
+    "artis": "Kevin MacLeod",
+    "suasana": "tradisional",
+    "kredit": "\"Mystic Force\" oleh Kevin MacLeod, CC-BY 4.0, via incompetech.com"
+  },
+  {
+    "id": "angklung-kompang-sunda",
+    "nama": "Angklung dan Kompang - Musik Tradisional",
+    "artis": "Omwidy",
+    "suasana": "tradisional",
+    "kredit": "\"Kijing Miring: Gending Jawa\" (angklung, kompang, dan musik tradisional lain) oleh Omwidy, CC0, via Internet Archive"
+  }
 ]
