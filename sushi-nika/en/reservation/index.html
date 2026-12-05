@@ -524,6 +524,32 @@ section{padding:48px 0}
 
 .announce-bar{background:#211d19;color:#fff;text-align:center;padding:10px 16px;font-size:14.5px;line-height:1.45}
 </style>
+<style>
+.snk-intro{position:fixed;inset:0;z-index:300;overflow:hidden;background:var(--bg);animation:snkIntroPergi .5s ease 3.05s both}
+.snk-intro .pintu{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(165deg,#2b2019,var(--ink) 70%);z-index:3}
+.snk-intro .pintu.kiri{left:0;border-right:1px solid rgba(201,154,63,.55);animation:snkBukaKiri .95s cubic-bezier(.72,0,.18,1) .9s both}
+.snk-intro .pintu.kanan{right:0;border-left:1px solid rgba(201,154,63,.55);animation:snkBukaKanan .95s cubic-bezier(.72,0,.18,1) .9s both}
+.snk-intro .logo-bulat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;animation:snkLogoPergi .45s ease 1s both}
+.snk-intro .cincin{width:118px;height:118px;border-radius:50%;background:var(--surface);border:1px solid rgba(201,154,63,.6);display:flex;align-items:center;justify-content:center;position:relative;animation:snkLogoMasuk .65s ease both;box-shadow:0 18px 40px rgba(33,24,18,.25)}
+.snk-intro .cincin:before{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px dashed rgba(201,154,63,.65);animation:snkPutar 1.8s linear both}
+.snk-intro .cincin img{width:86px;height:86px;border-radius:50%;object-fit:cover}
+.snk-intro .isi{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.snk-intro .samurai{width:min(190px,44vw);animation:snkLompat .85s ease-in-out 1.05s infinite;filter:drop-shadow(0 14px 16px rgba(33,24,18,.18))}
+.snk-intro .yay{font-family:"Marcellus",serif;font-size:clamp(46px,10vw,68px);color:var(--aka);line-height:1;margin-top:12px;animation:snkPop .6s cubic-bezier(.2,1.6,.4,1) 1.15s both}
+.snk-intro .sub{font-size:clamp(16px,3.6vw,19px);color:var(--ink-soft);margin-top:8px;animation:snkPop .6s ease 1.32s both}
+.snk-intro .sub b{display:block;font-family:"Marcellus",serif;font-size:clamp(24px,5.6vw,34px);color:var(--ink);letter-spacing:.04em;margin-top:2px}
+.snk-intro .konfeti{position:absolute;inset:0;z-index:5;pointer-events:none}
+.snk-intro .konfeti i{position:absolute;border-radius:2px;opacity:0}
+@keyframes snkLogoMasuk{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes snkPutar{from{transform:rotate(0)}to{transform:rotate(170deg)}}
+@keyframes snkLogoPergi{to{opacity:0;transform:translate(-50%,-64%) scale(1.05)}}
+@keyframes snkBukaKiri{to{transform:translateX(-102%)}}
+@keyframes snkBukaKanan{to{transform:translateX(102%)}}
+@keyframes snkLompat{0%,100%{transform:translateY(0) scale(1.05,.94)}38%{transform:translateY(-30px) scale(.96,1.04)}60%{transform:translateY(-33px) scale(.98,1.02)}78%{transform:translateY(0) scale(1.04,.95)}}
+@keyframes snkPop{from{opacity:0;transform:scale(.4) rotate(-5deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes snkIntroPergi{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion: reduce){.snk-intro{display:none}}
+</style>
 </head>
 <body>
 <div class="announce-bar" id="announceBar" hidden></div>
@@ -540,6 +566,42 @@ section{padding:48px 0}
     <div class="lang-switch" role="group" aria-label="Pilih bahasa"><a href="../../reservasi/" hreflang="id">ID</a><a href="./" hreflang="en" aria-current="true">EN</a></div>
   </nav>
 </div>
+<div class="snk-intro" id="snkIntro"><div class="isi"><div class="samurai"><svg viewBox="0 0 200 220" fill="none" aria-hidden="true">
+<ellipse cx="100" cy="210" rx="48" ry="8" fill="#211812" opacity=".12"/>
+<rect x="69" y="197" width="24" height="8" rx="3" fill="#7a5230"/>
+<rect x="107" y="197" width="24" height="8" rx="3" fill="#7a5230"/>
+<path d="M76 112 L124 112 L142 194 Q100 203 58 194 Z" fill="#2e3a52"/>
+<path d="M84 110 L100 136 L93 110 Z" fill="#fffdf8"/>
+<path d="M116 110 L100 136 L107 110 Z" fill="#efe7d8"/>
+<rect x="63" y="156" width="74" height="14" rx="4" fill="#b3271e"/>
+<rect x="93" y="158" width="14" height="10" rx="2" fill="#c99a3f"/>
+<g transform="rotate(14 66 120)">
+<rect x="58" y="116" width="16" height="36" rx="8" fill="#2e3a52"/>
+</g>
+<circle cx="52" cy="154" r="9" fill="#ffd9b3"/>
+<ellipse cx="44" cy="166" rx="25" ry="6.5" fill="#fffdf8" stroke="#ddd0ba"/>
+<circle cx="30" cy="159" r="6.2" fill="#22301f"/><circle cx="30" cy="159" r="3.5" fill="#fffdf8"/><circle cx="30" cy="159" r="1.8" fill="#e2725b"/>
+<circle cx="44" cy="156" r="6.2" fill="#22301f"/><circle cx="44" cy="156" r="3.5" fill="#fffdf8"/><circle cx="44" cy="156" r="1.8" fill="#c99a3f"/>
+<circle cx="57" cy="159" r="6.2" fill="#22301f"/><circle cx="57" cy="159" r="3.5" fill="#fffdf8"/><circle cx="57" cy="159" r="1.8" fill="#b3271e"/>
+<rect x="94" y="2" width="12" height="18" rx="6" fill="#26221f"/>
+<circle cx="100" cy="8" r="8" fill="#26221f"/>
+<rect x="42" y="20" width="116" height="100" rx="36" fill="#ffd9b3"/>
+<path d="M42 64 L42 56 Q42 20 100 20 Q158 20 158 56 L158 64 Q128 44 100 44 Q72 44 42 64 Z" fill="#26221f"/>
+<path d="M156 52 L177 43 L171 59 L178 69 L158 63 Z" fill="#b3271e"/>
+<rect x="42" y="50" width="116" height="17" rx="7" fill="#b3271e"/>
+<circle cx="100" cy="58.5" r="6" fill="#fffdf8"/>
+<path d="M64 74 Q73 69 82 74" stroke="#26221f" stroke-width="3" stroke-linecap="round"/>
+<path d="M118 74 Q127 69 136 74" stroke="#26221f" stroke-width="3" stroke-linecap="round"/>
+<rect x="66" y="80" width="14" height="19" rx="7" fill="#211812"/>
+<rect x="120" y="80" width="14" height="19" rx="7" fill="#211812"/>
+<ellipse cx="58" cy="103" rx="8" ry="5" fill="#f2a18e" opacity=".65"/>
+<ellipse cx="142" cy="103" rx="8" ry="5" fill="#f2a18e" opacity=".65"/>
+<path d="M87 103 Q100 116 113 103" stroke="#211812" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M146 124 L169 82" stroke="#2e3a52" stroke-width="17" stroke-linecap="round"/>
+<circle cx="172" cy="75" r="10.5" fill="#ffd9b3"/>
+<path d="M188 56 Q196 70 188 84" stroke="#c99a3f" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M178 46 Q190 70 178 94" stroke="#c99a3f" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+</svg></div><div class="yay">YAY!</div><div class="sub">Let's get your <b>SUSHI NIKA Experience</b></div></div><div class="pintu kiri"></div><div class="pintu kanan"></div><div class="logo-bulat"><div class="cincin"><img src="data:image/jpeg;base64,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" alt="Sushi NIKA logo" width="34" height="34"></div></div><div class="konfeti"></div></div>
 <main>
 <section id="reservasi" style="padding-top:118px">
   <div class="wrap">
@@ -765,6 +827,35 @@ document.addEventListener('click', function(ev){
   });
 })();
 </script>
+<script>
+(function(){
+var intro=document.getElementById('snkIntro');if(!intro)return;
+intro.addEventListener('click',function(){intro.style.display='none';});
+setTimeout(function(){if(intro.parentNode)intro.parentNode.removeChild(intro);},3800);
+var lap=intro.querySelector('.konfeti');if(!lap)return;
+var warna=['#b3271e','#c99a3f','#211812','#e2725b','#2e7d5b','#fffdf8'];
+function ledak(x,y,jumlah,bias){
+  for(var i=0;i<jumlah;i++){
+    var p=document.createElement('i');
+    var s=6+Math.random()*7;
+    p.style.width=s+'px';p.style.height=(s*1.5)+'px';
+    p.style.left=x+'%';p.style.top=y+'%';
+    p.style.background=warna[Math.floor(Math.random()*warna.length)];
+    if(Math.random()<.4)p.style.borderRadius='50%';
+    lap.appendChild(p);
+    var dx=bias===0?(Math.random()*2-1)*190:bias*(30+Math.random()*200);
+    var naik=-(110+Math.random()*170);
+    var putar=Math.random()*720-360;
+    p.animate([
+      {transform:'translate(0,0) rotate(0deg)',opacity:1},
+      {transform:'translate('+dx+'px,'+naik+'px) rotate('+(putar*.6)+'deg)',opacity:1,offset:.42},
+      {transform:'translate('+(dx*1.3)+'px,300px) rotate('+putar+'deg)',opacity:0}
+    ],{duration:1600+Math.random()*900,easing:'cubic-bezier(.17,.67,.35,1)',fill:'forwards'});
+  }
+}
+setTimeout(function(){ledak(10,90,26,1);ledak(90,90,26,-1);ledak(50,74,22,0);},1020);
+setTimeout(function(){ledak(28,88,16,1);ledak(72,88,16,-1);},1700);
+})();</script>
 <script>
 // WebGampang Organize: isi dinamis (menu, galeri, jam, teks, WhatsApp) dimuat dari data.json
 (function(){
