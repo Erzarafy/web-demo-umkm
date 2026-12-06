@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Checkout Aish Klambi, Pembayaran Online</title><meta name="description" content="Checkout toko online Aish Klambi dengan pilihan pengiriman kurir Indonesia dan pembayaran QRIS, virtual account, e-wallet, serta kartu melalui Midtrans."><meta property="og:title" content="Checkout Aish Klambi, Pembayaran Online"><meta property="og:description" content="Checkout toko online Aish Klambi dengan pilihan pengiriman kurir Indonesia dan pembayaran QRIS, virtual account, e-wallet, serta kartu melalui Midtrans."><meta property="og:type" content="website"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"><style>
+:root{--arang:#171410;--arang2:#221c14;--emas:#c6a15b;--emas2:#e8cd8d;--krem:#faf6ee;--krem2:#f2ead9;--teks:#2b251b;--redup:#7d7462;--garis:#e4dac4}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--krem);color:var(--teks);line-height:1.65}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.2}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--arang);color:#cfc4a8;font-size:12.5px;padding:7px 0;text-align:center;letter-spacing:.02em}
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--garis)}
+.header-in{display:flex;align-items:center;gap:14px;padding:12px 20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--arang)}
+.logo .nm{font-family:'Playfair Display',serif;font-size:21px;letter-spacing:.01em}
+.logo .nm small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:10.5px;letter-spacing:.28em;color:var(--emas);text-transform:uppercase}
+nav.main{margin-left:auto;display:flex;gap:22px;font-size:14.5px}
+nav.main a{text-decoration:none;color:var(--teks)}
+nav.main a:hover,nav.main a.aktif{color:#9a7b34}
+.btn{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 24px;font-weight:600;font-size:15px;transition:.2s;border:1px solid transparent}
+.btn-wa{background:#1faa55;color:#fff}
+.btn-wa:hover{background:#178a44}
+.btn-emas{background:var(--emas);color:#241c0d}
+.btn-emas:hover{background:var(--emas2)}
+.btn-garis{border-color:var(--emas);color:var(--emas2)}
+.btn-garis:hover{background:rgba(198,161,91,.15)}
+.btn-kecil{padding:9px 18px;font-size:13.5px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(1100px 500px at 50% -10%,#3a2f1c 0%,var(--arang) 55%);color:var(--krem);text-align:center;padding:64px 0 56px}
+.hero video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero .lapisan{position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,20,16,.52),rgba(23,20,16,.85));z-index:1}
+.hero .wrap{position:relative;z-index:2}
+.hero .lotus{color:var(--emas);width:64px;margin:0 auto 10px}
+.hero .logo-besar{width:132px;height:132px;border-radius:50%;object-fit:cover;border:2px solid rgba(198,161,91,.55);margin:0 auto 18px;background:var(--arang2)}
+.hero h1{font-size:clamp(30px,5.4vw,46px);max-width:760px;margin:0 auto 14px}
+.hero h1 em{color:var(--emas2);font-style:italic}
+.hero p{max-width:620px;margin:0 auto 26px;color:#ddd2ba;font-size:16.5px}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stat{display:flex;gap:0;justify-content:center;flex-wrap:wrap;margin-top:44px;border-top:1px solid rgba(198,161,91,.3)}
+.stat div{padding:16px 26px;text-align:center}
+.stat b{display:block;font-family:'Playfair Display',serif;font-size:23px;color:var(--emas2)}
+.stat span{font-size:12.5px;color:#bdb096;letter-spacing:.04em}
+section{padding:58px 0}
+.kicker{text-align:center;color:#9a7b34;letter-spacing:.3em;font-size:12px;text-transform:uppercase;font-weight:700}
+h2.judul{text-align:center;font-size:clamp(25px,4vw,34px);margin:10px auto 8px;max-width:640px}
+.sub{text-align:center;color:var(--redup);max-width:600px;margin:0 auto 36px}
+.grid-unggul{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.unggul{background:#fff;border:1px solid var(--garis);border-radius:16px;padding:24px}
+.unggul .lotus{color:var(--emas);width:40px;margin-bottom:8px}
+.unggul h3{font-size:18px;margin-bottom:6px}
+.unggul p{font-size:14.5px;color:var(--redup)}
+.grid-produk{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.kartu .visual{position:relative;aspect-ratio:4/3;background:linear-gradient(150deg,var(--arang2),var(--arang) 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--emas);gap:2px}
+.kartu .visual .ini{font-family:'Playfair Display',serif;font-size:52px;color:var(--emas2);line-height:1}
+.kartu .visual .kat{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#bdb096}
+.kartu .badge{position:absolute;top:12px;left:12px;background:var(--emas);color:#241c0d;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.05em}
+.kartu .isi{padding:18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.kartu h3{font-size:18.5px}
+.kartu .ket{font-size:13.5px;color:var(--redup);flex:1}
+.kartu .harga{font-weight:700;font-size:16.5px}
+.kartu .coret{color:#b3a888;text-decoration:line-through;font-size:13.5px;margin-right:7px;font-weight:400}
+.kartu .meta{font-size:12.5px;color:#9a7b34}
+.kartu .btn{margin-top:6px;text-align:center}
+.gelap{background:var(--arang);color:var(--krem)}
+.gelap .sub{color:#bdb096}
+.langkah{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.langkah div{background:var(--arang2);border:1px solid rgba(198,161,91,.35);border-radius:16px;padding:22px}
+.langkah b{font-family:'Playfair Display',serif;color:var(--emas2);font-size:26px;display:block;margin-bottom:6px}
+.langkah p{font-size:14.5px;color:#ddd2ba}
+.peta{border:0;width:100%;height:320px;border-radius:16px}
+.kontak-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.kontak-grid h3{font-size:20px;margin-bottom:10px}
+.kontak-grid p{margin-bottom:8px;font-size:15px}
+footer{background:var(--arang);color:#bdb096;padding:38px 0 30px;text-align:center;font-size:13.5px}
+footer .lotus{color:var(--emas);width:52px;margin:0 auto 8px}
+footer .nm{font-family:'Playfair Display',serif;font-size:20px;color:var(--krem)}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:#1faa55;color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:14.5px}
+.chip{display:inline-block;border:1px solid var(--emas);color:#7c6428;border-radius:999px;padding:8px 18px;font-size:14px;cursor:pointer;background:#fff;font-family:inherit}
+.chip.aktif{background:var(--emas);color:#241c0d;font-weight:700}
+.filter{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.cari{display:block;margin:0 auto 28px;max-width:420px;width:100%;padding:12px 18px;border:1px solid var(--garis);border-radius:999px;font-family:inherit;font-size:15px;background:#fff}
+dialog{border:1px solid var(--garis);border-radius:20px;padding:0;max-width:520px;width:calc(100% - 32px);background:#fff}
+dialog::backdrop{background:rgba(23,20,16,.6)}
+.modal-isi{padding:26px}
+.modal-isi h3{font-size:24px;margin-bottom:6px}
+.modal-isi .tutup{float:right;border:0;background:var(--krem2);width:36px;height:36px;border-radius:50%;font-size:17px;cursor:pointer}
+.tabel{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+.tabel td,.tabel th{border:1px solid var(--garis);padding:8px 12px;text-align:left}
+.tabel th{background:var(--krem2)}
+.ulasan{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.ulasan>div{background:#fff;border:1px solid var(--garis);border-radius:16px;padding:22px}
+.ulasan .bintang{color:var(--emas);letter-spacing:2px}
+.ulasan p{font-size:14.5px;margin-top:8px}
+.ulasan .siapa{display:flex;align-items:center;gap:12px}
+.ulasan .pfp{width:46px;height:46px;border-radius:50%;flex:none;overflow:hidden;background:var(--krem2);border:1px solid var(--garis)}
+.ulasan .pfp svg{width:100%;height:100%;display:block}
+.ulasan .siapa b{display:block;font-size:14.5px}
+.ulasan .siapa span{font-size:12.5px;color:var(--redup)}
+.kartu .visual img.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kartu .visual .katfoto{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;background:linear-gradient(transparent,rgba(23,20,16,.72));color:#e8cd8d;font-size:11px;letter-spacing:.26em;text-transform:uppercase;text-align:center}
+dialog{margin:auto}
+.modal-isi .foto-detail{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin-bottom:14px;background:var(--arang2)}
+.kartu-form,.kartu-info{background:#fff;border:1px solid var(--garis);border-radius:18px;padding:26px}
+.tombol-info{display:flex;align-items:center;gap:14px;text-decoration:none;border:1px solid var(--garis);border-radius:14px;padding:13px 16px;margin-bottom:12px;transition:.2s;background:#fff}
+.tombol-info:hover{border-color:var(--emas);background:var(--krem)}
+.tombol-info .ikon{width:42px;height:42px;flex:none;border-radius:50%;background:var(--arang);color:var(--emas2);display:flex;align-items:center;justify-content:center}
+.tombol-info .ikon svg{width:21px;height:21px}
+.tombol-info b{display:block;font-size:15px}
+.tombol-info span{font-size:13px;color:var(--redup)}
+.pilih{position:relative}
+.pilih-btn{width:100%;display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--garis);border-radius:12px;background:#fff;font-family:inherit;font-size:15px;cursor:pointer;text-align:left}
+.pilih-btn img{width:44px;height:44px;border-radius:9px;object-fit:cover;background:var(--arang2);flex:none}
+.pilih-btn .panah{margin-left:auto;color:var(--redup)}
+.pilih-panel{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--garis);border-radius:14px;box-shadow:0 18px 40px rgba(23,20,16,.18);max-height:300px;overflow:auto;padding:6px}
+.pilih-panel button{display:flex;align-items:center;gap:12px;width:100%;padding:8px;border:0;background:none;border-radius:10px;cursor:pointer;font-family:inherit;font-size:14.5px;text-align:left}
+.pilih-panel button:hover{background:var(--krem)}
+.pilih-panel img{width:44px;height:44px;border-radius:9px;object-fit:cover;background:var(--arang2);flex:none}
+.pilih-panel .hrg{margin-left:auto;font-size:13px;color:#9a7b34;white-space:nowrap}
+.galeri .tile{position:relative;overflow:hidden;padding:0;aspect-ratio:1}
+.galeri .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.galeri .tile .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(23,20,16,.78));color:#f2ead9;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-align:center;z-index:2}
+form.pesan{display:grid;gap:12px}
+form.pesan input,form.pesan select,form.pesan textarea{padding:12px 14px;border:1px solid var(--garis);border-radius:12px;font-family:inherit;font-size:15px;background:#fff;width:100%}
+.galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.galeri .tile{aspect-ratio:1;border-radius:16px;background:linear-gradient(150deg,var(--arang2),var(--arang) 65%);color:var(--emas);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:16px}
+.galeri .tile .ini{font-family:'Playfair Display',serif;font-size:40px;color:var(--emas2)}
+.galeri .tile span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#bdb096}
+@media(max-width:720px){.kontak-grid{grid-template-columns:1fr}.header-in{flex-wrap:wrap;gap:8px}
+nav.main{order:3;flex-basis:100%;margin:2px 0 0;display:flex;justify-content:space-between;gap:4px;border-top:1px solid var(--garis);padding-top:10px}
+nav.main a{font-size:13.5px;padding:4px 2px;white-space:nowrap}
+nav.main a.aktif{font-weight:700;box-shadow:inset 0 -2px 0 var(--emas)}
+header.site .btn{white-space:nowrap;padding:8px 13px;font-size:13px}
+.logo .nm{font-size:17.5px}.logo .nm small{letter-spacing:.06em;font-size:9.5px}.logo img{width:38px;height:38px}.logo{gap:9px}
+.stat{display:grid;grid-template-columns:1fr 1fr}
+.stat div{padding:14px 10px}
+.topbar{font-size:11.5px;line-height:1.55;padding:7px 10px}}
+section[id]{scroll-margin-top:84px}
+@media(max-width:720px){.grid-produk.rapat{grid-template-columns:1fr 1fr;gap:10px}
+.grid-produk.rapat .isi{padding:11px 12px;gap:5px}
+.grid-produk.rapat h3{font-size:14.5px;line-height:1.3}
+.grid-produk.rapat .ket{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.grid-produk.rapat .meta{font-size:11.5px}
+.grid-produk.rapat .harga{font-size:14px}
+.grid-produk.rapat .btn{padding:8px;font-size:12px;width:100%}}
+.gmaps{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--garis);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--teks)}
+.gmaps .gk{width:54px;height:54px;flex:none;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.16);display:flex;align-items:center;justify-content:center}
+.gmaps .gk svg{width:26px;height:auto;display:block}
+.gmaps b{display:block;font-size:16px}
+.gmaps .tx{font-size:13px;color:var(--redup)}
+.vault{display:flex;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;overflow:hidden;animation:vaultHilang .45s ease 2.3s both}
+.vault .pintu{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(160deg,var(--arang2),var(--arang) 70%)}
+.vault .pintu.kiri{left:0;border-right:1px solid rgba(198,161,91,.35);animation:bukaKiri .95s cubic-bezier(.72,0,.18,1) .85s both}
+.vault .pintu.kanan{right:0;border-left:1px solid rgba(198,161,91,.35);animation:bukaKanan .95s cubic-bezier(.72,0,.18,1) .85s both}
+.vault-isi{position:relative;z-index:2;text-align:center;color:var(--emas2);animation:vaultIsi .5s ease 1.05s both}
+.vault-isi .cincin{width:104px;height:104px;margin:0 auto 14px;border:1px solid rgba(198,161,91,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;animation:vaultMasuk .7s ease both}
+.vault-isi .cincin:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(198,161,91,.55);animation:vaultPutar 1.7s linear both}
+.vault-isi .cincin .lotus{width:52px}
+.vault-nm{font-family:'Playfair Display',serif;font-size:27px}
+.vault-sub{font-size:10.5px;letter-spacing:.42em;color:var(--emas);margin-top:5px}
+@keyframes vaultMasuk{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@keyframes vaultPutar{from{transform:rotate(0)}to{transform:rotate(170deg)}}
+@keyframes vaultIsi{to{opacity:0;transform:scale(1.07)}}
+@keyframes bukaKiri{to{transform:translateX(-102%)}}
+@keyframes bukaKanan{to{transform:translateX(102%)}}
+@keyframes vaultHilang{to{opacity:0;visibility:hidden}}
+.galeri-titik,.galeri-hitung{display:none}
+@media(max-width:720px){
+.galeri-bungkus{overflow:hidden;margin:0 -6px;padding:8px 6px}
+.galeri{display:flex;gap:12px;will-change:transform;touch-action:pan-y}
+.galeri.seret .tile{transition:none}
+.galeri .tile{-webkit-user-select:none;user-select:none}
+.galeri .tile{flex:0 0 84%;transition:transform .45s ease,opacity .45s ease}
+.galeri .tile.redup{transform:scale(.93);opacity:.5}
+.galeri-titik{display:flex;gap:7px;justify-content:center;margin-top:14px}
+.galeri-titik i{width:7px;height:7px;border-radius:99px;background:#d8cbaa;transition:all .35s ease}
+.galeri-titik i.aktif{background:var(--emas);width:22px}
+.galeri-hitung{display:block;text-align:center;font-size:11.5px;color:var(--redup);margin-top:8px;letter-spacing:.22em}
+}
+@media (prefers-reduced-motion: reduce){.vault{display:none}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ClothingStore", "name": "Aish Klambi", "description": "Checkout toko online Aish Klambi dengan pilihan pengiriman kurir Indonesia dan pembayaran QRIS, virtual account, e-wallet, serta kartu melalui Midtrans.", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Lumba-Lumba No. 6A, Gayam", "addressLocality": "Sukoharjo", "addressRegion": "Jawa Tengah", "addressCountry": "ID"}, "telephone": "+62-877-7588-7629", "email": "aishklambi@gmail.com", "openingHours": "Mo-Sa 08:00-17:00", "priceRange": "Rp14.000 - Rp210.000", "sameAs": ["https://www.instagram.com/aishgrosir"]}</script></head><body><div class="topbar">Jl. Lumba-Lumba No. 6A, Gayam, Sukoharjo, Jawa Tengah &middot; Senin - Sabtu, 08.00 - 17.00 WIB</div><header class="site"><div class="wrap header-in"><a class="logo" href="../"><img class="logo-img" alt="Logo Aish Klambi"><span class="nm">Aish Klambi<small>Fashion for Beauty</small></span></a><nav class="main"><a href="../">Beranda</a><a href="../produk/">Produk</a><a href="../tentang/">Tentang</a><a href="../galeri/">Galeri</a><a href="../kontak/">Pemesanan</a></nav><button class="tombol-keranjang" type="button" data-buka-keranjang aria-label="Buka keranjang belanja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.8 1.8 0 0 0 1.8 1.4h7.9a1.8 1.8 0 0 0 1.8-1.4L20.5 7H6"/></svg><span id="jumlahKeranjang">0</span></button></div></header><section class="hero" style="padding:48px 0 40px"><video class="bg" id="heroVideo" autoplay muted loop playsinline></video><div class="lapisan"></div><div class="wrap"><div class="lotus"><svg viewBox="0 0 64 40" fill="none" aria-hidden="true"><path d="M32 34c-4-5-6-10-6-16 2-4 4-7 6-9 2 2 4 5 6 9 0 6-2 11-6 16Z" fill="currentColor" opacity=".95"/><path d="M18 32c-6-2-10-6-13-12 4-1 9 0 13 2 3 2 5 5 6 8-2 1-4 2-6 2Z" fill="currentColor" opacity=".65"/><path d="M46 32c6-2 10-6 13-12-4-1-9 0-13 2-3 2-5 5-6 8 2 1 4 2 6 2Z" fill="currentColor" opacity=".65"/><path d="M10 36c6 2 13 3 22 3s16-1 22-3c-2 3-5 5-9 5H19c-4 0-7-2-9-5Z" fill="currentColor" opacity=".45"/></svg></div><h1 style="font-size:clamp(28px,4.6vw,40px)">Checkout</h1><p>Selesaikan pesanan Anda dalam satu halaman: data penerima, pengiriman, lalu pembayaran otomatis.</p></div></section><section><div class="wrap"><div class="catatan-demo"><b>Mode demo toko online.</b> Halaman ini memperlihatkan alur WooCommerce dan pembayaran Midtrans. Pembayaran tidak diproses dan tidak ada uang yang berpindah.</div><div id="checkoutKosong" class="kartu-form" style="display:none;text-align:center"><h3 style="margin-bottom:8px">Keranjang Masih Kosong</h3><p style="color:var(--redup);margin-bottom:16px">Pilih produk dari katalog, masukkan ke keranjang, lalu kembali ke halaman ini.</p><a class="btn btn-emas" href="../produk/">Lihat Katalog Produk</a></div><form id="formCheckout"><div class="checkout-grid" id="checkoutUtama"><div class="kartu-form"><h3 style="margin-bottom:14px">Data Penerima dan Pengiriman</h3><div class="pesan" style="display:grid;gap:12px"><input id="cNama" required placeholder="Nama lengkap penerima *" style="padding:12px 14px;border:1px solid var(--garis);border-radius:12px;font-family:inherit;font-size:15px"><input id="cHp" required type="tel" placeholder="Nomor WhatsApp aktif *" style="padding:12px 14px;border:1px solid var(--garis);border-radius:12px;font-family:inherit;font-size:15px"><input id="cEmail" type="email" placeholder="Email untuk bukti pesanan (opsional)" style="padding:12px 14px;border:1px solid var(--garis);border-radius:12px;font-family:inherit;font-size:15px"><textarea id="cAlamat" rows="3" required placeholder="Alamat lengkap pengiriman * (jalan, RT/RW, kelurahan, kecamatan, kode pos)" style="padding:12px 14px;border:1px solid var(--garis);border-radius:12px;font-family:inherit;font-size:15px"></textarea><select id="zonaKirim" required style="padding:12px 14px;border:1px solid var(--garis);border-radius:12px;font-family:inherit;font-size:15px;background:#fff"><option value="solo">Sukoharjo dan Solo Raya</option><option value="jateng">Jawa Tengah dan DIY</option><option value="jabodetabek">Jabodetabek dan Jawa Barat</option><option value="luar">Luar Jawa</option></select><select id="kurirKirim" required style="padding:12px 14px;border:1px solid var(--garis);border-radius:12px;font-family:inherit;font-size:15px;background:#fff"><option value="jne">JNE Reguler</option><option value="jnt">J&T Express</option><option value="sicepat">SiCepat Reguler</option></select><p id="infoBerat" style="font-size:13px;color:var(--redup)"></p></div><h3 style="margin:24px 0 4px">Metode Pembayaran Midtrans</h3><div class="metode-bayar"><label><input type="radio" name="metodeBayar" value="qris" data-label="QRIS" checked> QRIS <small>Semua aplikasi pembayaran</small></label><label><input type="radio" name="metodeBayar" value="va-bca" data-label="Virtual Account BCA"> Virtual Account BCA <small>Mobile banking dan ATM</small></label><label><input type="radio" name="metodeBayar" value="va-bri" data-label="Virtual Account BRI"> Virtual Account BRI <small>Mobile banking dan ATM</small></label><label><input type="radio" name="metodeBayar" value="va-mandiri" data-label="Virtual Account Mandiri"> Virtual Account Mandiri <small>Mobile banking dan ATM</small></label><label><input type="radio" name="metodeBayar" value="gopay" data-label="GoPay"> GoPay <small>E-wallet</small></label><label><input type="radio" name="metodeBayar" value="ovo" data-label="OVO"> OVO <small>E-wallet</small></label><label><input type="radio" name="metodeBayar" value="dana" data-label="DANA"> DANA <small>E-wallet</small></label><label><input type="radio" name="metodeBayar" value="shopeepay" data-label="ShopeePay"> ShopeePay <small>E-wallet</small></label><label><input type="radio" name="metodeBayar" value="kartu" data-label="Kartu Kredit atau Debit"> Kartu Kredit atau Debit <small>Visa dan Mastercard</small></label></div></div><div class="kartu-info"><h3 style="margin-bottom:6px">Ringkasan Pesanan</h3><div id="checkoutItems"></div><div style="margin-top:14px"><div class="baris-total"><span>Subtotal produk</span><b id="checkoutSubtotal">Rp0</b></div><div class="baris-total"><span>Ongkos kirim</span><b id="checkoutOngkir">Rp0</b></div><div class="baris-total besar"><span>Total bayar</span><b id="checkoutTotal">Rp0</b></div></div><p style="font-size:12.5px;color:var(--redup);margin:10px 0 16px">Subtotal memakai harga mulai. Harga final mengikuti varian yang dipilih.</p><button class="btn btn-wa" type="submit" style="width:100%;text-align:center">Bayar Sekarang</button><p style="font-size:12.5px;color:var(--redup);text-align:center;margin-top:10px">Pembayaran diproses aman melalui Midtrans pada toko aktif.</p></div></div></form></div></section><div class="snap-latar" id="snapLatar"><div class="snap-kotak"><div class="snap-kepala"><div><b id="snapMetode">QRIS</b><small>Aish Klambi · pembayaran melalui Midtrans</small></div><div class="snap-total"><small>Total bayar</small><b id="snapTotal">Rp0</b></div></div><div id="snapIsi"></div><button class="btn btn-wa" id="snapSelesai" type="button" style="width:100%;text-align:center;margin-top:16px">Saya Sudah Membayar (Simulasi)</button><button class="btn" id="snapTutup" type="button" style="width:100%;text-align:center;margin-top:8px;background:var(--krem2)">Batalkan</button></div></div><footer><div class="wrap"><div class="lotus"><svg viewBox="0 0 64 40" fill="none" aria-hidden="true"><path d="M32 34c-4-5-6-10-6-16 2-4 4-7 6-9 2 2 4 5 6 9 0 6-2 11-6 16Z" fill="currentColor" opacity=".95"/><path d="M18 32c-6-2-10-6-13-12 4-1 9 0 13 2 3 2 5 5 6 8-2 1-4 2-6 2Z" fill="currentColor" opacity=".65"/><path d="M46 32c6-2 10-6 13-12-4-1-9 0-13 2-3 2-5 5-6 8 2 1 4 2 6 2Z" fill="currentColor" opacity=".65"/><path d="M10 36c6 2 13 3 22 3s16-1 22-3c-2 3-5 5-9 5H19c-4 0-7-2-9-5Z" fill="currentColor" opacity=".45"/></svg></div><div class="nm">Aish Klambi</div><p>Produsen busana wanita dari Sukoharjo. Produksi sendiri dari desain, cutting, jahit, sampai quality control.</p><p style="margin-top:10px">Jl. Lumba-Lumba No. 6A, Gayam, Sukoharjo, Jawa Tengah<br>Senin - Sabtu, 08.00 - 17.00 WIB &middot; aishklambi@gmail.com</p><p style="margin-top:14px;font-size:12px;color:#8a7d5f">Demo website oleh WebGampang</p></div></footer><style>
+.tombol-keranjang{position:relative;border:1px solid var(--garis);background:#fff;color:var(--teks);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.tombol-keranjang svg{width:22px;height:22px}
+.tombol-keranjang span{position:absolute;top:-5px;right:-5px;background:#1faa55;color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.varian-demo{display:grid;grid-template-columns:1fr 1fr 76px;gap:8px;margin:12px 0}
+.varian-demo input,.varian-demo select{padding:11px 12px;border:1px solid var(--garis);border-radius:12px;font-family:inherit;font-size:14.5px;background:#fff;width:100%}
+.aksi-dialog{display:flex;gap:10px;flex-wrap:wrap}
+.aksi-dialog .btn{flex:1;text-align:center}
+.laci-latar{position:fixed;inset:0;background:rgba(23,20,16,.55);z-index:120;opacity:0;pointer-events:none;transition:.25s}
+.laci-latar.tampil{opacity:1;pointer-events:auto}
+.laci-keranjang{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:121;transform:translateX(105%);transition:transform .32s cubic-bezier(.25,.8,.25,1);display:flex;flex-direction:column;box-shadow:-18px 0 44px rgba(23,20,16,.22)}
+.laci-keranjang.tampil{transform:none}
+.laci-kepala{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--garis)}
+.laci-kepala h3{font-size:22px}
+.laci-tutup{border:0;background:var(--krem2);width:38px;height:38px;border-radius:50%;font-size:17px;cursor:pointer}
+.laci-isi{flex:1;overflow:auto;padding:16px 20px}
+.laci-kaki{padding:16px 20px 20px;border-top:1px solid var(--garis);background:var(--krem)}
+.item-keranjang{display:grid;grid-template-columns:58px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--garis);align-items:center}
+.item-keranjang img,.item-keranjang .tanpa-foto{width:58px;height:58px;border-radius:12px;object-fit:cover;background:var(--arang2)}
+.item-keranjang b{font-size:14.5px;line-height:1.35;display:block}
+.item-keranjang small{color:var(--redup);font-size:12.5px;display:block;line-height:1.45}
+.qty{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--garis);background:#fff;cursor:pointer;font-size:16px}
+.hapus-item{border:0;background:none;color:#a33;cursor:pointer;font-size:12.5px;padding:0}
+.baris-total{display:flex;justify-content:space-between;gap:16px;padding:5px 0;font-size:15px}
+.baris-total.besar{font-size:18px;font-weight:700;border-top:1px solid var(--garis);margin-top:8px;padding-top:12px}
+.catatan-demo{background:#fff7df;border:1px solid #ead9a8;color:#6b5716;border-radius:14px;padding:13px 16px;font-size:13.5px;margin-bottom:18px}
+.checkout-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.metode-bayar{display:grid;gap:10px;margin-top:10px}
+.metode-bayar label{display:flex;align-items:center;gap:12px;border:1px solid var(--garis);border-radius:14px;padding:13px 16px;cursor:pointer;background:#fff;font-size:15px}
+.metode-bayar label:has(input:checked){border-color:var(--emas);background:var(--krem);font-weight:700}
+.metode-bayar small{margin-left:auto;color:var(--redup);font-weight:400;text-align:right}
+.snap-latar{position:fixed;inset:0;background:rgba(23,20,16,.62);z-index:140;display:none;align-items:center;justify-content:center;padding:16px}
+.snap-latar.tampil{display:flex}
+.snap-kotak{background:#fff;width:min(430px,100%);max-height:92vh;overflow:auto;border-radius:22px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.snap-kepala{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid #eee;padding-bottom:14px;margin-bottom:16px}
+.snap-kepala b{font-size:19px}.snap-kepala small{color:#777;display:block}
+.snap-total{text-align:right}.snap-total b{font-size:20px}
+.qr-demo{width:190px;height:190px;margin:16px auto;background:conic-gradient(from 90deg,#111 25%,#fff 0 50%,#111 0 75%,#fff 0);background-size:26px 26px;border:12px solid #fff;outline:1px solid #ddd}
+.va-demo{background:#f6f6f6;border-radius:14px;padding:16px;text-align:center;font-size:22px;font-weight:700;letter-spacing:.06em;margin:14px 0}
+.sukses-demo{text-align:center;padding:10px 0}.sukses-demo .centang{width:72px;height:72px;border-radius:50%;background:#e7f7ed;color:#178a44;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 14px}
+.toast-demo{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--arang);color:var(--krem);padding:12px 18px;border-radius:999px;z-index:150;font-size:14px;transition:.3s;box-shadow:0 12px 34px rgba(0,0,0,.28);max-width:calc(100% - 32px);text-align:center}
+.toast-demo.tampil{transform:translate(-50%,0)}
+@media(max-width:820px){.checkout-grid{grid-template-columns:1fr}.varian-demo{grid-template-columns:1fr 1fr}.varian-demo input[type=number]{grid-column:span 2}}
+@media(max-width:720px){.tombol-keranjang{order:2;margin-left:auto;width:40px;height:40px}}
+</style><div class="laci-latar" id="laciLatar"></div><aside class="laci-keranjang" id="laciKeranjang" aria-label="Keranjang belanja"><div class="laci-kepala"><h3>Keranjang Belanja</h3><button class="laci-tutup" type="button" data-tutup-keranjang aria-label="Tutup keranjang">✕</button></div><div class="laci-isi" id="isiKeranjang"></div><div class="laci-kaki"><div class="baris-total"><span>Subtotal</span><b id="subtotalKeranjang">Rp0</b></div><p style="font-size:12.5px;color:var(--redup);margin:4px 0 12px">Subtotal memakai harga mulai. Harga final mengikuti varian yang dipilih.</p><a class="btn btn-wa" id="tombolCheckout" href="../checkout/" style="display:block;text-align:center">Checkout Sekarang</a></div></aside><div class="toast-demo" id="toastDemo"></div>
+<script>
+(function(){
+var DATA={"outer-batik-cendana": {"nama": "Outer Batik Cendana", "harga": 38000, "hargaTeks": "Rp38.000 - Rp60.000", "foto": true}, "classy-blouse": {"nama": "Classy Blouse", "harga": 39000, "hargaTeks": "Rp39.000 - Rp68.000", "foto": true}, "aisyah-tunik-brokat": {"nama": "Aisyah Tunik Brokat", "harga": 49000, "hargaTeks": "Rp49.000", "foto": false}, "setelan-gendis": {"nama": "Setelan Gendis", "harga": 57000, "hargaTeks": "Rp57.000 - Rp60.000", "foto": true}, "fatimah-abaya": {"nama": "Fatimah Abaya Crinkle Premium", "harga": 49000, "hargaTeks": "Rp49.000 - Rp75.000", "foto": true}, "dirgahayu-one-set": {"nama": "Setelan Aish Dirgahayu One Set", "harga": 45000, "hargaTeks": "Rp45.000", "foto": true}, "jasmine-maxi-dress": {"nama": "Jasmine Maxi Dress Gamis + Hijab", "harga": null, "hargaTeks": null, "foto": false}, "rok-celana-jenny": {"nama": "Rok Celana Aish Jenny", "harga": null, "hargaTeks": null, "foto": false}, "rok-shimmer": {"nama": "Rok Shimmer", "harga": null, "hargaTeks": null, "foto": true}, "nuna-top": {"nama": "Nuna Top Blouse Satin Velvet", "harga": null, "hargaTeks": null, "foto": false}, "belt-mutiara": {"nama": "Belt Karet Motif Mutiara", "harga": 14000, "hargaTeks": "Rp14.000", "foto": false}};var PREFIX="../";var KUNCI='aishKlambiDemoKeranjang';
+function rp(n){return 'Rp'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function ambil(){try{return JSON.parse(localStorage.getItem(KUNCI))||[];}catch(e){return[];}}
+function simpan(items){try{localStorage.setItem(KUNCI,JSON.stringify(items));}catch(e){} renderSemua();}
+function totalItem(items){return items.reduce(function(a,i){return a+i.jumlah;},0);}
+function subtotal(items){return items.reduce(function(a,i){var p=DATA[i.id];return a+(p&&p.harga?p.harga*i.jumlah:0);},0);}
+function toast(pesan){var t=document.getElementById('toastDemo');if(!t)return;t.textContent=pesan;t.classList.add('tampil');setTimeout(function(){t.classList.remove('tampil');},2200);}
+function fotoHtml(id){var p=DATA[id];return p&&p.foto?'<img data-b64="'+PREFIX+'img/'+id+'.b64" alt="">':'<div class="tanpa-foto"></div>';}
+function muatFoto(wadah){wadah.querySelectorAll('img[data-b64]').forEach(function(im){fetch(im.getAttribute('data-b64')).then(function(r){return r.text();}).then(function(t){im.src='data:image/jpeg;base64,'+t.trim();}).catch(function(){});});}
+function itemHtml(item,index){var p=DATA[item.id];if(!p)return '';
+ return '<div class="item-keranjang">'+fotoHtml(item.id)+'<div><b>'+p.nama+'</b><small>'+item.warna+' · '+item.ukuran+'</small><small>'+rp(p.harga)+' per pcs</small>'
+ +'<span class="qty"><button type="button" data-kurang="'+index+'" aria-label="Kurangi">−</button><b>'+item.jumlah+'</b><button type="button" data-tambah="'+index+'" aria-label="Tambah">+</button></span></div>'
+ +'<div style="text-align:right"><b>'+rp(p.harga*item.jumlah)+'</b><br><button class="hapus-item" type="button" data-hapus="'+index+'">Hapus</button></div></div>';}
+function renderKeranjang(){var items=ambil();var isi=document.getElementById('isiKeranjang');if(!isi)return;
+ isi.innerHTML=items.length?items.map(itemHtml).join(''):'<p style="color:var(--redup);text-align:center;padding:34px 0">Keranjang masih kosong.<br>Pilih produk lalu klik + Keranjang.</p>';
+ document.getElementById('subtotalKeranjang').textContent=rp(subtotal(items));
+ var tombol=document.getElementById('tombolCheckout');tombol.style.opacity=items.length?'1':'.45';tombol.style.pointerEvents=items.length?'':'none';muatFoto(isi);}
+function renderBadge(){var b=document.getElementById('jumlahKeranjang');if(b)b.textContent=totalItem(ambil());}
+var TARIF={solo:{jne:8000,jnt:8000,sicepat:9000},jateng:{jne:12000,jnt:11000,sicepat:12000},jabodetabek:{jne:18000,jnt:17000,sicepat:18000},luar:{jne:35000,jnt:33000,sicepat:36000}};
+function ongkir(items){var zona=document.getElementById('zonaKirim');var kurir=document.getElementById('kurirKirim');if(!zona||!kurir||!items.length)return 0;
+ var kg=Math.max(1,Math.ceil(totalItem(items)*0.35));return TARIF[zona.value][kurir.value]*kg;}
+function renderCheckout(){var wadah=document.getElementById('checkoutItems');if(!wadah)return;var items=ambil();
+ var kosong=document.getElementById('checkoutKosong');var utama=document.getElementById('checkoutUtama');
+ if(!items.length){kosong.style.display='';utama.style.display='none';return;}
+ kosong.style.display='none';utama.style.display='';
+ wadah.innerHTML=items.map(itemHtml).join('');muatFoto(wadah);
+ var sub=subtotal(items);var ong=ongkir(items);var kg=Math.max(1,Math.ceil(totalItem(items)*0.35));
+ document.getElementById('checkoutSubtotal').textContent=rp(sub);
+ document.getElementById('checkoutOngkir').textContent=rp(ong);
+ document.getElementById('checkoutTotal').textContent=rp(sub+ong);
+ document.getElementById('infoBerat').textContent='Estimasi berat '+kg+' kg. Tarif pada demo ini adalah contoh, tarif resmi mengikuti kurir saat toko aktif.';}
+function renderSemua(){renderBadge();renderKeranjang();renderCheckout();}
+function bukaKeranjang(){document.getElementById('laciKeranjang').classList.add('tampil');document.getElementById('laciLatar').classList.add('tampil');}
+function tutupKeranjang(){document.getElementById('laciKeranjang').classList.remove('tampil');document.getElementById('laciLatar').classList.remove('tampil');}
+function tambah(id,beli){var p=DATA[id];if(!p||!p.harga)return;
+ var warnaEl=document.getElementById('dWarna');var ukuranEl=document.getElementById('dUkuran');var jumlahEl=document.getElementById('dJumlah');
+ var dariDialog=warnaEl&&document.getElementById('dlg')&&document.getElementById('dlg').open;
+ var warna=dariDialog&&warnaEl.value.trim()?warnaEl.value.trim():'Warna dikonfirmasi admin';
+ var ukuran=dariDialog?ukuranEl.value:'All Size / Free Size';
+ var jumlah=dariDialog?Math.max(1,parseInt(jumlahEl.value,10)||1):1;
+ var items=ambil();var sama=items.find(function(i){return i.id===id&&i.warna===warna&&i.ukuran===ukuran;});
+ if(sama)sama.jumlah+=jumlah;else items.push({id:id,warna:warna,ukuran:ukuran,jumlah:jumlah});
+ simpan(items);var dlg=document.getElementById('dlg');if(dlg&&dlg.open)dlg.close();
+ if(beli){window.location.href=PREFIX+'checkout/';}else{toast(p.nama+' masuk ke keranjang.');bukaKeranjang();}}
+document.addEventListener('click',function(e){
+ var tambahBtn=e.target.closest('[data-keranjang]');if(tambahBtn){tambah(tambahBtn.dataset.keranjang,false);return;}
+ var beliBtn=e.target.closest('[data-beli]');if(beliBtn){tambah(beliBtn.dataset.beli,true);return;}
+ if(e.target.closest('[data-buka-keranjang]')){bukaKeranjang();return;}
+ if(e.target.closest('[data-tutup-keranjang]')||e.target.id==='laciLatar'){tutupKeranjang();return;}
+ var kurang=e.target.closest('[data-kurang]');var tambahQty=e.target.closest('[data-tambah]');var hapus=e.target.closest('[data-hapus]');
+ var items=ambil();
+ if(kurang){var i=+kurang.dataset.kurang;items[i].jumlah--;if(items[i].jumlah<1)items.splice(i,1);simpan(items);}
+ if(tambahQty){items[+tambahQty.dataset.tambah].jumlah++;simpan(items);}
+ if(hapus){items.splice(+hapus.dataset.hapus,1);simpan(items);}
+});
+['zonaKirim','kurirKirim'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',renderCheckout);});
+var form=document.getElementById('formCheckout');
+if(form){form.addEventListener('submit',function(e){e.preventDefault();var items=ambil();if(!items.length)return;
+ var metode=document.querySelector('input[name="metodeBayar"]:checked');
+ var namaMetode=metode?metode.dataset.label:'QRIS';var total=subtotal(items)+ongkir(items);
+ document.getElementById('snapMetode').textContent=namaMetode;
+ document.getElementById('snapTotal').textContent=rp(total);
+ var isi=document.getElementById('snapIsi');var nilai=metode?metode.value:'qris';
+ if(nilai==='qris'){isi.innerHTML='<p style="text-align:center;color:#555">Pindai kode QRIS berikut dengan aplikasi pembayaran Anda.</p><div class="qr-demo" aria-label="Contoh kode QRIS demo"></div><p style="text-align:center;font-size:13px;color:#777">Kode pada demo ini hanya contoh tampilan.</p>';}
+ else if(nilai.indexOf('va-')===0){isi.innerHTML='<p style="color:#555">Salin nomor virtual account berikut, lalu bayar melalui mobile banking atau ATM.</p><div class="va-demo">8808 1234 5678 9012</div><p style="font-size:13px;color:#777">Nomor pada demo ini hanya contoh tampilan.</p>';}
+ else if(nilai==='kartu'){isi.innerHTML='<p style="color:#555">Pada toko aktif, data kartu diisi pada halaman aman Midtrans dan tidak disimpan di website Aish Klambi.</p><div class="va-demo" style="font-size:17px;letter-spacing:.12em">•••• •••• •••• 1234</div>';}
+ else{isi.innerHTML='<p style="color:#555">Pada toko aktif, Anda akan diarahkan untuk menyetujui pembayaran di aplikasi '+namaMetode+'.</p><div class="va-demo" style="font-size:18px">'+namaMetode+'</div>';}
+ document.getElementById('snapLatar').classList.add('tampil');});}
+var selesai=document.getElementById('snapSelesai');
+if(selesai){selesai.addEventListener('click',function(){var nomor='AISH-DEMO-'+Math.floor(100000+Math.random()*900000);
+ document.getElementById('snapIsi').innerHTML='<div class="sukses-demo"><div class="centang">✓</div><h3 style="font-size:24px;margin-bottom:8px">Pesanan Demo Berhasil</h3><p>Nomor pesanan <b>'+nomor+'</b></p><p style="color:#666;margin-top:8px">Pada toko aktif, pesanan ini langsung masuk ke dasbor WooCommerce dan stok berkurang otomatis.</p></div>';
+ selesai.style.display='none';document.getElementById('snapTutup').textContent='Selesai';simpan([]);});}
+var snapTutup=document.getElementById('snapTutup');
+if(snapTutup){snapTutup.addEventListener('click',function(){document.getElementById('snapLatar').classList.remove('tampil');});}
+renderSemua();
+})();
+</script>
+<script>
+fetch('../logo.b64').then(function(r){return r.text()}).then(function(t){
+  document.querySelectorAll('img.logo-img').forEach(function(im){im.src='data:image/webp;base64,'+t.trim();});
+}).catch(function(){});
+</script>
+<script>
+document.querySelectorAll('img[data-b64]').forEach(function(im){
+  fetch(im.getAttribute('data-b64')).then(function(r){return r.text()}).then(function(t){
+    im.src='data:image/jpeg;base64,'+t.trim();
+  }).catch(function(){});
+});
+</script><script src="../hero-video.js"></script><script>(function(){var v=document.getElementById("heroVideo");if(!v)return;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");return;}if(window.AISH_HERO_VIDEO){v.src=window.AISH_HERO_VIDEO;var p=v.play();if(p&&p.catch)p.catch(function(){});}})();</script></body></html>
