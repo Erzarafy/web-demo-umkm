@@ -222,7 +222,7 @@ section[id]{scroll-margin-top:84px}
 .toast-demo.tampil{transform:translate(-50%,0)}
 @media(max-width:820px){.checkout-grid{grid-template-columns:1fr}.varian-demo{grid-template-columns:1fr 1fr}.varian-demo input[type=number]{grid-column:span 2}}
 @media(max-width:720px){.tombol-keranjang{order:2;margin-left:auto;width:40px;height:40px}}
-</style><div class="laci-latar" id="laciLatar"></div><aside class="laci-keranjang" id="laciKeranjang" aria-label="Keranjang belanja"><div class="laci-kepala"><h3>Keranjang Belanja</h3><button class="laci-tutup" type="button" data-tutup-keranjang aria-label="Tutup keranjang">✕</button></div><div class="laci-isi" id="isiKeranjang"></div><div class="laci-kaki"><div class="baris-total"><span>Subtotal</span><b id="subtotalKeranjang">Rp0</b></div><p style="font-size:12.5px;color:var(--redup);margin:4px 0 12px">Subtotal memakai harga mulai. Harga final mengikuti varian yang dipilih.</p><a class="btn btn-wa" id="tombolCheckout" href="../checkout/" style="display:block;text-align:center">Checkout Sekarang</a></div></aside><div class="toast-demo" id="toastDemo"></div>
+</style><div class="laci-latar" id="laciLatar"></div><aside class="laci-keranjang" id="laciKeranjang" aria-label="Keranjang belanja"><div class="laci-kepala"><h3>Keranjang Belanja</h3><button class="laci-tutup" type="button" data-tutup-keranjang aria-label="Tutup keranjang">✕</button></div><div class="laci-isi" id="isiKeranjang"></div><div class="laci-kaki"><div class="baris-total"><span>Subtotal</span><b id="subtotalKeranjang">Rp0</b></div><p id="catatanKeranjang" style="font-size:12.5px;color:var(--redup);margin:4px 0 12px">Subtotal memakai harga mulai. Harga final mengikuti varian yang dipilih.</p><a class="btn btn-wa" id="tombolCheckout" href="../checkout/" style="display:block;text-align:center">Checkout Sekarang</a></div></aside><div class="toast-demo" id="toastDemo"></div>
 <script>
 (function(){
 var DATA={"outer-batik-cendana": {"nama": "Outer Batik Cendana", "harga": 38000, "hargaTeks": "Rp38.000 - Rp60.000", "foto": true}, "classy-blouse": {"nama": "Classy Blouse", "harga": 39000, "hargaTeks": "Rp39.000 - Rp68.000", "foto": true}, "aisyah-tunik-brokat": {"nama": "Aisyah Tunik Brokat", "harga": 49000, "hargaTeks": "Rp49.000", "foto": false}, "setelan-gendis": {"nama": "Setelan Gendis", "harga": 57000, "hargaTeks": "Rp57.000 - Rp60.000", "foto": true}, "fatimah-abaya": {"nama": "Fatimah Abaya Crinkle Premium", "harga": 49000, "hargaTeks": "Rp49.000 - Rp75.000", "foto": true}, "dirgahayu-one-set": {"nama": "Setelan Aish Dirgahayu One Set", "harga": 45000, "hargaTeks": "Rp45.000", "foto": true}, "jasmine-maxi-dress": {"nama": "Jasmine Maxi Dress Gamis + Hijab", "harga": null, "hargaTeks": null, "foto": false}, "rok-celana-jenny": {"nama": "Rok Celana Aish Jenny", "harga": null, "hargaTeks": null, "foto": false}, "rok-shimmer": {"nama": "Rok Shimmer", "harga": null, "hargaTeks": null, "foto": true}, "nuna-top": {"nama": "Nuna Top Blouse Satin Velvet", "harga": null, "hargaTeks": null, "foto": false}, "belt-mutiara": {"nama": "Belt Karet Motif Mutiara", "harga": 14000, "hargaTeks": "Rp14.000", "foto": false}};var PREFIX="../";var KUNCI='aishKlambiDemoKeranjang';
@@ -235,12 +235,17 @@ function toast(pesan){var t=document.getElementById('toastDemo');if(!t)return;t.
 function fotoHtml(id){var p=DATA[id];return p&&p.foto?'<img data-b64="'+PREFIX+'img/'+id+'.b64" alt="">':'<div class="tanpa-foto"></div>';}
 function muatFoto(wadah){wadah.querySelectorAll('img[data-b64]').forEach(function(im){fetch(im.getAttribute('data-b64')).then(function(r){return r.text();}).then(function(t){im.src='data:image/jpeg;base64,'+t.trim();}).catch(function(){});});}
 function itemHtml(item,index){var p=DATA[item.id];if(!p)return '';
- return '<div class="item-keranjang">'+fotoHtml(item.id)+'<div><b>'+p.nama+'</b><small>'+item.warna+' · '+item.ukuran+'</small><small>'+rp(p.harga)+' per pcs</small>'
+ var hargaSatuan=p.harga?rp(p.harga)+' per pcs':'Harga dikonfirmasi admin';
+ var hargaBaris=p.harga?rp(p.harga*item.jumlah):'Belum termasuk';
+ return '<div class="item-keranjang">'+fotoHtml(item.id)+'<div><b>'+p.nama+'</b><small>'+item.warna+' · '+item.ukuran+'</small><small>'+hargaSatuan+'</small>'
  +'<span class="qty"><button type="button" data-kurang="'+index+'" aria-label="Kurangi">−</button><b>'+item.jumlah+'</b><button type="button" data-tambah="'+index+'" aria-label="Tambah">+</button></span></div>'
- +'<div style="text-align:right"><b>'+rp(p.harga*item.jumlah)+'</b><br><button class="hapus-item" type="button" data-hapus="'+index+'">Hapus</button></div></div>';}
+ +'<div style="text-align:right"><b>'+hargaBaris+'</b><br><button class="hapus-item" type="button" data-hapus="'+index+'">Hapus</button></div></div>';}
 function renderKeranjang(){var items=ambil();var isi=document.getElementById('isiKeranjang');if(!isi)return;
  isi.innerHTML=items.length?items.map(itemHtml).join(''):'<p style="color:var(--redup);text-align:center;padding:34px 0">Keranjang masih kosong.<br>Pilih produk lalu klik + Keranjang.</p>';
  document.getElementById('subtotalKeranjang').textContent=rp(subtotal(items));
+ var adaTanpaHarga=items.some(function(i){return !DATA[i.id].harga;});
+ var catatan=document.getElementById('catatanKeranjang');
+ if(catatan)catatan.textContent=adaTanpaHarga?'Subtotal belum termasuk produk yang harganya dikonfirmasi admin. Harga final mengikuti varian yang dipilih.':'Subtotal memakai harga mulai. Harga final mengikuti varian yang dipilih.';
  var tombol=document.getElementById('tombolCheckout');tombol.style.opacity=items.length?'1':'.45';tombol.style.pointerEvents=items.length?'':'none';muatFoto(isi);}
 function renderBadge(){var b=document.getElementById('jumlahKeranjang');if(b)b.textContent=totalItem(ambil());}
 var TARIF={solo:{jne:8000,jnt:8000,sicepat:9000},jateng:{jne:12000,jnt:11000,sicepat:12000},jabodetabek:{jne:18000,jnt:17000,sicepat:18000},luar:{jne:35000,jnt:33000,sicepat:36000}};
@@ -255,11 +260,13 @@ function renderCheckout(){var wadah=document.getElementById('checkoutItems');if(
  document.getElementById('checkoutSubtotal').textContent=rp(sub);
  document.getElementById('checkoutOngkir').textContent=rp(ong);
  document.getElementById('checkoutTotal').textContent=rp(sub+ong);
- document.getElementById('infoBerat').textContent='Estimasi berat '+kg+' kg. Tarif pada demo ini adalah contoh, tarif resmi mengikuti kurir saat toko aktif.';}
+ document.getElementById('infoBerat').textContent='Estimasi berat '+kg+' kg. Tarif pada demo ini adalah contoh, tarif resmi mengikuti kurir saat toko aktif.';
+ var catatanCheckout=document.getElementById('catatanCheckout');
+ if(catatanCheckout)catatanCheckout.textContent=items.some(function(i){return !DATA[i.id].harga;})?'Total belum termasuk produk yang harganya dikonfirmasi admin. Harga final mengikuti varian yang dipilih.':'Subtotal memakai harga mulai. Harga final mengikuti varian yang dipilih.';}
 function renderSemua(){renderBadge();renderKeranjang();renderCheckout();}
 function bukaKeranjang(){document.getElementById('laciKeranjang').classList.add('tampil');document.getElementById('laciLatar').classList.add('tampil');}
 function tutupKeranjang(){document.getElementById('laciKeranjang').classList.remove('tampil');document.getElementById('laciLatar').classList.remove('tampil');}
-function tambah(id,beli){var p=DATA[id];if(!p||!p.harga)return;
+function tambah(id,beli){var p=DATA[id];if(!p)return;
  var warnaEl=document.getElementById('dWarna');var ukuranEl=document.getElementById('dUkuran');var jumlahEl=document.getElementById('dJumlah');
  var dariDialog=warnaEl&&document.getElementById('dlg')&&document.getElementById('dlg').open;
  var warna=dariDialog&&warnaEl.value.trim()?warnaEl.value.trim():'Warna dikonfirmasi admin';
@@ -288,10 +295,11 @@ if(form){form.addEventListener('submit',function(e){e.preventDefault();var items
  document.getElementById('snapMetode').textContent=namaMetode;
  document.getElementById('snapTotal').textContent=rp(total);
  var isi=document.getElementById('snapIsi');var nilai=metode?metode.value:'qris';
- if(nilai==='qris'){isi.innerHTML='<p style="text-align:center;color:#555">Pindai kode QRIS berikut dengan aplikasi pembayaran Anda.</p><div class="qr-demo" aria-label="Contoh kode QRIS demo"></div><p style="text-align:center;font-size:13px;color:#777">Kode pada demo ini hanya contoh tampilan.</p>';}
- else if(nilai.indexOf('va-')===0){isi.innerHTML='<p style="color:#555">Salin nomor virtual account berikut, lalu bayar melalui mobile banking atau ATM.</p><div class="va-demo">8808 1234 5678 9012</div><p style="font-size:13px;color:#777">Nomor pada demo ini hanya contoh tampilan.</p>';}
- else if(nilai==='kartu'){isi.innerHTML='<p style="color:#555">Pada toko aktif, data kartu diisi pada halaman aman Midtrans dan tidak disimpan di website Aish Klambi.</p><div class="va-demo" style="font-size:17px;letter-spacing:.12em">•••• •••• •••• 1234</div>';}
- else{isi.innerHTML='<p style="color:#555">Pada toko aktif, Anda akan diarahkan untuk menyetujui pembayaran di aplikasi '+namaMetode+'.</p><div class="va-demo" style="font-size:18px">'+namaMetode+'</div>';}
+ var peringatan=items.some(function(i){return !DATA[i.id].harga;})?'<p style="background:#fff7df;border:1px solid #ead9a8;color:#6b5716;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px">Total demo ini belum termasuk produk yang harganya dikonfirmasi admin.</p>':'';
+ if(nilai==='qris'){isi.innerHTML=peringatan+'<p style="text-align:center;color:#555">Pindai kode QRIS berikut dengan aplikasi pembayaran Anda.</p><div class="qr-demo" aria-label="Contoh kode QRIS demo"></div><p style="text-align:center;font-size:13px;color:#777">Kode pada demo ini hanya contoh tampilan.</p>';}
+ else if(nilai.indexOf('va-')===0){isi.innerHTML=peringatan+'<p style="color:#555">Salin nomor virtual account berikut, lalu bayar melalui mobile banking atau ATM.</p><div class="va-demo">8808 1234 5678 9012</div><p style="font-size:13px;color:#777">Nomor pada demo ini hanya contoh tampilan.</p>';}
+ else if(nilai==='kartu'){isi.innerHTML=peringatan+'<p style="color:#555">Pada toko aktif, data kartu diisi pada halaman aman Midtrans dan tidak disimpan di website Aish Klambi.</p><div class="va-demo" style="font-size:17px;letter-spacing:.12em">•••• •••• •••• 1234</div>';}
+ else{isi.innerHTML=peringatan+'<p style="color:#555">Pada toko aktif, Anda akan diarahkan untuk menyetujui pembayaran di aplikasi '+namaMetode+'.</p><div class="va-demo" style="font-size:18px">'+namaMetode+'</div>';}
  document.getElementById('snapLatar').classList.add('tampil');});}
 var selesai=document.getElementById('snapSelesai');
 if(selesai){selesai.addEventListener('click',function(){var nomor='AISH-DEMO-'+Math.floor(100000+Math.random()*900000);
