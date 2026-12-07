@@ -3,7 +3,7 @@
 Kumpulan demo website untuk UMKM di Solo Raya yang belum punya website.
 Dibuat oleh Erza (Muhammad Erza Al-Isyrafy), web developer.
 
-Situs live: https://erzarafy.github.io/web-demo-umkm/
+Situs live: https://webgampang.com/
 
 ## Isi repo
 
