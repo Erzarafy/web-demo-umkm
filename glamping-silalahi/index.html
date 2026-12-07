@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glamping by Journey of Silalahi - Bangun di Tepi Danau Toba</title>
+<meta name="description" content="Glamping di Bukit Senyum Motung, Desa Motung, dekat Parapat, Danau Toba. Tenda siap pakai dengan pemandangan danau, cocok untuk keluarga dan gathering. Cek tanggal dan unit lewat admin resmi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c2b26;
+  --ink-soft:#3c4a44;
+  --muted:#6b7a72;
+  --lake:#0b3d3a;
+  --lake-2:#14655f;
+  --lake-3:#1f7a6e;
+  --gold:#c08a2d;
+  --gold-soft:#e9d9ae;
+  --cream:#f6f1e6;
+  --paper:#fffdf7;
+  --line:#e3dcc9;
+  --red:#a33327;
+  --red-bg:#fdf0ec;
+  --green:#1d7a4c;
+  --wa:#1faa55;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(11,61,58,.10);
+  --shadow-lg:0 18px 50px rgba(11,61,58,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.2;color:var(--lake)}
+.wrap{width:min(1120px,92%);margin:0 auto}
+.eyebrow{
+  display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
+}
+.section{padding:72px 0}
+.section-head{max-width:640px;margin:0 auto 40px;text-align:center}
+.section-head h2{font-size:clamp(28px,4.4vw,42px);font-weight:700;margin-bottom:12px}
+.section-head p{color:var(--muted);font-size:16px}
+.lead{color:var(--ink-soft)}
+.note{font-size:13px;color:var(--muted)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;
+  padding:14px 24px;border-radius:999px;border:2px solid transparent;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:#fff;box-shadow:0 8px 22px rgba(192,138,45,.35)}
+.btn-gold:hover{background:#a97824;transform:translateY(-2px)}
+.btn-lake{background:var(--lake);color:#fff}
+.btn-lake:hover{background:var(--lake-2);transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 8px 22px rgba(31,170,85,.3)}
+.btn-wa:hover{background:#178a44;transform:translateY(-2px)}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.65);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-outline{background:transparent;border-color:var(--lake);color:var(--lake)}
+.btn-outline:hover{background:var(--lake);color:#fff}
+.btn-soft{background:#eef3ec;color:var(--lake)}
+.btn-soft:hover{background:#dfe9dc}
+.btn svg{width:18px;height:18px;flex:none}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+<style>
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ===== Top bar ===== */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(246,241,230,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand-mark{
+  width:42px;height:42px;border-radius:12px;flex:none;
+  background:linear-gradient(145deg,var(--lake),var(--lake-3));
+  display:flex;align-items:center;justify-content:center;
+}
+.brand-mark svg{width:24px;height:24px}
+.brand-name{font-family:'Playfair Display',serif;font-weight:700;font-size:18px;line-height:1.15;color:var(--lake)}
+.brand-name small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.topnav{display:none;gap:26px;font-size:14px;font-weight:600}
+.topnav a{text-decoration:none;color:var(--ink-soft);transition:color .2s}
+.topnav a:hover{color:var(--lake)}
+.top-cta{display:none}
+@media(min-width:860px){
+  .topnav{display:flex}
+  .top-cta{display:inline-flex;padding:11px 20px;font-size:14px}
+}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:118px 0 0;background:var(--lake);overflow:hidden}
+.hero-scene{position:absolute;inset:0}
+.hero-scene svg{width:100%;height:100%;object-fit:cover}
+.hero-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,32,30,.42) 0%,rgba(7,32,30,.12) 42%,rgba(7,32,30,.66) 78%,var(--lake) 100%)}
+.hero-in{position:relative;z-index:2;text-align:center;color:#fff;padding:34px 0 0}
+.hero-in .eyebrow{color:var(--gold-soft)}
+.hero-in h1{
+  color:#fff;font-size:clamp(38px,7vw,72px);font-weight:700;
+  max-width:860px;margin:0 auto 18px;text-wrap:balance;
+}
+.hero-in h1 em{font-style:italic;color:var(--gold-soft)}
+.hero-in p{max-width:620px;margin:0 auto 28px;font-size:clamp(15px,2.4vw,18px);color:rgba(255,255,255,.88)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:14px}
+.hero-illus{font-size:12px;color:rgba(255,255,255,.6);margin-bottom:34px}
+.hero-stats{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;
+  max-width:920px;margin:0 auto;
+}
+.hero-stats div{background:rgba(9,44,41,.72);backdrop-filter:blur(6px);padding:20px 12px;text-align:center;color:#fff}
+.hero-stats b{display:block;font-family:'Playfair Display',serif;font-size:clamp(20px,3.4vw,28px);color:var(--gold-soft);line-height:1.2}
+.hero-stats span{font-size:12.5px;color:rgba(255,255,255,.78)}
+@media(min-width:760px){.hero-stats{grid-template-columns:repeat(4,1fr)}}
+
+/* ===== Official box ===== */
+.official{
+  margin:-1px 0 0;background:var(--lake);padding:0 0 26px;
+}
+.official-card{
+  background:var(--red-bg);border:2px solid #e5b7ac;border-radius:var(--radius);
+  padding:26px 24px;box-shadow:var(--shadow-lg);
+}
+.official-card .tag{
+  display:inline-flex;align-items:center;gap:7px;background:var(--red);color:#fff;
+  font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  padding:6px 12px;border-radius:999px;margin-bottom:14px;
+}
+.official-card h2{font-size:clamp(22px,3.4vw,28px);color:var(--red);margin-bottom:8px}
+.official-card p{color:#5c3a33;font-size:15px;max-width:720px}
+.official-points{display:grid;gap:10px;margin:18px 0 20px}
+.official-points li{
+  list-style:none;display:flex;gap:10px;align-items:flex-start;
+  background:#fff;border:1px solid #f0d9d2;border-radius:12px;padding:12px 14px;font-size:14.5px;color:#4d322c;
+}
+.official-points .tick{
+  flex:none;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-top:1px;
+}
+.official-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.official-note{font-size:13px;color:#8a5a50;margin-top:14px}
+@media(min-width:760px){.official-points{grid-template-columns:1fr 1fr}}
+
+/* ===== Units ===== */
+.units-grid{display:grid;gap:22px}
+.unit-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.unit-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.unit-visual{position:relative;height:190px;overflow:hidden}
+.unit-visual svg{width:100%;height:100%}
+.unit-badge{
+  position:absolute;top:14px;left:14px;z-index:2;
+  background:rgba(11,61,58,.9);color:#fff;font-size:12px;font-weight:700;
+  padding:6px 12px;border-radius:999px;letter-spacing:.04em;
+}
+.unit-badge.gold{background:var(--gold)}
+.unit-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.unit-body h3{font-size:24px;margin-bottom:4px}
+.unit-cap{font-size:13.5px;font-weight:700;color:var(--lake-2);margin-bottom:12px}
+.unit-body>p{font-size:14.5px;color:var(--ink-soft);margin-bottom:16px}
+.unit-list{list-style:none;display:grid;gap:8px;margin-bottom:20px}
+.unit-list li{display:flex;gap:9px;font-size:14px;color:var(--ink-soft);align-items:flex-start}
+.unit-list li::before{
+  content:"";flex:none;width:7px;height:7px;border-radius:50%;
+  background:var(--gold);margin-top:8px;
+}
+.unit-list li.no{color:var(--muted)}
+.unit-list li.no::before{background:#c9c2ae}
+.unit-price{margin-top:auto;border-top:1px dashed var(--line);padding-top:16px}
+.unit-price .from{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.unit-price .amount{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--lake);line-height:1.15}
+.unit-price .amount span{font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;color:var(--muted)}
+.unit-price .cta-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.unit-price .cta-row .btn{flex:1;padding:12px 10px;font-size:14px;white-space:nowrap}
+@media(min-width:760px){.units-grid{grid-template-columns:repeat(3,1fr)}}
+.price-note{
+  margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;font-size:13.5px;color:var(--ink-soft);text-align:center;
+}
+.price-note b{color:var(--lake)}
+
+/* ===== Calculator ===== */
+.calc{background:var(--lake);color:#fff}
+.calc .section-head h2{color:#fff}
+.calc .section-head p{color:rgba(255,255,255,.75)}
+.calc-card{
+  background:#fff;color:var(--ink);border-radius:22px;box-shadow:var(--shadow-lg);
+  padding:28px 24px;max-width:860px;margin:0 auto;
+}
+.calc-grid{display:grid;gap:16px}
+.calc-field label{display:block;font-size:13px;font-weight:700;color:var(--lake);margin-bottom:7px}
+.calc-field input,.calc-field select{
+  width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+  border:1.5px solid #d8d2bd;border-radius:12px;padding:13px 14px;background:#fbf9f2;
+  outline:none;transition:border-color .2s;
+}
+.calc-field input:focus,.calc-field select:focus{border-color:var(--lake-2)}
+.calc-result{
+  margin-top:20px;background:var(--cream);border:1.5px dashed var(--gold);
+  border-radius:14px;padding:20px;
+}
+.calc-result .row{display:flex;justify-content:space-between;gap:14px;font-size:14.5px;padding:5px 0;color:var(--ink-soft)}
+.calc-result .row.total{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;font-size:16px;font-weight:800;color:var(--lake)}
+.calc-result .row.total b{font-family:'Playfair Display',serif;font-size:26px}
+.calc-msg{margin-top:16px}
+.calc-msg textarea{
+  width:100%;font-family:inherit;font-size:14px;line-height:1.6;color:var(--ink);
+  border:1.5px solid #d8d2bd;border-radius:12px;padding:13px 14px;background:#fbf9f2;resize:none;min-height:118px;
+}
+.calc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.calc-actions .btn{flex:1;min-width:200px}
+.calc-hint{font-size:13px;color:var(--muted);margin-top:12px}
+.copy-ok{font-size:13px;font-weight:700;color:var(--green);margin-top:10px;display:none}
+@media(min-width:760px){
+  .calc-grid{grid-template-columns:repeat(2,1fr)}
+  .calc-card{padding:34px 36px}
+}
+
+/* ===== Gathering ===== */
+.gather{background:var(--paper)}
+.gather-in{display:grid;gap:34px;align-items:center}
+.gather-visual{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)}
+.gather-visual svg{width:100%;height:auto}
+.gather h2{font-size:clamp(26px,4vw,38px);margin-bottom:14px}
+.gather p{color:var(--ink-soft);margin-bottom:14px}
+.gather-list{list-style:none;display:grid;gap:10px;margin:20px 0 24px}
+.gather-list li{display:flex;gap:11px;align-items:flex-start;font-size:15px}
+.gather-list .n{
+  flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;
+  font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+@media(min-width:860px){.gather-in{grid-template-columns:1fr 1fr}}
+
+/* ===== Facilities ===== */
+.fac-grid{display:grid;gap:16px}
+.fac-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;box-shadow:var(--shadow);
+}
+.fac-ico{
+  width:48px;height:48px;border-radius:14px;background:#eef3ec;
+  display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+}
+.fac-ico svg{width:26px;height:26px}
+.fac-card h3{font-size:19px;margin-bottom:6px}
+.fac-card p{font-size:14.5px;color:var(--ink-soft)}
+@media(min-width:760px){.fac-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.fac-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== Steps ===== */
+.steps{display:grid;gap:18px;counter-reset:step}
+.step{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;box-shadow:var(--shadow);position:relative;
+}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  font-family:'Playfair Display',serif;font-size:44px;font-weight:700;color:var(--gold-soft);
+  line-height:1;display:block;margin-bottom:10px;
+}
+.step h3{font-size:20px;margin-bottom:8px}
+.step p{font-size:14.5px;color:var(--ink-soft)}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== Location ===== */
+.loc-in{display:grid;gap:30px;align-items:center}
+.loc-map{
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);
+  border:1px solid var(--line);background:#dfe9e4;min-height:280px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;
+}
+.loc-map svg{width:64px;height:64px;margin-bottom:12px}
+.loc-map b{font-family:'Playfair Display',serif;font-size:20px;color:var(--lake)}
+.loc-map p{font-size:14px;color:var(--muted);max-width:340px;margin:6px 0 16px}
+.loc h2{font-size:clamp(26px,4vw,38px);margin-bottom:14px}
+.loc p{color:var(--ink-soft);margin-bottom:12px}
+.loc-list{list-style:none;display:grid;gap:10px;margin:18px 0 22px}
+.loc-list li{display:flex;gap:10px;font-size:15px;align-items:flex-start}
+.loc-list li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--lake-3);margin-top:8px}
+@media(min-width:860px){.loc-in{grid-template-columns:1fr 1fr}}
+
+/* ===== FAQ ===== */
+.faq-list{max-width:780px;margin:0 auto;display:grid;gap:12px}
+.faq-item{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-item summary{
+  cursor:pointer;list-style:none;padding:18px 20px;font-weight:700;font-size:15.5px;color:var(--lake);
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .plus{flex:none;width:26px;height:26px;border-radius:50%;background:#eef3ec;color:var(--lake);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;transition:transform .25s}
+.faq-item[open ] summary .plus{transform:rotate(45deg)}
+.faq-item .ans{padding:0 20px 18px;font-size:14.5px;color:var(--ink-soft)}
+
+/* ===== CTA band ===== */
+.cta-band{
+  background:linear-gradient(135deg,var(--lake),#0d4a44 55%,#155e52);
+  color:#fff;text-align:center;border-radius:24px;padding:52px 26px;position:relative;overflow:hidden;
+}
+.cta-band h2{color:#fff;font-size:clamp(26px,4.4vw,40px);margin-bottom:12px}
+.cta-band p{color:rgba(255,255,255,.85);max-width:560px;margin:0 auto 24px}
+.cta-band .btn-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* ===== Footer ===== */
+footer{background:#0a2e2b;color:rgba(255,255,255,.82);padding:56px 0 120px}
+.foot-in{display:grid;gap:34px}
+.foot-brand h3{color:#fff;font-size:24px;margin-bottom:8px}
+.foot-brand p{font-size:14px;max-width:420px}
+.foot-col h4{color:var(--gold-soft);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.foot-col ul{list-style:none;display:grid;gap:9px;font-size:14px}
+.foot-col a{text-decoration:none;color:rgba(255,255,255,.82)}
+.foot-col a:hover{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:40px;padding-top:22px;font-size:13px;color:rgba(255,255,255,.55);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+@media(min-width:760px){.foot-in{grid-template-columns:1.4fr 1fr 1fr}}
+
+/* ===== Floating WA-ish button (Instagram) ===== */
+.float-cta{
+  position:fixed;right:16px;bottom:16px;z-index:300;
+  display:flex;align-items:center;gap:9px;text-decoration:none;
+  background:var(--wa);color:#fff;font-weight:700;font-size:14px;
+  padding:13px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(31,170,85,.45);
+  transition:transform .25s;
+}
+.float-cta:hover{transform:translateY(-2px)}
+.float-cta svg{width:19px;height:19px}
+@media(max-width:560px){.float-cta span{display:none}.float-cta{padding:13px}}
+
+/* ===== Watermark ===== */
+.watermark{
+  position:fixed;left:12px;bottom:12px;z-index:999999;pointer-events:none;
+  max-width:min(340px,calc(100vw - 96px));
+  background:rgba(0,0,0,.82);color:#fff;
+  font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  font-size:11px;line-height:1.5;padding:10px 13px;border-radius:12px;
+  box-shadow:0 4px 16px rgba(0,0,0,.35);
+}
+.watermark b{font-size:12px;letter-spacing:.3px}
+</style>
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#atas">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3L2.5 19.5h19L12 3z" fill="#e9d9ae"/><path d="M12 9.5L7 19.5h10L12 9.5z" fill="#0b3d3a"/><circle cx="12" cy="16.4" r="1.4" fill="#e9d9ae"/></svg>
+      </span>
+      <span class="brand-name">Journey of Silalahi<small>Glamping Danau Toba</small></span>
+    </a>
+    <nav class="topnav">
+      <a href="#unit">Tipe Tenda</a>
+      <a href="#hitung">Cek Tanggal</a>
+      <a href="#gathering">Gathering</a>
+      <a href="#fasilitas">Fasilitas</a>
+      <a href="#lokasi">Lokasi</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-lake top-cta" href="https://www.instagram.com/journeyofsilalahi/" target="_blank" rel="noopener">Chat Admin</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="atas">
+  <div class="hero-scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0b3d3a"/>
+          <stop offset=".45" stop-color="#2c6b62"/>
+          <stop offset=".68" stop-color="#d9a45b"/>
+          <stop offset=".8" stop-color="#e8c07a"/>
+          <stop offset="1" stop-color="#f4e3b8"/>
+        </linearGradient>
+        <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e9c98b"/>
+          <stop offset=".25" stop-color="#7fae9c"/>
+          <stop offset="1" stop-color="#0e4a44"/>
+        </linearGradient>
+        <linearGradient id="hillfar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2f6a5c"/>
+          <stop offset="1" stop-color="#1c4f45"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="760" fill="url(#sky)"/>
+      <circle cx="1060" cy="330" r="72" fill="#f7e3ac" opacity=".95"/>
+      <circle cx="1060" cy="330" r="110" fill="#f7e3ac" opacity=".22"/>
+      <g fill="#ffffff" opacity=".8">
+        <circle cx="220" cy="120" r="2.4"/><circle cx="330" cy="80" r="1.8"/><circle cx="480" cy="150" r="2"/><circle cx="640" cy="90" r="1.6"/><circle cx="820" cy="140" r="2.2"/><circle cx="1240" cy="110" r="2"/><circle cx="1350" cy="190" r="1.7"/><circle cx="150" cy="220" r="1.6"/>
+      </g>
+      <path d="M0 470 L180 330 L340 430 L520 300 L700 440 L900 340 L1080 450 L1260 360 L1440 460 L1440 760 L0 760 Z" fill="url(#hillfar)"/>
+      <path d="M0 560 L240 470 L430 540 L640 460 L860 550 L1080 480 L1260 540 L1440 500 L1440 760 L0 760 Z" fill="#123f38"/>
+      <rect y="560" width="1440" height="200" fill="url(#lake)"/>
+      <g stroke="#f4e3b8" stroke-width="3" opacity=".55" stroke-linecap="round">
+        <line x1="180" y1="600" x2="420" y2="600"/><line x1="620" y1="640" x2="900" y2="640"/><line x1="980" y1="600" x2="1240" y2="600"/><line x1="320" y1="690" x2="700" y2="690"/><line x1="860" y1="700" x2="1180" y2="700"/>
+      </g>
+      <g>
+        <path d="M150 560 L215 470 L280 560 Z" fill="#f6f1e6"/>
+        <path d="M215 470 L280 560 L215 560 Z" fill="#e3d9bd"/>
+        <rect x="205" y="560" width="20" height="14" fill="#3a2c1c"/>
+        <circle cx="215" cy="540" r="7" fill="#ffd98a"/>
+        <path d="M1150 560 L1215 470 L1280 560 Z" fill="#f6f1e6"/>
+        <path d="M1215 470 L1280 560 L1215 560 Z" fill="#e3d9bd"/>
+        <rect x="1205" y="560" width="20" height="14" fill="#3a2c1c"/>
+        <circle cx="1215" cy="540" r="7" fill="#ffd98a"/>
+      </g>
+      <g fill="#0d332e">
+        <path d="M60 580 l14 -42 14 42 -10 0 12 26 -30 0 12 -26 z"/>
+        <path d="M330 585 l12 -36 12 36 -9 0 10 22 -26 0 10 -22 z"/>
+        <path d="M1330 585 l12 -36 12 36 -9 0 10 22 -26 0 10 -22 z"/>
+      </g>
+      <rect y="560" width="1440" height="200" fill="#0b3d3a" opacity=".12"/>
+    </svg>
+  </div>
+  <div class="hero-fade" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <span class="eyebrow">Bukit Senyum Motung - Danau Toba</span>
+    <h1>Bangun di Tepi <em>Danau Toba</em>, Tidur di Bawah Langit</h1>
+    <p>Glamping siap pakai di bukit berumput dengan panorama danau, sunset, dan sunrise. Cocok untuk keluarga, teman kantor, dan rombongan.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#hitung">Cek Tanggal dan Estimasi</a>
+      <a class="btn btn-ghost" href="#unit">Lihat Tipe Tenda</a>
+    </div>
+    <p class="hero-illus">Ilustrasi pemandangan Danau Toba dari Bukit Senyum Motung</p>
+  </div>
+  <div class="wrap">
+    <div class="hero-stats">
+      <div><b>Mulai Rp900rb*</b><span>per malam, harga contoh</span></div>
+      <div><b>3 Tipe Tenda</b><span>Premium, Medium, Deluxe</span></div>
+      <div><b>4-6 Orang</b><span>kapasitas Tenda Premium</span></div>
+      <div><b>1 Admin Resmi</b><span>balas DM dan WhatsApp</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOMOR RESMI ============ -->
+<section class="official">
+  <div class="wrap">
+    <div class="official-card reveal">
+      <span class="tag">Penting - Baca Dulu</span>
+      <h2>Nomor Resmi: Hanya Lewat Instagram @journeyofsilalahi</h2>
+      <p>Kami pernah memperingatkan bahwa banyak calon tamu tertipu karena menghubungi nomor yang salah. Satu admin membalas DM dan WhatsApp kami. Jangan tertipu karena harga murah.</p>
+      <ul class="official-points">
+        <li><span class="tick">✓</span><span><b>Kontak resmi yang pasti benar:</b> Instagram @journeyofsilalahi. Cek centang biru di profilnya sebelum menghubungi.</span></li>
+        <li><span class="tick">✓</span><span><b>Waspada harga murah:</b> penawaran jauh di bawah harga wajar dari nomor lain bukan dari kami.</span></li>
+        <li><span class="tick">✓</span><span><b>Nomor WhatsApp resmi</b> akan dicantumkan pemilik setelah verifikasi, supaya tidak ada lagi nomor palsu yang beredar.</span></li>
+        <li><span class="tick">✓</span><span><b>Selalu konfirmasi</b> harga berlaku dan ketersediaan tanggal langsung ke admin resmi sebelum transfer.</span></li>
+      </ul>
+      <div class="official-actions">
+        <a class="btn btn-wa" href="https://www.instagram.com/journeyofsilalahi/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 3.25.15 4.77 1.7 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.3.06-1.7.07-4.9.07s-3.6-.01-4.9-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.11 15.58 2.1 15.2 2.1 12s.01-3.58.08-4.85C2.33 3.92 3.84 2.38 7.1 2.23 8.4 2.17 8.8 2.2 12 2.2zm0 3.68a6.12 6.12 0 100 12.24 6.12 6.12 0 000-12.24zm0 10.1a3.98 3.98 0 110-7.96 3.98 3.98 0 010 7.96zm6.36-11.84a1.43 1.43 0 100 2.86 1.43 1.43 0 000-2.86z"/></svg>
+          Buka Instagram Resmi
+        </a>
+        <a class="btn btn-outline" href="#hitung">Cek Ketersediaan Dulu</a>
+      </div>
+      <p class="official-note">Website ini adalah contoh demo. Nomor WhatsApp resmi dan rekening pembayaran akan diisi pemilik setelah verifikasi, supaya tamu hanya memakai kanal yang benar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UNIT ============ -->
+<section class="section" id="unit">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tipe Tenda</span>
+      <h2>Pilih Tendamu, Sesuai Rombonganmu</h2>
+      <p>Semua tenda dipasang siap pakai, jadi kamu tinggal datang dan menikmati danau. Beda utama Premium dan Medium ada di sofa di dalam tenda.</p>
+    </div>
+    <div class="units-grid">
+
+      <article class="unit-card reveal">
+        <div class="unit-visual" aria-hidden="true">
+          <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="u1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c979"/><stop offset="1" stop-color="#e8a65c"/></linearGradient></defs>
+            <rect width="400" height="190" fill="url(#u1sky)"/>
+            <circle cx="320" cy="52" r="26" fill="#fdf3cf"/>
+            <path d="M0 150 L90 95 L170 140 L260 100 L340 145 L400 120 L400 190 L0 190 Z" fill="#2c5a50"/>
+            <rect y="150" width="400" height="40" fill="#7fae9c"/>
+            <path d="M120 150 L200 72 L280 150 Z" fill="#fffdf7"/>
+            <path d="M200 72 L280 150 L200 150 Z" fill="#e6dcc2"/>
+            <rect x="192" y="150" width="16" height="12" fill="#3a2c1c"/>
+            <circle cx="200" cy="132" r="6" fill="#ffd98a"/>
+            <rect x="96" y="152" width="34" height="10" rx="4" fill="#1c2b26"/>
+            <rect x="272" y="152" width="34" height="10" rx="4" fill="#1c2b26"/>
+          </svg>
+          <span class="unit-badge gold">Paling Diminati</span>
+        </div>
+        <div class="unit-body">
+          <h3>Tenda Premium</h3>
+          <p class="unit-cap">Muat 4 sampai 6 orang per tenda</p>
+          <p>Tenda paling lengkap untuk keluarga atau rombongan kecil. Di dalamnya ada sofa, jadi sore hari bisa duduk santai tanpa keluar tenda.</p>
+          <ul class="unit-list">
+            <li>Sofa tiup besar di dalam tenda</li>
+            <li>Kasur dan perlengkapan tidur</li>
+            <li>Lampu gantung dan lampu meja</li>
+            <li>Karpet dekorasi</li>
+            <li>Dapur dan peralatan masak</li>
+            <li>Kanopi besar untuk makan bersama</li>
+          </ul>
+          <div class="unit-price">
+            <div class="from">Mulai dari</div>
+            <div class="amount">Rp900.000<span> / malam*</span></div>
+            <div class="cta-row">
+              <a class="btn btn-lake" href="#hitung" data-unit="Premium">Cek Tanggal</a>
+              <a class="btn btn-soft" href="https://www.instagram.com/journeyofsilalahi/" target="_blank" rel="noopener">Tanya Admin</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="unit-card reveal">
+        <div class="unit-visual" aria-hidden="true">
+          <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="u2sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc7bd"/><stop offset="1" stop-color="#4d8a7c"/></linearGradient></defs>
+            <rect width="400" height="190" fill="url(#u2sky)"/>
+            <circle cx="80" cy="48" r="22" fill="#fdf3cf" opacity=".9"/>
+            <path d="M0 150 L110 100 L200 145 L300 105 L400 140 L400 190 L0 190 Z" fill="#2c5a50"/>
+            <rect y="150" width="400" height="40" fill="#6a9a8c"/>
+            <path d="M140 150 L200 84 L260 150 Z" fill="#fffdf7"/>
+            <path d="M200 84 L260 150 L200 150 Z" fill="#e6dcc2"/>
+            <rect x="193" y="150" width="14" height="11" fill="#3a2c1c"/>
+            <circle cx="200" cy="136" r="5" fill="#ffd98a"/>
+            <circle cx="176" cy="142" r="4" fill="#ffd98a"/>
+          </svg>
+          <span class="unit-badge">Hemat dan Nyaman</span>
+        </div>
+        <div class="unit-body">
+          <h3>Tenda Medium</h3>
+          <p class="unit-cap">Kapasitas dikonfirmasi admin</p>
+          <p>Isi tendanya mirip Premium, kasur dan perlengkapan tidur sama nyamannya. Bedanya, Medium tidak memakai sofa di dalam tenda.</p>
+          <ul class="unit-list">
+            <li>Kasur dan perlengkapan tidur</li>
+            <li>Dua lampu di dalam tenda</li>
+            <li>Kanopi besar untuk makan bersama</li>
+            <li class="no">Tanpa sofa di dalam tenda</li>
+            <li class="no">Tanpa dapur dan peralatan masak</li>
+          </ul>
+          <div class="unit-price">
+            <div class="from">Mulai dari</div>
+            <div class="amount">Rp900.000<span> / malam*</span></div>
+            <div class="cta-row">
+              <a class="btn btn-lake" href="#hitung" data-unit="Medium">Cek Tanggal</a>
+              <a class="btn btn-soft" href="https://www.instagram.com/journeyofsilalahi/" target="_blank" rel="noopener">Tanya Admin</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="unit-card reveal">
+        <div class="unit-visual" aria-hidden="true">
+          <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="u3sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6f83"/><stop offset="1" stop-color="#1d4456"/></linearGradient></defs>
+            <rect width="400" height="190" fill="url(#u3sky)"/>
+            <g fill="#fff" opacity=".85"><circle cx="70" cy="40" r="2"/><circle cx="150" cy="28" r="1.6"/><circle cx="240" cy="46" r="2"/><circle cx="330" cy="30" r="1.6"/><circle cx="300" cy="60" r="1.4"/></g>
+            <circle cx="320" cy="52" r="20" fill="#f4ecd2"/>
+            <path d="M0 150 L100 108 L190 142 L290 104 L400 138 L400 190 L0 190 Z" fill="#16382f"/>
+            <rect y="150" width="400" height="40" fill="#2c5a50"/>
+            <path d="M120 150 L200 70 L280 150 Z" fill="#fffdf7"/>
+            <path d="M200 70 L280 150 L200 150 Z" fill="#ddd2b2"/>
+            <rect x="192" y="150" width="16" height="12" fill="#3a2c1c"/>
+            <circle cx="200" cy="130" r="6" fill="#ffd98a"/>
+            <path d="M96 162 h54 M250 162 h54" stroke="#ffd98a" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="unit-badge">Tipe Terbaru</span>
+        </div>
+        <div class="unit-body">
+          <h3>Tenda Deluxe</h3>
+          <p class="unit-cap">Detail diumumkan admin</p>
+          <p>Tipe Deluxe melengkapi pilihan Premium dan Medium. Dapur dan peralatan masak tersedia untuk paket Premium dan Deluxe.</p>
+          <ul class="unit-list">
+            <li>Dapur dan peralatan masak</li>
+            <li>Kanopi besar untuk makan bersama</li>
+            <li>Kapasitas dan isi lengkap dikonfirmasi admin</li>
+            <li class="no">Harga berlaku diumumkan admin</li>
+          </ul>
+          <div class="unit-price">
+            <div class="from">Harga berlaku</div>
+            <div class="amount">Tanya Admin<span></span></div>
+            <div class="cta-row">
+              <a class="btn btn-lake" href="#hitung" data-unit="Deluxe">Cek Tanggal</a>
+              <a class="btn btn-soft" href="https://www.instagram.com/journeyofsilalahi/" target="_blank" rel="noopener">Tanya Admin</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p class="price-note reveal">* <b>Harga contoh berdasarkan konten resmi</b> yang menyebut menginap mulai Rp900.000 per malam. <b>Harga berlaku dan ketersediaan wajib dikonfirmasi ke admin</b> via Instagram @journeyofsilalahi, karena harga bisa berubah mengikuti musim dan paket. Biaya tambahan seperti setup dan site fee juga dikonfirmasi admin sebelum booking.</p>
+  </div>
+</section>
+
+<!-- ============ KALKULATOR ============ -->
+<section class="section calc" id="hitung">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cek Tanggal</span>
+      <h2>Hitung Estimasi Dulu, Baru Tanya Admin</h2>
+      <p>Pilih tanggal dan tenda, lihat estimasi biayanya, lalu kirim pesan yang sudah terisi otomatis ke admin. Ketersediaan akhir tetap dikonfirmasi admin.</p>
+    </div>
+    <div class="calc-card reveal">
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="f-unit">Tipe tenda</label>
+          <select id="f-unit">
+            <option value="Premium">Tenda Premium - muat 4 sampai 6 orang</option>
+            <option value="Medium">Tenda Medium</option>
+            <option value="Deluxe">Tenda Deluxe</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label for="f-date">Tanggal check-in</label>
+          <input type="date" id="f-date">
+        </div>
+        <div class="calc-field">
+          <label for="f-nights">Lama menginap</label>
+          <select id="f-nights">
+            <option value="1">1 malam</option>
+            <option value="2" selected>2 malam</option>
+            <option value="3">3 malam</option>
+            <option value="4">4 malam</option>
+            <option value="5">5 malam</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label for="f-guests">Jumlah tamu</label>
+          <select id="f-guests">
+            <option value="2">2 orang</option>
+            <option value="3">3 orang</option>
+            <option value="4" selected>4 orang</option>
+            <option value="5">5 orang</option>
+            <option value="6">6 orang</option>
+            <option value="7">Lebih dari 6 orang</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-result" aria-live="polite">
+        <div class="row"><span>Tipe tenda</span><b id="r-unit">Premium</b></div>
+        <div class="row"><span>Check-in</span><b id="r-date">Pilih tanggal dulu</b></div>
+        <div class="row"><span>Lama menginap</span><b id="r-nights">2 malam</b></div>
+        <div class="row"><span>Estimasi per malam</span><b id="r-rate">Rp900.000</b></div>
+        <div class="row total"><span>Estimasi total</span><b id="r-total">Rp1.800.000</b></div>
+      </div>
+      <div class="calc-msg">
+        <label for="f-msg" style="display:block;font-size:13px;font-weight:700;color:var(--lake);margin-bottom:7px">Pesan booking yang siap dikirim ke admin</label>
+        <textarea id="f-msg" readonly></textarea>
+      </div>
+      <div class="calc-actions">
+        <button class="btn btn-lake" type="button" id="btn-copy">Salin Pesan Booking</button>
+        <a class="btn btn-wa" href="https://www.instagram.com/journeyofsilalahi/" target="_blank" rel="noopener">Buka Instagram Admin</a>
+      </div>
+      <p class="copy-ok" id="copy-ok">Pesan tersalin. Tempel di DM Instagram @journeyofsilalahi.</p>
+      <p class="calc-hint"><b>Simulasi estimasi, bukan harga final.</b> Harga dihitung dari harga contoh Rp900.000 per malam. Harga berlaku, biaya tambahan, dan ketersediaan tanggal wajib dikonfirmasi admin sebelum transfer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GATHERING ============ -->
+<section class="section gather" id="gathering">
+  <div class="wrap gather-in">
+    <div class="gather-visual reveal" aria-hidden="true">
+      <svg viewBox="0 0 560 420">
+        <defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d493"/><stop offset="1" stop-color="#e8a65c"/></linearGradient></defs>
+        <rect width="560" height="420" fill="url(#gsky)"/>
+        <circle cx="440" cy="90" r="42" fill="#fdf3cf"/>
+        <path d="M0 300 L120 220 L240 285 L360 225 L480 290 L560 250 L560 420 L0 420 Z" fill="#2c5a50"/>
+        <rect y="300" width="560" height="120" fill="#7fae9c"/>
+        <ellipse cx="280" cy="330" rx="220" ry="34" fill="#5b8a7a"/>
+        <g>
+          <rect x="150" y="300" width="260" height="14" rx="6" fill="#6b4a2f"/>
+          <rect x="162" y="314" width="10" height="34" fill="#4a3420"/><rect x="388" y="314" width="10" height="34" fill="#4a3420"/>
+          <circle cx="200" cy="292" r="9" fill="#ffd98a"/><circle cx="240" cy="292" r="9" fill="#ffd98a"/><circle cx="280" cy="292" r="9" fill="#ffd98a"/><circle cx="320" cy="292" r="9" fill="#ffd98a"/><circle cx="360" cy="292" r="9" fill="#ffd98a"/>
+          <rect x="176" y="278" width="22" height="12" rx="3" fill="#fffdf7"/><rect x="256" y="278" width="22" height="12" rx="3" fill="#fffdf7"/><rect x="336" y="278" width="22" height="12" rx="3" fill="#fffdf7"/>
+        </g>
+        <g>
+          <path d="M80 300 L130 240 L180 300 Z" fill="#fffdf7"/>
+          <path d="M130 240 L180 300 L130 300 Z" fill="#e6dcc2"/>
+          <circle cx="130" cy="282" r="5" fill="#ffd98a"/>
+          <path d="M390 300 L440 240 L490 300 Z" fill="#fffdf7"/>
+          <path d="M440 240 L490 300 L440 300 Z" fill="#e6dcc2"/>
+          <circle cx="440" cy="282" r="5" fill="#ffd98a"/>
+        </g>
+        <g fill="#ffd98a"><circle cx="120" cy="180" r="3"/><circle cx="200" cy="150" r="2.4"/><circle cx="300" cy="170" r="3"/><circle cx="420" cy="150" r="2.4"/><circle cx="500" cy="190" r="3"/></g>
+      </svg>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Gathering dan Rombongan</span>
+      <h2>Kumpul Bareng di Tepi Danau</h2>
+      <p>Bukit Senyum Motung sudah dipakai untuk acara kelompok, termasuk ibadah padang pemuda gereja. Tempatnya terbuka, tendanya berdekatan, dan suasananya memang dibuat untuk kebersamaan.</p>
+      <ul class="gather-list">
+        <li><span class="n">1</span><span><b>Gathering dan rombongan besar.</b> Tenda bisa dipesan beberapa sekaligus supaya rombongan menginap berdekatan.</span></li>
+        <li><span class="n">2</span><span><b>Kanopi besar untuk makan bersama.</b> Meja, kursi, dan peralatan masak tersedia di area makan.</span></li>
+        <li><span class="n">3</span><span><b>Makan malam grill dan shabu-shabu.</b> Masak bareng di kompor portable, ala BBQ Korea.</span></li>
+        <li><span class="n">4</span><span><b>Main game outdoor dan foto sunset.</b> Bukit berumputnya luas untuk aktivitas kelompok, lalu ditutup foto sunrise pagi.</span></li>
+      </ul>
+      <a class="btn btn-gold" href="https://www.instagram.com/journeyofsilalahi/" target="_blank" rel="noopener">Minta Penawaran Gathering</a>
+      <p class="note" style="margin-top:14px">Kapasitas dan paket gathering mengikuti jumlah tenda dan kebutuhan acara. Tanyakan langsung ke admin supaya penawarannya sesuai.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FASILITAS ============ -->
+<section class="section" id="fasilitas" style="padding-top:20px">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Fasilitas</span>
+      <h2>Yang Sudah Siap Saat Kamu Datang</h2>
+      <p>Semua yang disebut di bawah ini memang ada di lokasi, berdasarkan konten resmi dan review tamu.</p>
+    </div>
+    <div class="fac-grid">
+      <article class="fac-card reveal">
+        <div class="fac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#14655f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10M19 10v10M9 20v-6h6v6"/></svg></div>
+        <h3>Tenda Siap Pakai</h3>
+        <p>Kasur dan perlengkapan tidur sudah terpasang. Tidak perlu membawa tenda sendiri, tinggal datang dan istirahat.</p>
+      </article>
+      <article class="fac-card reveal">
+        <div class="fac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#14655f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M6 18v-4a6 6 0 0112 0v4"/><path d="M12 8V4M10 6h4"/></svg></div>
+        <h3>Kanopi Makan Bersama</h3>
+        <p>Kanopi besar dengan meja dan kursi untuk makan bersama. Area ini jadi pusat kumpul rombongan setiap sore.</p>
+      </article>
+      <article class="fac-card reveal">
+        <div class="fac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#14655f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v3a4 4 0 01-4 4H8a4 4 0 01-4-4v-3z"/><path d="M8 7c0-2 2-2 2-4M12 7c0-2 2-2 2-4"/></svg></div>
+        <h3>Dapur dan Peralatan Masak</h3>
+        <p>Stove, kettle, dan peralatan makan tersedia untuk paket Premium dan Deluxe, jadi rombongan bisa masak sendiri.</p>
+      </article>
+      <article class="fac-card reveal">
+        <div class="fac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#14655f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+        <h3>Lampu dan Lampion</h3>
+        <p>Lampu gantung, lampu meja, dan lampion di dalam tenda. Malam di bukit terasa hangat, bukan gelap dan sepi.</p>
+      </article>
+      <article class="fac-card reveal">
+        <div class="fac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#14655f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+        <h3>Toilet Bersih dan Mushola</h3>
+        <p>Bangunan toilet dengan lampu dan mushola tersedia di area glamping, berdasarkan konten resmi.</p>
+      </article>
+      <article class="fac-card reveal">
+        <div class="fac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#14655f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 012-2h12a2 2 0 012 2v13"/><path d="M4 19h16M8 8h2M14 8h2M8 12h2M14 12h2"/></svg></div>
+        <h3>Kursi Teras Outdoor</h3>
+        <p>Kursi teras di depan tenda untuk santai sambil melihat danau. Tempat paling enak untuk kopi pagi.</p>
+      </article>
+      <article class="fac-card reveal">
+        <div class="fac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#14655f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16M6 17a6 6 0 0112 0M12 11V7M12 7c-2 0-3-1-3-3 2 0 3 1 3 3zM12 7c2 0 3-1 3-3-2 0-3 1-3 3z"/></svg></div>
+        <h3>Grill, Shabu-Shabu, dan BBQ</h3>
+        <p>Makan malam grill dan shabu-shabu atau BBQ ala Korea, dengan daging, sayur, mie, dan kuah yang dimasak di kompor portable.</p>
+      </article>
+      <article class="fac-card reveal">
+        <div class="fac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#14655f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16l-1.5 6.5a2 2 0 01-2 1.5h-9a2 2 0 01-2-1.5L4 12z"/><path d="M8 12V6a4 4 0 018 0v6"/></svg></div>
+        <h3>Sarapan dan Snack Sore</h3>
+        <p>Sarapan nasi goreng dengan omelet dan semangka. Snack sore berupa gorengan dan buah jeruk, plus kopi, teh, dan gula untuk dibuat sendiri.</p>
+      </article>
+      <article class="fac-card reveal">
+        <div class="fac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#14655f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.9 5.3.5-4 3.6 1.2 5.2L12 14.6 7.3 17.2 8.5 12 4.5 8.4l5.3-.5L12 3z"/></svg></div>
+        <h3>Dekor Ulang Tahun</h3>
+        <p>Tenda bisa didekor untuk perayaan ulang tahun. Sampaikan ke admin saat booking supaya dekornya disiapkan.</p>
+      </article>
+    </div>
+    <p class="note reveal" style="text-align:center;margin-top:22px">Menu makan mengikuti paket yang dikonfirmasi admin. Fasilitas lain seperti listrik, air panas, parkir, atau WiFi belum terkonfirmasi, jadi tidak kami cantumkan di sini.</p>
+  </div>
+</section>
+
+<!-- ============ CARA BOOKING ============ -->
+<section class="section" id="cara" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cara Booking</span>
+      <h2>Tiga Langkah, Tanpa Ribet</h2>
+      <p>Tidak perlu menebak harga atau tanggal. Ikuti tiga langkah ini, admin akan membalas dengan konfirmasi.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <h3>Pilih tanggal dan tenda</h3>
+        <p>Gunakan kalkulator di atas untuk memilih tipe tenda, tanggal check-in, lama menginap, dan jumlah tamu. Estimasi biayanya langsung terlihat.</p>
+      </article>
+      <article class="step reveal">
+        <h3>Kirim pesan ke admin resmi</h3>
+        <p>Salin pesan booking yang sudah terisi otomatis, lalu tempel di DM Instagram @journeyofsilalahi. Admin membalas dengan harga berlaku dan ketersediaan tanggal.</p>
+      </article>
+      <article class="step reveal">
+        <h3>Konfirmasi dan datang</h3>
+        <p>Setelah admin mengonfirmasi, ikuti arahan pembayarannya. Simpan bukti konfirmasi, lalu datang ke Bukit Senyum Motung sesuai tanggal.</p>
+      </article>
+    </div>
+    <div style="text-align:center;margin-top:30px" class="reveal">
+      <a class="btn btn-gold" href="#hitung">Mulai dari Kalkulator</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOKASI ============ -->
+<section class="section loc" id="lokasi">
+  <div class="wrap loc-in">
+    <div class="reveal">
+      <span class="eyebrow">Lokasi</span>
+      <h2>Di Bukit, Tepat di Hadapan Danau</h2>
+      <p>Glamping by Journey of Silalahi berada di <b>Bukit Senyum Motung, Desa Motung, dekat Parapat, Danau Toba, Sumatera Utara</b>. Dari bukit berumput ini, Danau Toba terlihat langsung, lengkap dengan panorama sunset dan sunrise.</p>
+      <ul class="loc-list">
+        <li><b>Tidak perlu feri.</b> Lokasi bisa dicapai lewat darat, tidak perlu menyeberang dengan kapal.</li>
+        <li><b>Dekat Parapat.</b> Titik kumpul yang sudah dikenal wisatawan Danau Toba, jadi mudah dicari.</li>
+        <li><b>Bukit berumput terbuka.</b> Cocok untuk foto, main game outdoor, dan acara kelompok.</li>
+      </ul>
+      <a class="btn btn-lake" href="https://www.google.com/maps/search/?api=1&amp;query=Bukit+Senyum+Motung+Danau+Toba" target="_blank" rel="noopener">Buka di Google Maps</a>
+    </div>
+    <div class="loc-map reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#14655f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <b>Bukit Senyum Motung</b>
+      <p>Desa Motung, dekat Parapat, Danau Toba, Sumatera Utara. Klik tombol di bawah untuk membuka titiknya di Google Maps.</p>
+      <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Bukit+Senyum+Motung+Danau+Toba" target="_blank" rel="noopener">Lihat Peta</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Pertanyaan yang Sering Ditanyakan</h2>
+      <p>Jawaban di bawah ini merangkum hal yang paling sering ditanyakan calon tamu ke admin.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal">
+        <summary>Apakah harga di website ini harga final?<span class="plus">+</span></summary>
+        <p class="ans">Bukan. Harga yang tampil adalah harga contoh berdasarkan konten resmi. Harga berlaku, biaya tambahan, dan ketersediaan tanggal wajib dikonfirmasi ke admin lewat Instagram @journeyofsilalahi sebelum booking.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Bagaimana cara memastikan nomor yang saya hubungi itu resmi?<span class="plus">+</span></summary>
+        <p class="ans">Pastikan kamu menghubungi Instagram @journeyofsilalahi yang terverifikasi centang biru. Hanya satu admin yang membalas DM dan WhatsApp. Waspada penawaran harga murah dari nomor lain yang mengatasnamakan Journey of Silalahi.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Apa beda Tenda Premium dan Tenda Medium?<span class="plus">+</span></summary>
+        <p class="ans">Tenda Premium muat 4 sampai 6 orang dan ada sofa tiup besar di dalamnya, lengkap dengan dapur dan peralatan masak. Tenda Medium isi kasurnya mirip Premium dan ada dua lampu, tetapi tanpa sofa dan tanpa dapur.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Berapa kapasitas Tenda Premium?<span class="plus">+</span></summary>
+        <p class="ans">Tenda Premium muat 4 sampai 6 orang per tenda. Kapasitas Medium dan Deluxe dikonfirmasi admin, karena belum ada angka resmi yang terpublikasi.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Apakah ke lokasi harus naik feri?<span class="plus">+</span></summary>
+        <p class="ans">Tidak. Lokasi di Bukit Senyum Motung, Desa Motung, dekat Parapat, bisa dicapai lewat darat tanpa menyeberang dengan kapal feri.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Apakah bisa gathering atau acara rombongan?<span class="plus">+</span></summary>
+        <p class="ans">Bisa. Lokasi ini memang dipakai untuk acara kelompok. Tenda bisa dipesan beberapa sekaligus, ada kanopi besar untuk makan bersama, dan aktivitas seperti game outdoor serta makan malam grill. Kapasitas dan paketnya tanyakan langsung ke admin.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Apa saja yang termasuk makan?<span class="plus">+</span></summary>
+        <p class="ans">Menu yang pernah disajikan antara lain sarapan nasi goreng dengan omelet dan semangka, snack sore gorengan dan buah jeruk, serta kopi, teh, dan gula untuk dibuat sendiri. Paket makan mengikuti konfirmasi admin saat booking.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Apakah bisa dekor ulang tahun di tenda?<span class="plus">+</span></summary>
+        <p class="ans">Bisa. Sampaikan ke admin saat booking supaya dekor ulang tahun disiapkan sebelum kamu datang.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <span class="eyebrow" style="color:var(--gold-soft)">Siap Menginap di Tepi Danau?</span>
+      <h2>Cek Tanggalmu Sekarang, Sebelum Diambil Orang</h2>
+      <p>Tanggal liburan cepat penuh. Hitung estimasi, salin pesan booking, dan kirim ke admin resmi hari ini.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="#hitung">Cek Tanggal dan Estimasi</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/journeyofsilalahi/" target="_blank" rel="noopener">Chat Admin di Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <h3>Journey of Silalahi</h3>
+        <p>Glamping by Journey of Silalahi di Bukit Senyum Motung, Desa Motung, dekat Parapat, Danau Toba, Sumatera Utara. Tenda siap pakai dengan pemandangan danau, sunset, dan sunrise.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Kontak Resmi</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/journeyofsilalahi/" target="_blank" rel="noopener">Instagram @journeyofsilalahi</a></li>
+          <li>Nomor WhatsApp resmi dicantumkan pemilik setelah verifikasi</li>
+          <li>Satu admin membalas DM dan WhatsApp</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Halaman</h4>
+        <ul>
+          <li><a href="#unit">Tipe Tenda</a></li>
+          <li><a href="#hitung">Cek Tanggal</a></li>
+          <li><a href="#gathering">Gathering</a></li>
+          <li><a href="#lokasi">Lokasi</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Glamping by Journey of Silalahi - Danau Toba</span>
+      <span>Website demo oleh WebGampang</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-cta" href="https://www.instagram.com/journeyofsilalahi/" target="_blank" rel="noopener" aria-label="Chat admin di Instagram">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 3.25.15 4.77 1.7 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.3.06-1.7.07-4.9.07s-3.6-.01-4.9-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.11 15.58 2.1 15.2 2.1 12s.01-3.58.08-4.85C2.33 3.92 3.84 2.38 7.1 2.23 8.4 2.17 8.8 2.2 12 2.2zm0 3.68a6.12 6.12 0 100 12.24 6.12 6.12 0 000-12.24zm0 10.1a3.98 3.98 0 110-7.96 3.98 3.98 0 010 7.96zm6.36-11.84a1.43 1.43 0 100 2.86 1.43 1.43 0 000-2.86z"/></svg>
+  <span>Chat Admin</span>
+</a>
+
+<div class="watermark"><b>Website Demo Created By WebGampang</b><br>Demo hanya contoh, dilarang dipakai untuk keperluan resmi tanpa izin.</div>
+
+<script>
+(function(){
+  "use strict";
+  var BASE_RATE = 900000;
+
+  function $(id){ return document.getElementById(id); }
+
+  function fmt(n){
+    return "Rp" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+
+  function idDate(d){
+    var days = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+    var months = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+    return days[d.getDay()] + ", " + d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
+  }
+
+  function parseDateInput(v){
+    if(!v) return null;
+    var p = v.split("-");
+    if(p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    if(isNaN(d.getTime())) return null;
+    return d;
+  }
+
+  function update(){
+    var unit = $("f-unit").value;
+    var nights = parseInt($("f-nights").value, 10) || 1;
+    var guests = $("f-guests").value;
+    var dateVal = $("f-date").value;
+    var d = parseDateInput(dateVal);
+    var total = BASE_RATE * nights;
+    var rateLabel = fmt(BASE_RATE);
+    var dateLabel = d ? idDate(d) : "Pilih tanggal dulu";
+    var guestLabel = guests === "7" ? "Lebih dari 6 orang" : guests + " orang";
+
+    $("r-unit").textContent = unit;
+    $("r-date").textContent = dateLabel;
+    $("r-nights").textContent = nights + (nights === 1 ? " malam" : " malam");
+    $("r-rate").textContent = rateLabel;
+    $("r-total").textContent = fmt(total);
+
+    var lines = [];
+    lines.push("Halo Journey of Silalahi, saya mau cek ketersediaan glamping.");
+    lines.push("Tipe tenda: " + unit + ".");
+    lines.push("Check-in: " + (d ? idDate(d) : "[isi tanggal]") + ".");
+    lines.push("Lama menginap: " + nights + " malam.");
+    lines.push("Jumlah tamu: " + guestLabel + ".");
+    lines.push("Estimasi awal (simulasi): " + fmt(total) + ".");
+    lines.push("Mohon konfirmasi harga berlaku dan ketersediaan tanggalnya. Terima kasih.");
+    $("f-msg").value = lines.join("\n");
+  }
+
+  function setMinDate(){
+    var now = new Date();
+    var y = now.getFullYear();
+    var m = ("0" + (now.getMonth() + 1)).slice(-2);
+    var day = ("0" + now.getDate()).slice(-2);
+    $("f-date").min = y + "-" + m + "-" + day;
+  }
+
+  ["f-unit","f-date","f-nights","f-guests"].forEach(function(id){
+    $(id).addEventListener("change", update);
+    $(id).addEventListener("input", update);
+  });
+
+  document.querySelectorAll("[data-unit]").forEach(function(a){
+    a.addEventListener("click", function(){
+      var u = a.getAttribute("data-unit");
+      var sel = $("f-unit");
+      for(var i = 0; i < sel.options.length; i++){
+        if(sel.options[i].value === u){ sel.selectedIndex = i; break; }
+      }
+      update();
+    });
+  });
+
+  $("btn-copy").addEventListener("click", function(){
+    var ta = $("f-msg");
+    var done = function(){
+      var ok = $("copy-ok");
+      ok.style.display = "block";
+      setTimeout(function(){ ok.style.display = "none"; }, 4000);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand("copy"); done(); });
+    } else {
+      ta.select();
+      try { document.execCommand("copy"); } catch(e) {}
+      done();
+    }
+  });
+
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, {threshold: 0.12}) : null;
+  document.querySelectorAll(".reveal").forEach(function(el){
+    if(io){ io.observe(el); } else { el.classList.add("in"); }
+  });
+
+  setMinDate();
+  update();
+})();
+</script>
+</body>
+</html>
