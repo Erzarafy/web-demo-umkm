@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handmadeshoesby - Grosir Tas dan Sepatu Handmade Mojokerto</title>
+<meta name="description" content="Handmadeshoesby, grosir tas dan sepatu handmade dari Mojokerto. Paket usaha mulai Rp1.000.000, bisa mix produk, request model, dan tempel logo sendiri. Katalog bisa dicari, permintaan penawaran langsung ke WhatsApp admin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --krem:#fbf7f0; --krem2:#f4ecdf; --putih:#fffdf9;
+  --tinta:#241a12; --tinta2:#5c4d3d; --tinta3:#8a7a68;
+  --karamel:#a9712f; --karamel2:#c08b45; --emas:#c9a25e;
+  --garis:#e7dccb; --hijau:#3e6b4f;
+  --rose:#b96a5e; --sage:#7d8b6a; --plum:#8a5a72;
+  --bayang:0 10px 30px rgba(36,26,18,.08);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--krem);color:var(--tinta);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.2}
+h2{font-size:clamp(1.7rem,4.5vw,2.4rem);letter-spacing:-.01em}
+.kicker{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--karamel)}
+.sub{color:var(--tinta2);max-width:640px;margin-top:10px}
+section{padding:72px 0}
+section.alt{background:var(--putih)}
+/* header */
+header.site{position:sticky;top:0;z-index:60;background:rgba(251,247,240,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--garis)}
+.header-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.35rem;text-decoration:none;letter-spacing:.01em}
+.logo small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--karamel);margin-top:-2px}
+nav.main{display:flex;gap:26px}
+nav.main a{text-decoration:none;font-size:.92rem;font-weight:600;color:var(--tinta2)}
+nav.main a:hover{color:var(--karamel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:.95rem;border-radius:999px;padding:13px 24px;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:#2f7d4f;color:#fff;box-shadow:0 8px 20px rgba(47,125,79,.28)}
+.btn-wa:hover{background:#276b43}
+.btn-gelap{background:var(--tinta);color:#fff}
+.btn-garis{border-color:var(--tinta);color:var(--tinta);background:transparent}
+.btn-karamel{background:var(--karamel);color:#fff;box-shadow:0 8px 20px rgba(169,113,47,.3)}
+.btn-kecil{padding:9px 16px;font-size:.85rem}
+.menu-btn{display:none;background:none;border:1px solid var(--garis);border-radius:10px;padding:8px 12px;font-size:1.1rem;cursor:pointer;color:var(--tinta)}
+/* hero */
+.hero{padding:64px 0 56px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5.6vw,3.5rem);letter-spacing:-.015em}
+.hero h1 em{font-style:italic;color:var(--karamel)}
+.hero p.lead{margin-top:18px;font-size:1.08rem;color:var(--tinta2);max-width:560px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-catatan{margin-top:16px;font-size:.85rem;color:var(--tinta3)}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.stat div{background:var(--putih);border:1px solid var(--garis);border-radius:14px;padding:16px 14px}
+.stat b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.45rem;color:var(--karamel)}
+.stat span{font-size:.8rem;color:var(--tinta2);line-height:1.4;display:block;margin-top:2px}
+.hero-visual{position:relative}
+.arch{background:linear-gradient(160deg,#d9b98a 0%,#a9712f 55%,#6f4520 100%);border-radius:220px 220px 20px 20px;min-height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:36px 28px;position:relative;overflow:hidden;box-shadow:var(--bayang)}
+.arch:before{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.45);border-radius:200px 200px 12px 12px;pointer-events:none}
+.arch .mono{font-family:"Playfair Display",Georgia,serif;font-size:6rem;line-height:1;font-weight:700}
+.arch .nama{font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;margin-top:10px}
+.arch .tag{font-size:.85rem;opacity:.92;margin-top:6px;max-width:260px}
+.arch .pita{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 16px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.lingkaran{position:absolute;width:120px;height:120px;border-radius:50%;background:var(--krem2);border:1px solid var(--garis);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:var(--bayang)}
+.lingkaran b{font-family:"Playfair Display",Georgia,serif;font-size:1.3rem;color:var(--karamel)}
+.lingkaran span{font-size:.68rem;color:var(--tinta2);line-height:1.3;padding:0 8px}
+.lingkaran.a{top:-8px;left:-28px}
+.lingkaran.b{bottom:18px;right:-22px}
+/* langkah */
+.langkah{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+.langkah article{background:var(--putih);border:1px solid var(--garis);border-radius:var(--radius);padding:22px 18px;position:relative}
+.langkah .no{font-family:"Playfair Display",Georgia,serif;font-size:2rem;color:var(--emas);line-height:1}
+.langkah h3{font-size:1.05rem;margin:12px 0 6px}
+.langkah p{font-size:.88rem;color:var(--tinta2)}
+.langkah .st{display:inline-block;margin-top:12px;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--hijau);background:#e9f2ec;border-radius:999px;padding:4px 10px}
+/* kategori */
+.kat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.kat{border-radius:var(--radius);padding:22px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;text-decoration:none;position:relative;overflow:hidden;box-shadow:var(--bayang);transition:transform .25s ease}
+.kat:hover{transform:translateY(-4px)}
+.kat:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.35),transparent 45%),radial-gradient(circle at 10% 90%,rgba(0,0,0,.18),transparent 50%)}
+.kat h3{position:relative;font-size:1.25rem}
+.kat p{position:relative;font-size:.85rem;opacity:.95;margin-top:4px}
+.kat .jml{position:relative;display:inline-block;margin-top:12px;font-size:.75rem;font-weight:700;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 11px;align-self:flex-start}
+.kat.tas{background:linear-gradient(150deg,#c99a5b,#8a5a24)}
+.kat.flat{background:linear-gradient(150deg,#cf8a7c,#96504a)}
+.kat.heels{background:linear-gradient(150deg,#a97b96,#6f435f)}
+.kat.sandal{background:linear-gradient(150deg,#93a07e,#5c6b47)}
+.kat.mules{background:linear-gradient(150deg,#b98a4e,#7c4f1d)}
+.kat.mary{background:linear-gradient(150deg,#c08a7a,#8a4a3e)}
+.kat.dompet{background:linear-gradient(150deg,#8a7a5e,#5c4d33)}
+/* katalog */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:32px}
+.cari{flex:1;min-width:220px;display:flex;align-items:center;background:var(--putih);border:1px solid var(--garis);border-radius:999px;padding:0 6px 0 16px}
+.cari input{flex:1;border:none;outline:none;background:none;padding:13px 8px;font:inherit;font-size:.95rem;color:var(--tinta)}
+.cari button{border:none;background:var(--tinta);color:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.pilih{border:1px solid var(--garis);background:var(--putih);border-radius:999px;padding:12px 16px;font:inherit;font-size:.9rem;color:var(--tinta);cursor:pointer}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1.5px solid var(--garis);background:var(--putih);border-radius:999px;padding:8px 16px;font:inherit;font-size:.85rem;font-weight:600;color:var(--tinta2);cursor:pointer;transition:all .2s ease}
+.chip:hover{border-color:var(--karamel);color:var(--karamel)}
+.chip.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.hitung{margin-top:18px;font-size:.88rem;color:var(--tinta3)}
+.grid-produk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+.kartu{background:var(--putih);border:1px solid var(--garis);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+.kartu:hover{transform:translateY(-4px);box-shadow:var(--bayang)}
+.visual{height:190px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.visual:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(255,255,255,.4),transparent 45%)}
+.visual .huruf{font-family:"Playfair Display",Georgia,serif;font-size:4.6rem;font-weight:700;color:rgba(255,255,255,.92);position:relative;line-height:1}
+.visual .lbl{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.9);color:var(--tinta);font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 11px}
+.visual.tas{background:linear-gradient(145deg,#d9b47e,#96682c)}
+.visual.flat{background:linear-gradient(145deg,#d99a8c,#96504a)}
+.visual.sandal{background:linear-gradient(145deg,#a3b18a,#5c6b47)}
+.isi{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.isi h3{font-size:1.15rem}
+.isi .meta{font-size:.82rem;color:var(--tinta3);margin-top:2px}
+.isi .harga{margin-top:12px;font-size:.92rem}
+.isi .harga b{color:var(--karamel)}
+.isi .moq{font-size:.82rem;color:var(--tinta2);margin-top:2px}
+.aksi{display:flex;gap:8px;margin-top:16px}
+.aksi .btn{flex:1;padding:10px 8px;font-size:.83rem}
+.aksi .btn.tambah{background:var(--krem2);color:var(--tinta);border:1.5px solid var(--garis)}
+.aksi .btn.tambah.on{background:var(--hijau);border-color:var(--hijau);color:#fff}
+.kosong{display:none;text-align:center;background:var(--putih);border:1px dashed var(--garis);border-radius:var(--radius);padding:44px 24px;margin-top:16px}
+.kosong h3{font-size:1.3rem}
+.kosong p{color:var(--tinta2);margin:10px auto 20px;max-width:480px}
+.catatan-katalog{margin-top:20px;font-size:.85rem;color:var(--tinta3);background:var(--krem2);border-radius:12px;padding:14px 18px}
+/* paket */
+.paket-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.paket{background:var(--putih);border:1px solid var(--garis);border-radius:var(--radius);padding:28px 24px;display:flex;flex-direction:column;position:relative}
+.paket.utama{border:2px solid var(--karamel);box-shadow:var(--bayang)}
+.paket .tanda{position:absolute;top:-13px;left:24px;background:var(--karamel);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
+.paket h3{font-size:1.35rem}
+.paket .harga{font-family:"Playfair Display",Georgia,serif;font-size:1.9rem;color:var(--karamel);margin-top:10px}
+.paket .harga small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:.8rem;color:var(--tinta2);font-weight:600;margin-top:2px}
+.paket ul{list-style:none;margin:18px 0 24px;flex:1}
+.paket li{font-size:.92rem;color:var(--tinta2);padding:7px 0 7px 28px;position:relative;border-bottom:1px dashed #f0e6d6}
+.paket li:before{content:"✓";position:absolute;left:2px;color:var(--hijau);font-weight:800}
+.paket .btn{width:100%}
+.paket-catatan{margin-top:20px;font-size:.88rem;color:var(--tinta2);text-align:center}
+/* custom */
+.custom-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.custom{background:var(--putih);border:1px solid var(--garis);border-radius:var(--radius);padding:24px 20px}
+.custom .ikon{width:52px;height:52px;border-radius:14px;background:var(--krem2);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.custom h3{font-size:1.08rem;margin:14px 0 6px}
+.custom p{font-size:.88rem;color:var(--tinta2)}
+.custom-catatan{margin-top:24px;background:var(--krem2);border-radius:14px;padding:18px 22px;font-size:.92rem;color:var(--tinta2)}
+.custom-catatan b{color:var(--tinta)}
+/* percaya */
+.percaya-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.percaya{background:var(--putih);border:1px solid var(--garis);border-radius:var(--radius);padding:24px 20px}
+.percaya h3{font-size:1.08rem;margin-bottom:6px}
+.percaya p{font-size:.9rem;color:var(--tinta2)}
+.anti{margin-top:20px;border:2px solid #c0392b;background:#fdf0ee;border-radius:var(--radius);padding:24px}
+.anti h3{color:#a93226;font-size:1.15rem}
+.anti p{font-size:.92rem;color:#6b3a34;margin-top:8px}
+.anti p b{color:#a93226}
+/* faq */
+.faq{max-width:760px;margin:36px auto 0}
+.faq-item{background:var(--putih);border:1px solid var(--garis);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq-tanya{width:100%;text-align:left;background:none;border:none;font:inherit;font-weight:700;font-size:.98rem;color:var(--tinta);padding:18px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-tanya span.panah{color:var(--karamel);font-size:1.2rem;transition:transform .25s ease;flex:none}
+.faq-item.buka .faq-tanya span.panah{transform:rotate(45deg)}
+.faq-jawab{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-jawab p{padding:0 20px 18px;font-size:.92rem;color:var(--tinta2)}
+/* penutup */
+.penutup{background:linear-gradient(150deg,#2e2114,#4a3420);color:#fdf8ef;text-align:center;border-radius:24px;padding:56px 28px}
+.penutup h2{font-size:clamp(1.7rem,4.5vw,2.4rem)}
+.penutup p{color:#e8dcc8;max-width:560px;margin:12px auto 0}
+.penutup .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.penutup .btn-garis{border-color:#e8dcc8;color:#fdf8ef}
+.market{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.market a{color:#e8dcc8;font-size:.85rem;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(232,220,200,.5);padding-bottom:2px}
+/* footer */
+footer.site{border-top:1px solid var(--garis);padding:36px 0 96px;color:var(--tinta3);font-size:.85rem}
+footer.site .f-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+/* watermark */
+.wm{position:fixed;left:12px;bottom:12px;z-index:100;background:rgba(36,26,18,.92);color:#fff;border-radius:12px;padding:9px 13px;font-size:.68rem;line-height:1.45;max-width:280px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.wm b{display:block;font-size:.72rem}
+/* rfq */
+.rfq-fab{position:fixed;right:16px;bottom:16px;z-index:100;background:var(--tinta);color:#fff;border:none;border-radius:999px;padding:14px 20px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 10px 26px rgba(36,26,18,.35);display:flex;align-items:center;gap:8px}
+.rfq-fab .jml{background:var(--karamel);border-radius:999px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;padding:0 6px}
+.rfq{position:fixed;inset:0;z-index:120;display:none}
+.rfq.buka{display:block}
+.rfq .latar{position:absolute;inset:0;background:rgba(36,26,18,.55)}
+.rfq .panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--krem);overflow-y:auto;padding:28px 24px 40px;box-shadow:-10px 0 40px rgba(0,0,0,.25)}
+.rfq h2{font-size:1.5rem}
+.rfq .tutup{position:absolute;top:16px;right:16px;background:none;border:1px solid var(--garis);border-radius:50%;width:36px;height:36px;font-size:1.1rem;cursor:pointer;color:var(--tinta)}
+.rfq h3{font-size:1rem;margin:22px 0 10px}
+.rfq-item{display:flex;gap:10px;align-items:center;background:var(--putih);border:1px solid var(--garis);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.rfq-item .nm{flex:1;font-size:.9rem;font-weight:600}
+.rfq-item .nm small{display:block;font-weight:400;color:var(--tinta3);font-size:.78rem}
+.rfq-item input[type=number]{width:64px;border:1px solid var(--garis);border-radius:8px;padding:7px 8px;font:inherit;font-size:.9rem;text-align:center}
+.rfq-item .hapus{background:none;border:none;color:#a93226;font-size:1.05rem;cursor:pointer;padding:4px 6px}
+.rfq-kosong{color:var(--tinta2);font-size:.9rem;background:var(--putih);border:1px dashed var(--garis);border-radius:12px;padding:18px;text-align:center}
+.rfq label{display:block;font-size:.85rem;font-weight:700;margin:12px 0 5px}
+.rfq input[type=text],.rfq input[type=tel],.rfq select,.rfq textarea{width:100%;border:1px solid var(--garis);border-radius:10px;padding:11px 13px;font:inherit;font-size:.92rem;background:var(--putih);color:var(--tinta)}
+.rfq textarea{min-height:74px;resize:vertical}
+.rfq .btn{width:100%;margin-top:20px}
+.rfq .mini{font-size:.8rem;color:var(--tinta3);text-align:center;margin-top:10px}
+.ringkasan{background:var(--putih);border:1px solid var(--garis);border-radius:12px;padding:14px 16px;font-size:.88rem;color:var(--tinta2);white-space:pre-line}
+/* animasi */
+.muncul{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.muncul.tampak{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .muncul{opacity:1;transform:none;transition:none}
+  *{transition:none!important;animation:none!important}
+}
+/* responsif */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-visual{max-width:440px;margin:0 auto;width:100%}
+  .arch{min-height:400px}
+  .langkah{grid-template-columns:repeat(2,1fr)}
+  .langkah article:last-child{grid-column:1/-1}
+  .kat-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-produk{grid-template-columns:repeat(2,1fr)}
+  .paket-grid{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}
+  .custom-grid{grid-template-columns:repeat(2,1fr)}
+  .percaya-grid{grid-template-columns:1fr}
+  nav.main{display:none;position:absolute;top:64px;left:0;right:0;background:var(--krem);flex-direction:column;gap:0;border-bottom:1px solid var(--garis);padding:8px 20px 16px}
+  nav.main.buka{display:flex}
+  nav.main a{padding:11px 0;border-bottom:1px solid #f0e6d6}
+  .menu-btn{display:block}
+  .header-cta{display:none}
+}
+@media (max-width:560px){
+  section{padding:54px 0}
+  .stat{grid-template-columns:repeat(2,1fr)}
+  .grid-produk{grid-template-columns:1fr}
+  .kat-grid{grid-template-columns:1fr 1fr}
+  .kat{min-height:140px;padding:16px}
+  .kat h3{font-size:1.05rem}
+  .hero-cta .btn{flex:1;justify-content:center}
+  .aksi{flex-direction:column}
+  .wm{max-width:188px;font-size:.6rem;padding:8px 10px;left:10px;bottom:10px}
+  .rfq-fab{padding:11px 14px;font-size:.82rem;right:10px;bottom:88px}
+  .lingkaran{width:110px;height:110px}
+  .lingkaran.a{left:0;top:-14px}
+  .lingkaran.b{right:8px;bottom:-18px}
+  .arch .tag{max-width:230px}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap header-in">
+    <a class="logo" href="#beranda">Handmadeshoesby<small>Grosir Tas dan Sepatu</small></a>
+    <nav class="main" id="navUtama">
+      <a href="#beranda">Beranda</a>
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#kategori">Kategori</a>
+      <a href="#katalog">Katalog</a>
+      <a href="#paket">Paket Usaha</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn btn-wa btn-kecil header-cta" href="https://wa.me/6281233683991?text=Halo%20Handmadeshoesby%2C%20saya%20mau%20tanya%20tentang%20grosir%20tas%20dan%20sepatu." target="_blank" rel="noopener">Chat WhatsApp</a>
+      <button class="menu-btn" id="btnMenu" aria-label="Buka menu">&#9776;</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="beranda">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Grosir Tangan Pertama - Mojokerto</p>
+      <h1>Grosir Tas dan Sepatu Handmade, <em>Siap Jual Lagi</em></h1>
+      <p class="lead">Ratusan model tas dan sepatu wanita dari gudang kami di Mojokerto. Pilih model dari katalog, campur tas dan sepatu dalam satu paket, tempel logo brand kamu sendiri, lalu mulai jualan dengan modal mulai Rp1.000.000.</p>
+      <div class="hero-cta">
+        <a class="btn btn-karamel" href="#katalog">Lihat Katalog</a>
+        <a class="btn btn-wa" href="https://wa.me/6281233683991?text=Halo%20Handmadeshoesby%2C%20saya%20mau%20minta%20penawaran%20grosir." target="_blank" rel="noopener">Minta Penawaran</a>
+      </div>
+      <p class="hero-catatan">Fast respon setiap hari 08.00-20.00 WIB. Kirim ke seluruh Indonesia dan luar negeri.</p>
+      <div class="stat">
+        <div><b>Rp5.000</b><span>Harga produk mulai</span></div>
+        <div><b>Rp1 jt</b><span>Paket usaha mulai</span></div>
+        <div><b>Rp15.000</b><span>Diskon grosir sampai per pcs</span></div>
+        <div><b>4,8</b><span>Rating toko di Shopee</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="arch">
+        <div class="mono">H</div>
+        <div class="nama">Handmadeshoesby</div>
+        <p class="tag">Tas dan sepatu handmade, langsung dari gudang Mojokerto</p>
+        <div class="pita">Restok setiap hari</div>
+      </div>
+      <div class="lingkaran a"><b>3 Admin</b><span>Siap membantu setiap hari</span></div>
+      <div class="lingkaran b"><b>Mix Produk</b><span>Tas dan sepatu boleh dicampur</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="cara-kerja">
+  <div class="wrap">
+    <p class="kicker">Cara Kerja</p>
+    <h2>Dari Pilih Model Sampai Barang Dikirim</h2>
+    <p class="sub">Lima langkah sederhana. Kamu tidak perlu mengetik ulang spesifikasi di chat, karena semua sudah dirangkum dalam satu permintaan penawaran.</p>
+    <div class="langkah">
+      <article class="muncul"><div class="no">01</div><h3>Pilih Model</h3><p>Jelajahi katalog di bawah, cari nama model atau filter berdasarkan kategori.</p><span class="st">Mulai di sini</span></article>
+      <article class="muncul"><div class="no">02</div><h3>Tandai Model</h3><p>Tekan tombol tambah ke penawaran pada model yang kamu suka, atur jumlahnya.</p><span class="st">Tanpa daftar akun</span></article>
+      <article class="muncul"><div class="no">03</div><h3>Isi Formulir</h3><p>Nama, nomor WhatsApp, kota, dan jenis pembeli. Tulis juga bila mau tempel logo atau request model.</p><span class="st">Satu menit</span></article>
+      <article class="muncul"><div class="no">04</div><h3>Admin Konfirmasi</h3><p>Admin membalas harga grosir, ketersediaan stok, dan rincian paket pada jam layanan.</p><span class="st">08.00-20.00 WIB</span></article>
+      <article class="muncul"><div class="no">05</div><h3>Bayar dan Kirim</h3><p>Setelah cocok, bayar sesuai arahan admin. Barang dikirim ke seluruh Indonesia dan luar negeri.</p><span class="st">Selesai</span></article>
+    </div>
+  </div>
+</section>
+
+<section id="kategori">
+  <div class="wrap">
+    <p class="kicker">Kategori</p>
+    <h2>Satu Gudang, Semua Kategori</h2>
+    <p class="sub">Tekan salah satu kategori untuk langsung melihat modelnya di katalog. Kategori lain yang belum tampil di demo ini tersedia di katalog lengkap.</p>
+    <div class="kat-grid">
+      <a class="kat tas muncul" href="#katalog" data-kat="Tas"><h3>Tas</h3><p>Selempang, tote, ransel, dan shoulder bag</p><span class="jml">8 model contoh</span></a>
+      <a class="kat flat muncul" href="#katalog" data-kat="Flat Shoes"><h3>Flat Shoes</h3><p>Nyaman dipakai harian, model kerja dan santai</p><span class="jml">2 model contoh</span></a>
+      <a class="kat heels muncul" href="#katalog" data-kat="Heels"><h3>Heels</h3><p>Heels wanita untuk acara dan harian</p><span class="jml">Katalog lengkap</span></a>
+      <a class="kat sandal muncul" href="#katalog" data-kat="Sandal"><h3>Sandal</h3><p>Sandal dan sandal jepit wanita</p><span class="jml">2 model contoh</span></a>
+      <a class="kat mules muncul" href="#katalog" data-kat="Mules"><h3>Mules</h3><p>Selop praktis, tinggal selip dan jalan</p><span class="jml">Katalog lengkap</span></a>
+      <a class="kat mary muncul" href="#katalog" data-kat="Mary Jane"><h3>Mary Jane</h3><p>Manis dan rapi dengan tali khas</p><span class="jml">Katalog lengkap</span></a>
+      <a class="kat dompet muncul" href="#katalog" data-kat="Dompet"><h3>Dompet</h3><p>Dompet dan tas kecil pelengkap</p><span class="jml">Katalog lengkap</span></a>
+      <a class="kat tas muncul" href="#paket" style="background:linear-gradient(150deg,#4a3420,#241a12)"><h3>Paket Usaha</h3><p>Mulai Rp1.000.000, mix produk bebas</p><span class="jml">Lihat paket</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="katalog">
+  <div class="wrap">
+    <p class="kicker">Katalog Grosir</p>
+    <h2>Cari Model, Langsung Minta Harga Grosir</h2>
+    <p class="sub">Ketik nama model, pilih kategori, lalu urutkan sesuai kebutuhanmu. Harga grosir per model dikonfirmasi admin lewat WhatsApp, karena harga grosir berubah mengikuti jumlah pembelian.</p>
+    <div class="toolbar">
+      <div class="cari">
+        <input type="text" id="inputCari" placeholder="Cari nama model, contoh: Avishi" aria-label="Cari model">
+        <button type="button" id="btnCari">Cari</button>
+      </div>
+      <select class="pilih" id="pilihUrut" aria-label="Urutkan katalog">
+        <option value="pilihan">Urutan: Pilihan Admin</option>
+        <option value="nama-az">Nama: A sampai Z</option>
+        <option value="nama-za">Nama: Z sampai A</option>
+        <option value="kategori">Kategori</option>
+      </select>
+    </div>
+    <div class="chip-row" id="chipRow">
+      <button class="chip on" type="button" data-kat="Semua">Semua</button>
+      <button class="chip" type="button" data-kat="Tas">Tas</button>
+      <button class="chip" type="button" data-kat="Flat Shoes">Flat Shoes</button>
+      <button class="chip" type="button" data-kat="Heels">Heels</button>
+      <button class="chip" type="button" data-kat="Sandal">Sandal</button>
+      <button class="chip" type="button" data-kat="Mules">Mules</button>
+      <button class="chip" type="button" data-kat="Mary Jane">Mary Jane</button>
+      <button class="chip" type="button" data-kat="Dompet">Dompet</button>
+    </div>
+    <p class="hitung" id="teksHitung"></p>
+    <div class="grid-produk" id="gridProduk"></div>
+    <div class="kosong" id="kotakKosong">
+      <h3>Model untuk kategori ini belum tampil di demo</h3>
+      <p id="teksKosong">Model heels, mules, Mary Jane, dan dompet tersedia di katalog lengkap. Tanya admin lewat WhatsApp untuk daftar model terbaru dan harga grosirnya.</p>
+      <a class="btn btn-wa" href="https://wa.me/6281233683991?text=Halo%20Handmadeshoesby%2C%20saya%20mau%20tanya%20daftar%20model%20terbaru%20dan%20harga%20grosirnya." target="_blank" rel="noopener">Tanya Admin di WhatsApp</a>
+    </div>
+    <p class="catatan-katalog">Katalog demo ini menampilkan 12 model contoh. Katalog lengkap dengan ratusan model tersedia di Instagram <a href="https://www.instagram.com/handmadeshoesby.catalog/" target="_blank" rel="noopener">@handmadeshoesby.catalog</a>. Foto tiap produk di halaman ini memakai motif ilustrasi, foto asli model bisa dilihat di katalog Instagram.</p>
+  </div>
+</section>
+
+<section id="paket">
+  <div class="wrap">
+    <p class="kicker">Paket Usaha</p>
+    <h2>Mulai Jualan dengan Modal Rp1.000.000</h2>
+    <p class="sub">Tiga jalan masuk sesuai kebutuhanmu. Semua paket boleh mix produk tas dan sepatu, dan semua harga akhir dihitung admin setelah kamu memilih model.</p>
+    <div class="paket-grid">
+      <article class="paket muncul">
+        <h3>Paket Pemula</h3>
+        <p class="harga">Rp1.000.000<small> / mulai</small></p>
+        <ul>
+          <li>Modal mulai Rp1.000.000, minimum order grosir</li>
+          <li>Mix produk tas dan sepatu dalam satu paket</li>
+          <li>Cocok untuk pertama kali mulai jualan</li>
+          <li>Harga produk mulai Rp5.000</li>
+          <li>Admin membantu pilihkan model yang laris</li>
+        </ul>
+        <a class="btn btn-gelap" href="https://wa.me/6281233683991?text=Halo%20Handmadeshoesby%2C%20saya%20mau%20ambil%20Paket%20Pemula%20mulai%20Rp1.000.000." target="_blank" rel="noopener">Ambil Paket Pemula</a>
+      </article>
+      <article class="paket utama muncul">
+        <span class="tanda">Paling Banyak Dipilih</span>
+        <h3>Paket Reseller</h3>
+        <p class="harga">Tanya Admin<small> / menyesuaikan jumlah</small></p>
+        <ul>
+          <li>Untuk yang sudah jualan dan mau restok rutin</li>
+          <li>Mix model, warna, dan ukuran dalam satu order</li>
+          <li>Diskon grosir sampai Rp15.000 per pcs</li>
+          <li>Restok setiap hari, stok selalu diperbarui</li>
+          <li>Harga grosir turun mengikuti jumlah pembelian</li>
+        </ul>
+        <a class="btn btn-karamel" href="https://wa.me/6281233683991?text=Halo%20Handmadeshoesby%2C%20saya%20mau%20tanya%20Paket%20Reseller%20untuk%20restok%20rutin." target="_blank" rel="noopener">Tanya Paket Reseller</a>
+      </article>
+      <article class="paket muncul">
+        <h3>Paket Brand Sendiri</h3>
+        <p class="harga">Tanya Admin<small> / white label</small></p>
+        <ul>
+          <li>Tempel logo brand kamu sendiri di produk</li>
+          <li>Bisa request model dari foto atau sketsa</li>
+          <li>Mix produk tas dan sepatu tetap bisa</li>
+          <li>Kirim contoh logo lewat WhatsApp ke admin</li>
+          <li>Syarat dan biaya custom dikonfirmasi admin</li>
+        </ul>
+        <a class="btn btn-gelap" href="https://wa.me/6281233683991?text=Halo%20Handmadeshoesby%2C%20saya%20mau%20tanya%20Paket%20Brand%20Sendiri%20dan%20tempel%20logo." target="_blank" rel="noopener">Tanya Paket Brand Sendiri</a>
+      </article>
+    </div>
+    <p class="paket-catatan">Isi dan jumlah produk tiap paket menyesuaikan model yang kamu pilih. Admin akan menghitung rincian lengkap, termasuk harga grosir dan diskon, sebelum kamu membayar.</p>
+  </div>
+</section>
+
+<section class="alt" id="custom">
+  <div class="wrap">
+    <p class="kicker">Custom dan Mix Produk</p>
+    <h2>Jualan dengan Namamu Sendiri</h2>
+    <p class="sub">Empat hal yang bisa kamu atur sebelum pesan. Semua dibicarakan dulu dengan admin supaya hasilnya sesuai harapan.</p>
+    <div class="custom-grid">
+      <article class="custom muncul"><div class="ikon">🏷️</div><h3>Tempel Logo Sendiri</h3><p>White label. Logo brand kamu ditempel di tas dan sepatu, jadi pembeli mengenal brand kamu, bukan brand orang lain.</p></article>
+      <article class="custom muncul"><div class="ikon">✏️</div><h3>Request Model</h3><p>Punya referensi model dari foto atau sketsa? Kirim ke admin, lalu admin memberi tahu apakah model itu bisa dibuat dan berapa perkiraannya.</p></article>
+      <article class="custom muncul"><div class="ikon">🧺</div><h3>Mix Produk Bebas</h3><p>Tas dan sepatu boleh dicampur dalam satu paket atau satu order. Atur sendiri komposisinya sesuai selera pembelimu.</p></article>
+      <article class="custom muncul"><div class="ikon">🚚</div><h3>Request Ekspedisi</h3><p>Pengiriman ke seluruh Indonesia dan luar negeri. Ekspedisi bisa menyesuaikan permintaanmu, tanyakan dulu ke admin.</p></article>
+    </div>
+    <div class="custom-catatan"><b>Yang perlu disiapkan untuk custom:</b> kirim file logo dan contoh model yang kamu mau lewat WhatsApp. Syarat, biaya tambahan bila ada, dan waktu pengerjaan dikonfirmasi admin sebelum produksi dimulai.</div>
+  </div>
+</section>
+
+<section id="percaya">
+  <div class="wrap">
+    <p class="kicker">Kenapa Handmadeshoesby</p>
+    <h2>Gudang Nyata, Admin Nyata</h2>
+    <p class="sub">Kami supplier tangan pertama. Kamu bisa datang langsung ke gudang, atau cukup chat admin pada jam layanan.</p>
+    <div class="percaya-grid">
+      <article class="percaya muncul"><h3>Alamat Gudang Jelas</h3><p>Dsn. Jetis, RT.5/RW.2, Desa Jetis, Jetis, Kab. Mojokerto, Jawa Timur. Gudang buka 08.00-20.00 WIB.</p></article>
+      <article class="percaya muncul"><h3>3 Admin Siap Membantu</h3><p>Fast respon setiap hari 08.00-20.00 WIB. Satu jalur WhatsApp yang sama untuk katalog, harga grosir, dan paket usaha.</p></article>
+      <article class="percaya muncul"><h3>Kirim ke Mana Saja</h3><p>Seluruh Indonesia dan luar negeri. Pembelian ecer juga bisa, dan di marketplace tersedia cicil dan COD.</p></article>
+    </div>
+    <div class="anti muncul">
+      <h3>HATI HATI PENIPUAN</h3>
+      <p>Akun Handmadeshoesby sering dipalsukan. <b>Pastikan kamu hanya menghubungi admin lewat Instagram resmi @handmadeshoesby dan katalog @handmadeshoesby.catalog.</b> Jangan transfer ke nomor lain yang mengaku Handmadeshoesby. Bila ragu, cek dulu akun Instagram resminya sebelum membayar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <p class="kicker" style="text-align:center;display:block">FAQ</p>
+    <h2 style="text-align:center">Pertanyaan yang Sering Ditanyakan</h2>
+    <div class="faq">
+      <div class="faq-item"><button class="faq-tanya" type="button">Berapa minimum order grosir? <span class="panah">+</span></button><div class="faq-jawab"><p>Minimum order grosir Rp1.000.000. Jumlah produk yang didapat menyesuaikan model yang kamu pilih, karena harga tiap model berbeda.</p></div></div>
+      <div class="faq-item"><button class="faq-tanya" type="button">Apakah boleh mix produk tas dan sepatu? <span class="panah">+</span></button><div class="faq-jawab"><p>Boleh. Tas dan sepatu bisa dicampur dalam satu paket atau satu order, termasuk mix model, warna, dan ukuran.</p></div></div>
+      <div class="faq-item"><button class="faq-tanya" type="button">Apakah bisa tempel logo sendiri? <span class="panah">+</span></button><div class="faq-jawab"><p>Bisa, white label. Kirim file logo kamu lewat WhatsApp ke admin. Syarat dan biaya custom, bila ada, dikonfirmasi admin sebelum produksi.</p></div></div>
+      <div class="faq-item"><button class="faq-tanya" type="button">Apakah bisa request model dari foto atau sketsa? <span class="panah">+</span></button><div class="faq-jawab"><p>Bisa. Kirim foto referensi atau sketsa model yang kamu mau ke admin, lalu admin memberi tahu apakah model itu bisa dibuat.</p></div></div>
+      <div class="faq-item"><button class="faq-tanya" type="button">Berapa harga grosir per model? <span class="panah">+</span></button><div class="faq-jawab"><p>Harga produk mulai Rp5.000. Harga grosir tiap model dikonfirmasi admin lewat WhatsApp, karena harga grosir mengikuti jumlah pembelian. Diskon grosir sampai Rp15.000 per pcs.</p></div></div>
+      <div class="faq-item"><button class="faq-tanya" type="button">Apakah bisa beli ecer? <span class="panah">+</span></button><div class="faq-jawab"><p>Bisa. Pembelian ecer juga dilayani, dan di marketplace tersedia pembayaran cicil dan COD.</p></div></div>
+      <div class="faq-item"><button class="faq-tanya" type="button">Bagaimana pembayaran dan pengiriman? <span class="panah">+</span></button><div class="faq-jawab"><p>Pengiriman ke seluruh Indonesia dan luar negeri, ekspedisi bisa menyesuaikan permintaan. Cara bayar dan rincian ongkir dikonfirmasi admin saat pemesanan.</p></div></div>
+      <div class="faq-item"><button class="faq-tanya" type="button">Bagaimana membedakan akun resmi dan akun penipu? <span class="panah">+</span></button><div class="faq-jawab"><p>Hanya hubungi admin lewat Instagram resmi @handmadeshoesby dan katalog @handmadeshoesby.catalog. Jangan transfer ke nomor lain yang mengaku Handmadeshoesby.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="wrap">
+    <div class="penutup muncul">
+      <p class="kicker" style="color:#d9b98a">Siap Mulai Jualan?</p>
+      <h2>Lihat Katalog, Pilih Model, Mulai Jualan</h2>
+      <p>Modal mulai Rp1.000.000, mix produk bebas, bisa tempel logo sendiri. Chat admin sekarang, fast respon setiap hari 08.00-20.00 WIB.</p>
+      <div class="cta">
+        <a class="btn btn-wa" href="https://wa.me/6281233683991?text=Halo%20Handmadeshoesby%2C%20saya%20mau%20mulai%20jualan%20dan%20minta%20info%20paket%20usaha." target="_blank" rel="noopener">Chat WhatsApp Admin</a>
+        <a class="btn btn-garis" href="#katalog">Kembali ke Katalog</a>
+      </div>
+      <div class="market">
+        <a href="https://www.instagram.com/handmadeshoesby/" target="_blank" rel="noopener">Instagram @handmadeshoesby</a>
+        <a href="https://www.instagram.com/handmadeshoesby.catalog/" target="_blank" rel="noopener">Katalog @handmadeshoesby.catalog</a>
+        <a href="https://shopee.co.id/search?keyword=handmadeshoesby" target="_blank" rel="noopener">Shopee: Handmadeshoesby Official Store</a>
+        <a href="https://www.tokopedia.com/search?st=product&amp;q=handmadeshoesby" target="_blank" rel="noopener">Tokopedia: Handmadeshoesby</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap f-grid">
+    <div>
+      <strong class="serif" style="font-size:1.1rem;color:var(--tinta)">Handmadeshoesby</strong>
+      <p style="margin-top:6px">Grosir tas dan sepatu handmade, Mojokerto.<br>Dsn. Jetis, RT.5/RW.2, Desa Jetis, Jetis, Kab. Mojokerto, Jawa Timur.</p>
+    </div>
+    <div>
+      <strong style="color:var(--tinta)">Jam layanan</strong>
+      <p style="margin-top:6px">Setiap hari 08.00-20.00 WIB<br>Instagram: @handmadeshoesby<br>Katalog: @handmadeshoesby.catalog</p>
+    </div>
+  </div>
+</footer>
+
+<div class="wm"><b>Website Demo Created By WebGampang</b>Demo hanya contoh, dilarang dipakai untuk keperluan resmi tanpa izin</div>
+
+<button class="rfq-fab" id="btnRfq" type="button">Permintaan Penawaran <span class="jml" id="rfqJml">0</span></button>
+
+<div class="rfq" id="rfqPanel" aria-hidden="true">
+  <div class="latar" id="rfqLatar"></div>
+  <div class="panel" role="dialog" aria-label="Permintaan penawaran">
+    <button class="tutup" id="rfqTutup" type="button" aria-label="Tutup">&#10005;</button>
+    <p class="kicker">Permintaan Penawaran</p>
+    <h2>Kirim Daftar Model ke Admin</h2>
+    <p style="font-size:.9rem;color:var(--tinta2);margin-top:6px">Tandai model di katalog, isi data singkat, lalu kirim semuanya dalam satu pesan WhatsApp. Admin akan membalas harga grosir dan ketersediaan pada jam layanan.</p>
+    <h3>Model yang dipilih</h3>
+    <div id="rfqDaftar"></div>
+    <h3>Data kamu</h3>
+    <form id="formRfq">
+      <label for="fNama">Nama</label>
+      <input type="text" id="fNama" placeholder="Nama kamu" required>
+      <label for="fWa">Nomor WhatsApp</label>
+      <input type="tel" id="fWa" placeholder="Contoh: 0812xxxxxxx" required>
+      <label for="fKota">Kota</label>
+      <input type="text" id="fKota" placeholder="Kota pengiriman" required>
+      <label for="fJenis">Jenis pembeli</label>
+      <select id="fJenis">
+        <option>Reseller</option>
+        <option>Toko</option>
+        <option>Brand sendiri</option>
+        <option>Pemakaian pribadi</option>
+      </select>
+      <label for="fCatatan">Catatan (boleh dikosongkan)</label>
+      <textarea id="fCatatan" placeholder="Contoh: mau tempel logo, request warna tertentu"></textarea>
+      <h3>Ringkasan pesan</h3>
+      <div class="ringkasan" id="rfqRingkasan">Belum ada model yang dipilih.</div>
+      <button class="btn btn-wa" type="submit">Kirim ke WhatsApp</button>
+      <p class="mini">Pesan terbuka di WhatsApp. Periksa dulu isinya sebelum menekan kirim.</p>
+    </form>
+  </div>
+</div>
+<script>
+var WA = "6281233683991";
+var PRODUK = [
+  {id:"avishi", nama:"Tas Avishi", kat:"Tas", ket:"Tas premium wanita", visual:"tas"},
+  {id:"eslov", nama:"Tas Eslov", kat:"Tas", ket:"Tas premium wanita", visual:"tas"},
+  {id:"victor", nama:"Tas Victor", kat:"Tas", ket:"Tas wanita", visual:"tas"},
+  {id:"candy-skyla", nama:"Tas Candy Skyla", kat:"Tas", ket:"Tas wanita", visual:"tas"},
+  {id:"kiyo", nama:"Tas Kiyo", kat:"Tas", ket:"Tas wanita", visual:"tas"},
+  {id:"mini-kayma", nama:"Mini Kayma Bag", kat:"Tas", ket:"Tas mini wanita", visual:"tas"},
+  {id:"elory", nama:"Elory Bag", kat:"Tas", ket:"Tas wanita", visual:"tas"},
+  {id:"revyla", nama:"Tas Ransel Revyla", kat:"Tas", ket:"Tas ransel wanita", visual:"tas"},
+  {id:"sheren", nama:"Flatshoes Sheren", kat:"Flat Shoes", ket:"Flat shoes wanita", visual:"flat"},
+  {id:"kinas", nama:"Flatshoes Kinas", kat:"Flat Shoes", ket:"Flat shoes kerja wanita", visual:"flat"},
+  {id:"rahel", nama:"Sandal Rahel", kat:"Sandal", ket:"Sandal wanita", visual:"sandal"},
+  {id:"widow", nama:"Sandal Widow", kat:"Sandal", ket:"Sandal wanita", visual:"sandal"}
+];
+var KAT_KOSONG = {"Heels":"Model heels tersedia di katalog lengkap. Tanya admin lewat WhatsApp untuk daftar model terbaru dan harga grosirnya.",
+  "Mules":"Model mules tersedia di katalog lengkap. Tanya admin lewat WhatsApp untuk daftar model terbaru dan harga grosirnya.",
+  "Mary Jane":"Model Mary Jane tersedia di katalog lengkap. Tanya admin lewat WhatsApp untuk daftar model terbaru dan harga grosirnya.",
+  "Dompet":"Model dompet tersedia di katalog lengkap. Tanya admin lewat WhatsApp untuk daftar model terbaru dan harga grosirnya."};
+var katAktif = "Semua";
+var cariAktif = "";
+var urutAktif = "pilihan";
+var rfq = {};
+var grid = document.getElementById("gridProduk");
+var teksHitung = document.getElementById("teksHitung");
+var kotakKosong = document.getElementById("kotakKosong");
+var teksKosong = document.getElementById("teksKosong");
+
+function huruf(nama){ return nama.replace(/^Tas\s+/,"").charAt(0); }
+function waLink(pesan){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(pesan); }
+
+function renderKatalog(){
+  var hasil = PRODUK.filter(function(p){
+    var okKat = katAktif === "Semua" || p.kat === katAktif;
+    var okCari = !cariAktif || p.nama.toLowerCase().indexOf(cariAktif.toLowerCase()) !== -1;
+    return okKat && okCari;
+  });
+  if(urutAktif === "nama-az"){ hasil.sort(function(a,b){ return a.nama.localeCompare(b.nama); }); }
+  if(urutAktif === "nama-za"){ hasil.sort(function(a,b){ return b.nama.localeCompare(a.nama); }); }
+  if(urutAktif === "kategori"){ hasil.sort(function(a,b){ return a.kat.localeCompare(b.kat) || a.nama.localeCompare(b.nama); }); }
+  grid.innerHTML = "";
+  if(hasil.length === 0){
+    kotakKosong.style.display = "block";
+    teksKosong.textContent = cariAktif
+      ? "Tidak ada model dengan nama \"" + cariAktif + "\" di katalog demo ini. Coba kata kunci lain, atau tanya admin untuk katalog lengkap."
+      : (KAT_KOSONG[katAktif] || "Model untuk kategori ini tersedia di katalog lengkap. Tanya admin lewat WhatsApp untuk daftar model terbaru dan harga grosirnya.");
+    teksHitung.textContent = "0 model ditemukan.";
+  } else {
+    kotakKosong.style.display = "none";
+    teksHitung.textContent = "Menampilkan " + hasil.length + " dari " + PRODUK.length + " model contoh" + (katAktif !== "Semua" ? " - kategori " + katAktif : "") + (cariAktif ? " - pencarian \"" + cariAktif + "\"" : "") + ".";
+  }
+  hasil.forEach(function(p){
+    var diRfq = !!rfq[p.id];
+    var kartu = document.createElement("article");
+    kartu.className = "kartu";
+    kartu.innerHTML =
+      '<div class="visual ' + p.visual + '"><span class="lbl">' + p.kat + '</span><span class="huruf">' + huruf(p.nama) + '</span></div>' +
+      '<div class="isi"><h3>' + p.nama + '</h3><p class="meta">' + p.ket + '</p>' +
+      '<p class="harga"><b>Harga grosir via WhatsApp</b></p>' +
+      '<p class="moq">MOQ fleksibel, tanya admin</p>' +
+      '<div class="aksi">' +
+      '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + waLink("Halo Handmadeshoesby, saya mau tanya model " + p.nama + ". Apakah masih tersedia dan berapa harga grosirnya?") + '">Tanya Model</a>' +
+      '<button class="btn tambah' + (diRfq ? " on" : "") + '" type="button" data-tambah="' + p.id + '">' + (diRfq ? "Sudah Ditandai ✓" : "+ Penawaran") + '</button>' +
+      '</div></div>';
+    grid.appendChild(kartu);
+  });
+  grid.querySelectorAll("[data-tambah]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-tambah");
+      if(rfq[id]){ delete rfq[id]; } else { rfq[id] = 10; }
+      renderRfq();
+      renderKatalog();
+    });
+  });
+}
+
+function renderRfq(){
+  var daftar = document.getElementById("rfqDaftar");
+  var ids = Object.keys(rfq);
+  document.getElementById("rfqJml").textContent = ids.length;
+  if(ids.length === 0){
+    daftar.innerHTML = '<p class="rfq-kosong">Belum ada model yang dipilih. Tandai model di katalog dengan tombol "+ Penawaran".</p>';
+  } else {
+    daftar.innerHTML = "";
+    ids.forEach(function(id){
+      var p = null;
+      PRODUK.forEach(function(x){ if(x.id === id){ p = x; } });
+      if(!p){ return; }
+      var baris = document.createElement("div");
+      baris.className = "rfq-item";
+      baris.innerHTML = '<div class="nm">' + p.nama + '<small>' + p.kat + ' - ' + p.ket + '</small></div>' +
+        '<input type="number" min="1" max="10000" value="' + rfq[id] + '" data-jml="' + id + '" aria-label="Jumlah ' + p.nama + '">' +
+        '<button class="hapus" type="button" data-hapus="' + id + '" aria-label="Hapus ' + p.nama + '">&#10005;</button>';
+      daftar.appendChild(baris);
+    });
+    daftar.querySelectorAll("[data-jml]").forEach(function(inp){
+      inp.addEventListener("change", function(){
+        var v = parseInt(inp.value, 10);
+        if(!v || v < 1){ v = 1; inp.value = 1; }
+        rfq[inp.getAttribute("data-jml")] = v;
+        renderRingkasan();
+      });
+    });
+    daftar.querySelectorAll("[data-hapus]").forEach(function(b){
+      b.addEventListener("click", function(){
+        delete rfq[b.getAttribute("data-hapus")];
+        renderRfq();
+        renderKatalog();
+      });
+    });
+  }
+  renderRingkasan();
+}
+
+function bangunPesan(){
+  var nama = document.getElementById("fNama").value.trim();
+  var wa = document.getElementById("fWa").value.trim();
+  var kota = document.getElementById("fKota").value.trim();
+  var jenis = document.getElementById("fJenis").value;
+  var catatan = document.getElementById("fCatatan").value.trim();
+  var baris = ["Halo Handmadeshoesby, saya mau minta penawaran grosir.", ""];
+  baris.push("Nama: " + (nama || "-"));
+  baris.push("WhatsApp: " + (wa || "-"));
+  baris.push("Kota: " + (kota || "-"));
+  baris.push("Jenis pembeli: " + jenis);
+  baris.push("");
+  baris.push("Model yang saya minati:");
+  var ids = Object.keys(rfq);
+  if(ids.length === 0){
+    baris.push("- (belum ada model yang ditandai)");
+  } else {
+    ids.forEach(function(id){
+      var p = null;
+      PRODUK.forEach(function(x){ if(x.id === id){ p = x; } });
+      if(p){ baris.push("- " + p.nama + " (" + p.kat + ") x " + rfq[id] + " pcs"); }
+    });
+  }
+  if(catatan){ baris.push(""); baris.push("Catatan: " + catatan); }
+  baris.push("");
+  baris.push("Mohon info harga grosir dan ketersediaan. Terima kasih.");
+  return baris.join("\n");
+}
+
+function renderRingkasan(){
+  var el = document.getElementById("rfqRingkasan");
+  if(Object.keys(rfq).length === 0){
+    el.textContent = "Belum ada model yang dipilih.";
+  } else {
+    el.textContent = bangunPesan();
+  }
+}
+
+document.getElementById("inputCari").addEventListener("input", function(e){
+  cariAktif = e.target.value.trim();
+  renderKatalog();
+});
+document.getElementById("btnCari").addEventListener("click", function(){
+  cariAktif = document.getElementById("inputCari").value.trim();
+  renderKatalog();
+  document.getElementById("katalog").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("pilihUrut").addEventListener("change", function(e){
+  urutAktif = e.target.value;
+  renderKatalog();
+});
+document.getElementById("chipRow").querySelectorAll(".chip").forEach(function(c){
+  c.addEventListener("click", function(){ setKategori(c.getAttribute("data-kat")); });
+});
+function setKategori(kat){
+  katAktif = kat;
+  document.getElementById("chipRow").querySelectorAll(".chip").forEach(function(c){
+    c.classList.toggle("on", c.getAttribute("data-kat") === kat);
+  });
+  renderKatalog();
+}
+document.querySelectorAll(".kat[data-kat]").forEach(function(k){
+  k.addEventListener("click", function(){
+    var kat = k.getAttribute("data-kat");
+    if(kat === "Tas" || kat === "Flat Shoes" || kat === "Heels" || kat === "Sandal" || kat === "Mules" || kat === "Mary Jane" || kat === "Dompet"){
+      setKategori(kat);
+    }
+  });
+});
+
+var panel = document.getElementById("rfqPanel");
+function bukaRfq(){ panel.classList.add("buka"); panel.setAttribute("aria-hidden","false"); renderRfq(); document.body.style.overflow = "hidden"; }
+function tutupRfq(){ panel.classList.remove("buka"); panel.setAttribute("aria-hidden","true"); document.body.style.overflow = ""; }
+document.getElementById("btnRfq").addEventListener("click", bukaRfq);
+document.getElementById("rfqTutup").addEventListener("click", tutupRfq);
+document.getElementById("rfqLatar").addEventListener("click", tutupRfq);
+document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ tutupRfq(); } });
+["fNama","fWa","fKota","fJenis","fCatatan"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", renderRingkasan);
+  document.getElementById(id).addEventListener("change", renderRingkasan);
+});
+document.getElementById("formRfq").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(Object.keys(rfq).length === 0){
+    alert("Pilih dulu minimal satu model di katalog dengan tombol \"+ Penawaran\".");
+    tutupRfq();
+    document.getElementById("katalog").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  window.open(waLink(bangunPesan()), "_blank");
+});
+
+document.querySelectorAll(".faq-tanya").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var item = btn.parentElement;
+    var jawab = item.querySelector(".faq-jawab");
+    var sedangBuka = item.classList.contains("buka");
+    document.querySelectorAll(".faq-item.buka").forEach(function(lain){
+      lain.classList.remove("buka");
+      lain.querySelector(".faq-jawab").style.maxHeight = null;
+    });
+    if(!sedangBuka){
+      item.classList.add("buka");
+      jawab.style.maxHeight = jawab.scrollHeight + "px";
+    }
+  });
+});
+
+document.getElementById("btnMenu").addEventListener("click", function(){
+  document.getElementById("navUtama").classList.toggle("buka");
+});
+document.querySelectorAll("#navUtama a").forEach(function(a){
+  a.addEventListener("click", function(){ document.getElementById("navUtama").classList.remove("buka"); });
+});
+
+var pengamat = new IntersectionObserver(function(masuk){
+  masuk.forEach(function(m){
+    if(m.isIntersecting){ m.target.classList.add("tampak"); pengamat.unobserve(m.target); }
+  });
+}, {threshold: 0.12});
+document.querySelectorAll(".muncul").forEach(function(el){ pengamat.observe(el); });
+function revealTerlihat(){
+  document.querySelectorAll(".muncul:not(.tampak)").forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight && r.bottom > 0){ el.classList.add("tampak"); pengamat.unobserve(el); }
+  });
+}
+setTimeout(revealTerlihat, 700);
+window.addEventListener("scroll", revealTerlihat, {passive:true});
+
+renderKatalog();
+renderRfq();
+</script>
+</body>
+</html>
