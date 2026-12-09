@@ -33,11 +33,11 @@
       "id": "signature-nika-roll-8-pcs",
       "nama": "Signature Nika Roll, 8 pcs",
       "kategori": "roll",
-      "harga": 240000,
+      "harga": 220000,
       "tag": "Signature",
       "deskripsi": {
-        "id": "Unagi satu ekor utuh dalam satu porsi, dengan saus nika.",
-        "en": "One whole unagi in a single serving, with nika sauce."
+        "id": "Roll sushi 8 pcs berisi kanifumi karage, tanuki, dan mentimun Jepang, dengan topping unagi, spicy mayo, tobiko oranye, tobiko hitam, dan wakegi.",
+        "en": "(8 pcs) Sushi roll with kanifumi karage, tanuki and Japanese cucumber, topped with eel, spicy mayo, orange tobiko, black tobiko and wakegi."
       },
       "alt": {
         "id": "Foto Signature Nika Roll, 8 pcs",
@@ -49,11 +49,11 @@
       "id": "golden-gate-nika-roll-8-pcs",
       "nama": "Golden Gate Nika Roll, 8 pcs",
       "kategori": "roll",
-      "harga": 175000,
+      "harga": 165000,
       "tag": null,
       "deskripsi": {
-        "id": "Salmon tebal, udang goreng, crab stick mayo, dan telur salmon.",
-        "en": "Thick salmon, fried prawn, crab stick mayo, and salmon roe."
+        "id": "Roll sushi 8 pcs berisi crab stick mayo dan udang goreng, dengan topping salmon belly, telur salmon, dan daun bawang.",
+        "en": "(8 pcs) Sushi roll with crab stick mayo and fried shrimp, topped with salmon belly, salmon roe and spring onion."
       },
       "alt": {
         "id": "Foto Golden Gate Nika Roll, 8 pcs",
@@ -65,11 +65,11 @@
       "id": "nika-belly-roll",
       "nama": "Nika Belly Roll",
       "kategori": "roll",
-      "harga": 165000,
+      "harga": 150000,
       "tag": null,
       "deskripsi": {
-        "id": "Salmon belly, alpukat, dan mangga.",
-        "en": "Salmon belly, avocado, and mango."
+        "id": "Roll sushi 8 pcs berisi tamago, alpukat, dan crab stick, dengan topping salmon belly.",
+        "en": "(8 pcs) Sushi roll with tamago, avocado and crab stick, topped with salmon belly."
       },
       "alt": {
         "id": "Foto Nika Belly Roll",
@@ -132,8 +132,8 @@
       "harga": 75000,
       "tag": null,
       "deskripsi": {
-        "id": "Roll salmon panggang dengan rasa pedas ringan.",
-        "en": "Baked salmon roll with a mild spicy kick."
+        "id": "Roll sushi 8 pcs dengan nasi berbalut tanuki crunchy, salmon panggang, selada keriting, dan mentimun Jepang, dengan topping spicy mayo, mozzarella, dan daun bawang.",
+        "en": "(8 pcs) Sushi roll with rice coated in tanuki crunchy, baked salmon, curly lettuce and Japanese cucumber, topped with spicy mayo, mozzarella and spring onion."
       },
       "alt": {
         "id": "Foto Baked Spicy Salmon Roll",
@@ -228,8 +228,8 @@
       "harga": 100000,
       "tag": null,
       "deskripsi": {
-        "id": "Bebek asap di atas nasi.",
-        "en": "Smoked duck over rice."
+        "id": "Nasi putih Jepang disajikan dengan bebek asap yang lembut, telur onsen, salad, negi segar, ito togarashi, dan siraman minyak cabai.",
+        "en": "Japanese white rice served with tender smoked duck, onsen egg, salad, fresh negi, ito togarashi, and a drizzle of chili oil."
       },
       "alt": {
         "id": "Foto Kunsei Kamo Niku Don",
@@ -241,11 +241,11 @@
       "id": "salmon-sashimi",
       "nama": "Salmon Sashimi",
       "kategori": "sashimi",
-      "harga": 60000,
+      "harga": 50000,
       "tag": null,
       "deskripsi": {
-        "id": "Potongan salmon segar.",
-        "en": "Fresh salmon slices."
+        "id": "Irisan salmon segar disajikan dengan lobak dan daun oba.",
+        "en": "Salmon slices served with radish and oba leaf."
       },
       "alt": {
         "id": "Foto Salmon Sashimi",
@@ -257,11 +257,11 @@
       "id": "salmon-belly-sashimi",
       "nama": "Salmon Belly Sashimi",
       "kategori": "sashimi",
-      "harga": 75000,
+      "harga": 70000,
       "tag": null,
       "deskripsi": {
-        "id": "Bagian perut salmon yang lebih berlemak.",
-        "en": "The fattier salmon belly cut."
+        "id": "Irisan salmon belly disajikan dengan lobak dan daun oba.",
+        "en": "Salmon belly slices served with radish and oba leaf."
       },
       "alt": {
         "id": "Foto Salmon Belly Sashimi",
@@ -276,8 +276,8 @@
       "harga": 100000,
       "tag": null,
       "deskripsi": {
-        "id": "Bagian perut tuna paling berlemak.",
-        "en": "The fattiest tuna belly cut."
+        "id": "Irisan otoro disajikan dengan lobak dan daun oba.",
+        "en": "Sliced otoro served with radish and oba leaf."
       },
       "alt": {
         "id": "Foto Otoro Sashimi",
