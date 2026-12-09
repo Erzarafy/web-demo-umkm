@@ -454,6 +454,45 @@
     "id": "Tim Sushi NIKA berfoto bersama di depan zirah samurai",
     "en": "The Sushi NIKA team posing together in front of the samurai armor"
    }
+  },
+  {
+   "id": "galeri-9",
+   "foto": "galeri-9.b64",
+   "lebar": false,
+   "keterangan": {
+    "id": "Es matcha latte",
+    "en": "Iced matcha latte"
+   },
+   "alt": {
+    "id": "Es matcha latte Sushi NIKA di atas bar mat",
+    "en": "Sushi NIKA iced matcha latte on a bar mat"
+   }
+  },
+  {
+   "id": "galeri-10",
+   "foto": "galeri-10.b64",
+   "lebar": false,
+   "keterangan": {
+    "id": "Sake dan whisky",
+    "en": "Sake and whisky"
+   },
+   "alt": {
+    "id": "Rak botol sake dan whisky di bar Sushi NIKA PIK",
+    "en": "Sake and whisky bottle shelf at the Sushi NIKA PIK bar"
+   }
+  },
+  {
+   "id": "galeri-11",
+   "foto": "galeri-11.b64",
+   "lebar": false,
+   "keterangan": {
+    "id": "Mochi",
+    "en": "Mochi"
+   },
+   "alt": {
+    "id": "Mochi cokelat Sushi NIKA di atas piring hitam dengan bunga ungu",
+    "en": "Sushi NIKA chocolate mochi on a black plate with a purple flower"
+   }
   }
  ]
 }
