@@ -1,420 +1,459 @@
 {
-  "versi": 1,
-  "whatsapp": "6281110540033",
-  "pengumuman": {
-    "aktif": false,
-    "id": "",
-    "en": ""
+ "versi": 1,
+ "whatsapp": "6281110540033",
+ "pengumuman": {
+  "aktif": false,
+  "id": "",
+  "en": ""
+ },
+ "hero": {
+  "id": "Sushi NIKA adalah restoran Jepang di Ruko Golf Island, Pantai Indah Kapuk. Signature Nika Roll di sini berisi unagi satu ekor utuh dalam satu porsi. Rasanya serius, suasananya hangat, dan reservasinya cukup lewat WhatsApp.",
+  "en": "Sushi NIKA is a Japanese restaurant at Ruko Golf Island, Pantai Indah Kapuk. The Signature Nika Roll here holds one whole unagi in a single serving. The food is serious, the room is warm, and booking takes one WhatsApp message."
+ },
+ "tentang": {
+  "id": "Sushi NIKA dibuka pada 2025 dengan konsep Jepang otentik yang dipadukan gaya kontemporer. Tagline mereka, \"Welcome to the Heart of NIKA\", terasa dari ruang makannya: kayu gelap, jendela bundar besar, dan dekorasi khas seperti zirah samurai dan permainan daruma.",
+  "en": "Sushi NIKA opened in 2025 with an authentic Japanese concept blended with a contemporary style. Its tagline, \"Welcome to the Heart of NIKA\", shows in the dining room: dark wood, a large round window, and signature decor such as samurai armour and a daruma game."
+ },
+ "jam": {
+  "hariKerja": {
+   "labelId": "Senin sampai Kamis",
+   "labelEn": "Monday to Thursday",
+   "teksId": "11.00 - 22.00",
+   "teksEn": "11.00 - 22.00"
   },
-  "hero": {
-    "id": "Sushi NIKA adalah restoran Jepang di Ruko Golf Island, Pantai Indah Kapuk. Signature Nika Roll di sini berisi unagi satu ekor utuh dalam satu porsi. Rasanya serius, suasananya hangat, dan reservasinya cukup lewat WhatsApp.",
-    "en": "Sushi NIKA is a Japanese restaurant at Ruko Golf Island, Pantai Indah Kapuk. The Signature Nika Roll here holds one whole unagi in a single serving. The food is serious, the room is warm, and booking takes one WhatsApp message."
+  "akhirPekan": {
+   "labelId": "Jumat sampai Minggu",
+   "labelEn": "Friday to Sunday",
+   "teksId": "11.00 - 23.00",
+   "teksEn": "11.00 - 23.00"
+  }
+ },
+ "menu": [
+  {
+   "id": "signature-nika-roll-8-pcs",
+   "nama": "Signature Nika Roll, 8 pcs",
+   "kategori": "roll",
+   "harga": 240000,
+   "tag": "Signature",
+   "deskripsi": {
+    "id": "Roll sushi 8 pcs berisi kanifumi karage, tanuki, dan mentimun Jepang, dengan topping unagi, spicy mayo, tobiko oranye, tobiko hitam, dan wakegi.",
+    "en": "(8 pcs) Sushi roll with kanifumi karage, tanuki and Japanese cucumber, topped with eel, spicy mayo, orange tobiko, black tobiko and wakegi."
+   },
+   "alt": {
+    "id": "Foto Signature Nika Roll, 8 pcs",
+    "en": "Photo of Signature Nika Roll, 8 pcs"
+   },
+   "foto": "menu-signature-nika-roll-8-pcs.b64"
   },
-  "tentang": {
-    "id": "Sushi NIKA dibuka pada 2025 dengan konsep Jepang otentik yang dipadukan gaya kontemporer. Tagline mereka, \"Welcome to the Heart of NIKA\", terasa dari ruang makannya: kayu gelap, jendela bundar besar, dan dekorasi khas seperti zirah samurai dan permainan daruma.",
-    "en": "Sushi NIKA opened in 2025 with an authentic Japanese concept blended with a contemporary style. Its tagline, \"Welcome to the Heart of NIKA\", shows in the dining room: dark wood, a large round window, and signature decor such as samurai armour and a daruma game."
+  {
+   "id": "golden-gate-nika-roll-8-pcs",
+   "nama": "Golden Gate Nika Roll, 8 pcs",
+   "kategori": "roll",
+   "harga": 175000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Roll sushi 8 pcs berisi crab stick mayo dan udang goreng, dengan topping salmon belly, telur salmon, dan daun bawang.",
+    "en": "(8 pcs) Sushi roll with crab stick mayo and fried shrimp, topped with salmon belly, salmon roe and spring onion."
+   },
+   "alt": {
+    "id": "Foto Golden Gate Nika Roll, 8 pcs",
+    "en": "Photo of Golden Gate Nika Roll, 8 pcs"
+   },
+   "foto": "menu-golden-gate-nika-roll-8-pcs.b64"
   },
-  "jam": {
-    "hariKerja": {
-      "labelId": "Senin sampai Kamis",
-      "labelEn": "Monday to Thursday",
-      "teksId": "11.00 - 22.00",
-      "teksEn": "11.00 - 22.00"
-    },
-    "akhirPekan": {
-      "labelId": "Jumat sampai Minggu",
-      "labelEn": "Friday to Sunday",
-      "teksId": "11.00 - 23.00",
-      "teksEn": "11.00 - 23.00"
-    }
+  {
+   "id": "nika-belly-roll",
+   "nama": "Nika Belly Roll",
+   "kategori": "roll",
+   "harga": 165000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Roll sushi 8 pcs berisi tamago, alpukat, dan crab stick, dengan topping salmon belly.",
+    "en": "(8 pcs) Sushi roll with tamago, avocado and crab stick, topped with salmon belly."
+   },
+   "alt": {
+    "id": "Foto Nika Belly Roll",
+    "en": "Photo of Nika Belly Roll"
+   },
+   "foto": "menu-nika-belly-roll.b64"
   },
-  "menu": [
-    {
-      "id": "signature-nika-roll-8-pcs",
-      "nama": "Signature Nika Roll, 8 pcs",
-      "kategori": "roll",
-      "harga": 240000,
-      "tag": "Signature",
-      "deskripsi": {
-        "id": "Roll sushi 8 pcs berisi kanifumi karage, tanuki, dan mentimun Jepang, dengan topping unagi, spicy mayo, tobiko oranye, tobiko hitam, dan wakegi.",
-        "en": "(8 pcs) Sushi roll with kanifumi karage, tanuki and Japanese cucumber, topped with eel, spicy mayo, orange tobiko, black tobiko and wakegi."
-      },
-      "alt": {
-        "id": "Foto Signature Nika Roll, 8 pcs",
-        "en": "Photo of Signature Nika Roll, 8 pcs"
-      },
-      "foto": "menu-signature-nika-roll-8-pcs.b64"
-    },
-    {
-      "id": "golden-gate-nika-roll-8-pcs",
-      "nama": "Golden Gate Nika Roll, 8 pcs",
-      "kategori": "roll",
-      "harga": 175000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Roll sushi 8 pcs berisi crab stick mayo dan udang goreng, dengan topping salmon belly, telur salmon, dan daun bawang.",
-        "en": "(8 pcs) Sushi roll with crab stick mayo and fried shrimp, topped with salmon belly, salmon roe and spring onion."
-      },
-      "alt": {
-        "id": "Foto Golden Gate Nika Roll, 8 pcs",
-        "en": "Photo of Golden Gate Nika Roll, 8 pcs"
-      },
-      "foto": "menu-golden-gate-nika-roll-8-pcs.b64"
-    },
-    {
-      "id": "nika-belly-roll",
-      "nama": "Nika Belly Roll",
-      "kategori": "roll",
-      "harga": 165000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Roll sushi 8 pcs berisi tamago, alpukat, dan crab stick, dengan topping salmon belly.",
-        "en": "(8 pcs) Sushi roll with tamago, avocado and crab stick, topped with salmon belly."
-      },
-      "alt": {
-        "id": "Foto Nika Belly Roll",
-        "en": "Photo of Nika Belly Roll"
-      },
-      "foto": "menu-nika-belly-roll.b64"
-    },
-    {
-      "id": "maguro-signature-roll",
-      "nama": "Maguro Signature Roll",
-      "kategori": "roll",
-      "harga": 265000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Roll signature dengan maguro pilihan.",
-        "en": "Signature roll with selected maguro."
-      },
-      "alt": {
-        "id": "Foto Maguro Signature Roll",
-        "en": "Photo of Maguro Signature Roll"
-      },
-      "foto": "menu-maguro-signature-roll.b64"
-    },
-    {
-      "id": "salmon-unagi-butter-roll",
-      "nama": "Salmon Unagi Butter Roll",
-      "kategori": "roll",
-      "harga": 225000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Salmon dan unagi dengan butter.",
-        "en": "Salmon and unagi with butter."
-      },
-      "alt": {
-        "id": "Foto Salmon Unagi Butter Roll",
-        "en": "Photo of Salmon Unagi Butter Roll"
-      },
-      "foto": "menu-salmon-unagi-butter-roll.b64"
-    },
-    {
-      "id": "a5-foiegrass-roll-4-pcs",
-      "nama": "A5 Foiegrass Roll, 4 pcs",
-      "kategori": "roll",
-      "harga": 300000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Roll dengan wagyu A5 dan foie gras.",
-        "en": "Roll with A5 wagyu and foie gras."
-      },
-      "alt": {
-        "id": "Foto A5 Foiegrass Roll, 4 pcs",
-        "en": "Photo of A5 Foiegrass Roll, 4 pcs"
-      },
-      "foto": "menu-a5-foiegrass-roll-4-pcs.b64"
-    },
-    {
-      "id": "baked-spicy-salmon-roll",
-      "nama": "Baked Spicy Salmon Roll",
-      "kategori": "roll",
-      "harga": 75000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Roll sushi 8 pcs dengan nasi berbalut tanuki crunchy, salmon panggang, selada keriting, dan mentimun Jepang, dengan topping spicy mayo, mozzarella, dan daun bawang.",
-        "en": "(8 pcs) Sushi roll with rice coated in tanuki crunchy, baked salmon, curly lettuce and Japanese cucumber, topped with spicy mayo, mozzarella and spring onion."
-      },
-      "alt": {
-        "id": "Foto Baked Spicy Salmon Roll",
-        "en": "Photo of Baked Spicy Salmon Roll"
-      },
-      "foto": "menu-baked-spicy-salmon-roll.b64"
-    },
-    {
-      "id": "kagayaki-butter-unagi-don",
-      "nama": "Kagayaki Butter Unagi Don",
-      "kategori": "donburi",
-      "harga": 315000,
-      "tag": "Viral",
-      "deskripsi": {
-        "id": "Unagi butter di atas nasi, menu donburi yang paling dikenal dari Sushi NIKA.",
-        "en": "Butter unagi over rice, the best-known donburi at Sushi NIKA."
-      },
-      "alt": {
-        "id": "Foto Kagayaki Butter Unagi Don",
-        "en": "Photo of Kagayaki Butter Unagi Don"
-      },
-      "foto": "menu-kagayaki-butter-unagi-don.b64"
-    },
-    {
-      "id": "nikunagi-butter-truffle-don",
-      "nama": "Nikunagi Butter Truffle Don",
-      "kategori": "donburi",
-      "harga": 250000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Daging dan unagi dengan butter truffle.",
-        "en": "Beef and unagi with truffle butter."
-      },
-      "alt": {
-        "id": "Foto Nikunagi Butter Truffle Don",
-        "en": "Photo of Nikunagi Butter Truffle Don"
-      },
-      "foto": "menu-nikunagi-butter-truffle-don.b64"
-    },
-    {
-      "id": "nikuchicken-butter-truffle-don",
-      "nama": "Nikuchicken Butter Truffle Don",
-      "kategori": "donburi",
-      "harga": 175000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Ayam dengan butter truffle di atas nasi.",
-        "en": "Chicken with truffle butter over rice."
-      },
-      "alt": {
-        "id": "Foto Nikuchicken Butter Truffle Don",
-        "en": "Photo of Nikuchicken Butter Truffle Don"
-      },
-      "foto": "menu-nikuchicken-butter-truffle-don.b64"
-    },
-    {
-      "id": "salmon-unagi-don",
-      "nama": "Salmon Unagi Don",
-      "kategori": "donburi",
-      "harga": 180000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Salmon dan unagi dalam satu mangkuk.",
-        "en": "Salmon and unagi in one bowl."
-      },
-      "alt": {
-        "id": "Foto Salmon Unagi Don",
-        "en": "Photo of Salmon Unagi Don"
-      },
-      "foto": "menu-salmon-unagi-don.b64"
-    },
-    {
-      "id": "unagi-yakimeshi-don",
-      "nama": "Unagi Yakimeshi Don",
-      "kategori": "donburi",
-      "harga": 200000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Unagi dengan nasi goreng ala Jepang.",
-        "en": "Unagi with Japanese-style fried rice."
-      },
-      "alt": {
-        "id": "Foto Unagi Yakimeshi Don",
-        "en": "Photo of Unagi Yakimeshi Don"
-      },
-      "foto": "menu-unagi-yakimeshi-don.b64"
-    },
-    {
-      "id": "kunsei-kamo-niku-don",
-      "nama": "Kunsei Kamo Niku Don",
-      "kategori": "donburi",
-      "harga": 100000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Nasi putih Jepang disajikan dengan bebek asap yang lembut, telur onsen, salad, negi segar, ito togarashi, dan siraman minyak cabai.",
-        "en": "Japanese white rice served with tender smoked duck, onsen egg, salad, fresh negi, ito togarashi, and a drizzle of chili oil."
-      },
-      "alt": {
-        "id": "Foto Kunsei Kamo Niku Don",
-        "en": "Photo of Kunsei Kamo Niku Don"
-      },
-      "foto": "menu-kunsei-kamo-niku-don.b64"
-    },
-    {
-      "id": "salmon-sashimi",
-      "nama": "Salmon Sashimi",
-      "kategori": "sashimi",
-      "harga": 60000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Irisan salmon segar disajikan dengan lobak dan daun oba.",
-        "en": "Salmon slices served with radish and oba leaf."
-      },
-      "alt": {
-        "id": "Foto Salmon Sashimi",
-        "en": "Photo of Salmon Sashimi"
-      },
-      "foto": "menu-salmon-sashimi.b64"
-    },
-    {
-      "id": "salmon-belly-sashimi",
-      "nama": "Salmon Belly Sashimi",
-      "kategori": "sashimi",
-      "harga": 75000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Irisan salmon belly disajikan dengan lobak dan daun oba.",
-        "en": "Salmon belly slices served with radish and oba leaf."
-      },
-      "alt": {
-        "id": "Foto Salmon Belly Sashimi",
-        "en": "Photo of Salmon Belly Sashimi"
-      },
-      "foto": "menu-salmon-belly-sashimi.b64"
-    },
-    {
-      "id": "otoro-sashimi",
-      "nama": "Otoro Sashimi",
-      "kategori": "sashimi",
-      "harga": 100000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Irisan otoro disajikan dengan lobak dan daun oba.",
-        "en": "Sliced otoro served with radish and oba leaf."
-      },
-      "alt": {
-        "id": "Foto Otoro Sashimi",
-        "en": "Photo of Otoro Sashimi"
-      },
-      "foto": "menu-otoro-sashimi.b64"
-    },
-    {
-      "id": "uni-sashimi",
-      "nama": "Uni Sashimi",
-      "kategori": "sashimi",
-      "harga": 350000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Landak laut segar.",
-        "en": "Fresh sea urchin."
-      },
-      "alt": {
-        "id": "Foto Uni Sashimi",
-        "en": "Photo of Uni Sashimi"
-      },
-      "foto": "menu-uni-sashimi.b64"
-    },
-    {
-      "id": "five-star-sashimi",
-      "nama": "Five Star Sashimi",
-      "kategori": "sashimi",
-      "harga": 520000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Platter sashimi lima macam pilihan chef.",
-        "en": "Five-kind sashimi platter, chef's choice."
-      },
-      "alt": {
-        "id": "Foto Five Star Sashimi",
-        "en": "Photo of Five Star Sashimi"
-      },
-      "foto": "menu-five-star-sashimi.b64"
-    },
-    {
-      "id": "triple-kind-of-bluefin",
-      "nama": "Triple Kind of Bluefin",
-      "kategori": "sashimi",
-      "harga": 235000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Tiga potongan bluefin dalam satu sajian nigiri.",
-        "en": "Three bluefin cuts in one nigiri serving."
-      },
-      "alt": {
-        "id": "Foto Triple Kind of Bluefin",
-        "en": "Photo of Triple Kind of Bluefin"
-      },
-      "foto": "menu-triple-kind-of-bluefin.b64"
-    },
-    {
-      "id": "a5-kyoto-premium-sushi-2-pcs",
-      "nama": "A5 Kyoto Premium Sushi, 2 pcs",
-      "kategori": "sashimi",
-      "harga": 400000,
-      "tag": null,
-      "deskripsi": {
-        "id": "Nigiri wagyu A5 dari Kyoto.",
-        "en": "A5 wagyu nigiri from Kyoto."
-      },
-      "alt": {
-        "id": "Foto A5 Kyoto Premium Sushi, 2 pcs",
-        "en": "Photo of A5 Kyoto Premium Sushi, 2 pcs"
-      },
-      "foto": "menu-a5-kyoto-premium-sushi-2-pcs.b64"
-    }
-  ],
-  "galeri": [
-    {
-      "id": "galeri-1",
-      "foto": "galeri-1.b64",
-      "lebar": true,
-      "keterangan": {
-        "id": "Ruang makan utama",
-        "en": "Main dining room"
-      },
-      "alt": {
-        "id": "Ruang makan Sushi NIKA PIK dengan meja kayu, kursi kayu, dan jendela bundar",
-        "en": "Sushi NIKA PIK dining room with wooden tables, wooden chairs, and a round window"
-      }
-    },
-    {
-      "id": "galeri-2",
-      "foto": "galeri-2.b64",
-      "lebar": false,
-      "keterangan": {
-        "id": "Roll unagi dengan saus nika",
-        "en": "Unagi roll with nika sauce"
-      },
-      "alt": {
-        "id": "Signature roll unagi Sushi NIKA dengan saus nika di atas piring gelap",
-        "en": "Sushi NIKA signature unagi roll with nika sauce on a dark plate"
-      }
-    },
-    {
-      "id": "galeri-3",
-      "foto": "galeri-3.b64",
-      "lebar": false,
-      "keterangan": {
-        "id": "Platter sashimi",
-        "en": "Sashimi platter"
-      },
-      "alt": {
-        "id": "Platter sashimi segar Sushi NIKA berisi potongan salmon dan ikan lainnya",
-        "en": "Fresh Sushi NIKA sashimi platter with salmon and other fish slices"
-      }
-    },
-    {
-      "id": "galeri-4",
-      "foto": "galeri-4.b64",
-      "lebar": false,
-      "keterangan": {
-        "id": "Donburi",
-        "en": "Donburi"
-      },
-      "alt": {
-        "id": "Donburi Sushi NIKA dalam mangkuk Jepang dengan lauk goreng dan saus",
-        "en": "Sushi NIKA donburi in a Japanese bowl with fried toppings and sauce"
-      }
-    },
-    {
-      "id": "galeri-5",
-      "foto": "galeri-5.b64",
-      "lebar": false,
-      "keterangan": {
-        "id": "Tampak depan resto",
-        "en": "Front of the restaurant"
-      },
-      "alt": {
-        "id": "Tampak depan restoran Sushi NIKA PIK dengan papan logo bulat berwarna merah",
-        "en": "Front view of Sushi NIKA PIK restaurant with a round red logo sign"
-      }
-    }
-  ]
+  {
+   "id": "maguro-signature-roll",
+   "nama": "Maguro Signature Roll",
+   "kategori": "roll",
+   "harga": 265000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Roll signature dengan maguro pilihan.",
+    "en": "Signature roll with selected maguro."
+   },
+   "alt": {
+    "id": "Foto Maguro Signature Roll",
+    "en": "Photo of Maguro Signature Roll"
+   },
+   "foto": "menu-maguro-signature-roll.b64"
+  },
+  {
+   "id": "salmon-unagi-butter-roll",
+   "nama": "Salmon Unagi Butter Roll",
+   "kategori": "roll",
+   "harga": 225000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Salmon dan unagi dengan butter.",
+    "en": "Salmon and unagi with butter."
+   },
+   "alt": {
+    "id": "Foto Salmon Unagi Butter Roll",
+    "en": "Photo of Salmon Unagi Butter Roll"
+   },
+   "foto": "menu-salmon-unagi-butter-roll.b64"
+  },
+  {
+   "id": "a5-foiegrass-roll-4-pcs",
+   "nama": "A5 Foiegrass Roll, 4 pcs",
+   "kategori": "roll",
+   "harga": 300000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Roll dengan wagyu A5 dan foie gras.",
+    "en": "Roll with A5 wagyu and foie gras."
+   },
+   "alt": {
+    "id": "Foto A5 Foiegrass Roll, 4 pcs",
+    "en": "Photo of A5 Foiegrass Roll, 4 pcs"
+   },
+   "foto": "menu-a5-foiegrass-roll-4-pcs.b64"
+  },
+  {
+   "id": "baked-spicy-salmon-roll",
+   "nama": "Baked Spicy Salmon Roll",
+   "kategori": "roll",
+   "harga": 75000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Roll sushi 8 pcs dengan nasi berbalut tanuki crunchy, salmon panggang, selada keriting, dan mentimun Jepang, dengan topping spicy mayo, mozzarella, dan daun bawang.",
+    "en": "(8 pcs) Sushi roll with rice coated in tanuki crunchy, baked salmon, curly lettuce and Japanese cucumber, topped with spicy mayo, mozzarella and spring onion."
+   },
+   "alt": {
+    "id": "Foto Baked Spicy Salmon Roll",
+    "en": "Photo of Baked Spicy Salmon Roll"
+   },
+   "foto": "menu-baked-spicy-salmon-roll.b64"
+  },
+  {
+   "id": "kagayaki-butter-unagi-don",
+   "nama": "Kagayaki Butter Unagi Don",
+   "kategori": "donburi",
+   "harga": 315000,
+   "tag": "Viral",
+   "deskripsi": {
+    "id": "Unagi butter di atas nasi, menu donburi yang paling dikenal dari Sushi NIKA.",
+    "en": "Butter unagi over rice, the best-known donburi at Sushi NIKA."
+   },
+   "alt": {
+    "id": "Foto Kagayaki Butter Unagi Don",
+    "en": "Photo of Kagayaki Butter Unagi Don"
+   },
+   "foto": "menu-kagayaki-butter-unagi-don.b64"
+  },
+  {
+   "id": "nikunagi-butter-truffle-don",
+   "nama": "Nikunagi Butter Truffle Don",
+   "kategori": "donburi",
+   "harga": 250000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Daging dan unagi dengan butter truffle.",
+    "en": "Beef and unagi with truffle butter."
+   },
+   "alt": {
+    "id": "Foto Nikunagi Butter Truffle Don",
+    "en": "Photo of Nikunagi Butter Truffle Don"
+   },
+   "foto": "menu-nikunagi-butter-truffle-don.b64"
+  },
+  {
+   "id": "nikuchicken-butter-truffle-don",
+   "nama": "Nikuchicken Butter Truffle Don",
+   "kategori": "donburi",
+   "harga": 175000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Ayam dengan butter truffle di atas nasi.",
+    "en": "Chicken with truffle butter over rice."
+   },
+   "alt": {
+    "id": "Foto Nikuchicken Butter Truffle Don",
+    "en": "Photo of Nikuchicken Butter Truffle Don"
+   },
+   "foto": "menu-nikuchicken-butter-truffle-don.b64"
+  },
+  {
+   "id": "salmon-unagi-don",
+   "nama": "Salmon Unagi Don",
+   "kategori": "donburi",
+   "harga": 180000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Salmon dan unagi dalam satu mangkuk.",
+    "en": "Salmon and unagi in one bowl."
+   },
+   "alt": {
+    "id": "Foto Salmon Unagi Don",
+    "en": "Photo of Salmon Unagi Don"
+   },
+   "foto": "menu-salmon-unagi-don.b64"
+  },
+  {
+   "id": "unagi-yakimeshi-don",
+   "nama": "Unagi Yakimeshi Don",
+   "kategori": "donburi",
+   "harga": 200000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Unagi dengan nasi goreng ala Jepang.",
+    "en": "Unagi with Japanese-style fried rice."
+   },
+   "alt": {
+    "id": "Foto Unagi Yakimeshi Don",
+    "en": "Photo of Unagi Yakimeshi Don"
+   },
+   "foto": "menu-unagi-yakimeshi-don.b64"
+  },
+  {
+   "id": "kunsei-kamo-niku-don",
+   "nama": "Kunsei Kamo Niku Don",
+   "kategori": "donburi",
+   "harga": 100000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Nasi putih Jepang disajikan dengan bebek asap yang lembut, telur onsen, salad, negi segar, ito togarashi, dan siraman minyak cabai.",
+    "en": "Japanese white rice served with tender smoked duck, onsen egg, salad, fresh negi, ito togarashi, and a drizzle of chili oil."
+   },
+   "alt": {
+    "id": "Foto Kunsei Kamo Niku Don",
+    "en": "Photo of Kunsei Kamo Niku Don"
+   },
+   "foto": "menu-kunsei-kamo-niku-don.b64"
+  },
+  {
+   "id": "salmon-sashimi",
+   "nama": "Salmon Sashimi",
+   "kategori": "sashimi",
+   "harga": 60000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Irisan salmon segar disajikan dengan lobak dan daun oba.",
+    "en": "Salmon slices served with radish and oba leaf."
+   },
+   "alt": {
+    "id": "Foto Salmon Sashimi",
+    "en": "Photo of Salmon Sashimi"
+   },
+   "foto": "menu-salmon-sashimi.b64"
+  },
+  {
+   "id": "salmon-belly-sashimi",
+   "nama": "Salmon Belly Sashimi",
+   "kategori": "sashimi",
+   "harga": 75000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Irisan salmon belly disajikan dengan lobak dan daun oba.",
+    "en": "Salmon belly slices served with radish and oba leaf."
+   },
+   "alt": {
+    "id": "Foto Salmon Belly Sashimi",
+    "en": "Photo of Salmon Belly Sashimi"
+   },
+   "foto": "menu-salmon-belly-sashimi.b64"
+  },
+  {
+   "id": "otoro-sashimi",
+   "nama": "Otoro Sashimi",
+   "kategori": "sashimi",
+   "harga": 100000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Irisan otoro disajikan dengan lobak dan daun oba.",
+    "en": "Sliced otoro served with radish and oba leaf."
+   },
+   "alt": {
+    "id": "Foto Otoro Sashimi",
+    "en": "Photo of Otoro Sashimi"
+   },
+   "foto": "menu-otoro-sashimi.b64"
+  },
+  {
+   "id": "uni-sashimi",
+   "nama": "Uni Sashimi",
+   "kategori": "sashimi",
+   "harga": 350000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Landak laut segar.",
+    "en": "Fresh sea urchin."
+   },
+   "alt": {
+    "id": "Foto Uni Sashimi",
+    "en": "Photo of Uni Sashimi"
+   },
+   "foto": "menu-uni-sashimi.b64"
+  },
+  {
+   "id": "five-star-sashimi",
+   "nama": "Five Star Sashimi",
+   "kategori": "sashimi",
+   "harga": 520000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Platter sashimi lima macam pilihan chef.",
+    "en": "Five-kind sashimi platter, chef's choice."
+   },
+   "alt": {
+    "id": "Foto Five Star Sashimi",
+    "en": "Photo of Five Star Sashimi"
+   },
+   "foto": "menu-five-star-sashimi.b64"
+  },
+  {
+   "id": "triple-kind-of-bluefin",
+   "nama": "Triple Kind of Bluefin",
+   "kategori": "sashimi",
+   "harga": 235000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Tiga potongan bluefin dalam satu sajian nigiri.",
+    "en": "Three bluefin cuts in one nigiri serving."
+   },
+   "alt": {
+    "id": "Foto Triple Kind of Bluefin",
+    "en": "Photo of Triple Kind of Bluefin"
+   },
+   "foto": "menu-triple-kind-of-bluefin.b64"
+  },
+  {
+   "id": "a5-kyoto-premium-sushi-2-pcs",
+   "nama": "A5 Kyoto Premium Sushi, 2 pcs",
+   "kategori": "sashimi",
+   "harga": 400000,
+   "tag": null,
+   "deskripsi": {
+    "id": "Nigiri wagyu A5 dari Kyoto.",
+    "en": "A5 wagyu nigiri from Kyoto."
+   },
+   "alt": {
+    "id": "Foto A5 Kyoto Premium Sushi, 2 pcs",
+    "en": "Photo of A5 Kyoto Premium Sushi, 2 pcs"
+   },
+   "foto": "menu-a5-kyoto-premium-sushi-2-pcs.b64"
+  }
+ ],
+ "galeri": [
+  {
+   "id": "galeri-1",
+   "foto": "galeri-1.b64",
+   "lebar": true,
+   "keterangan": {
+    "id": "Area lesehan Jepang",
+    "en": "Japanese sunken seating area"
+   },
+   "alt": {
+    "id": "Area lesehan Sushi NIKA PIK dengan meja rendah, bantal bulat, dan jendela shoji",
+    "en": "Sushi NIKA PIK sunken seating area with a low table, round floor cushions, and a shoji window"
+   }
+  },
+  {
+   "id": "galeri-2",
+   "foto": "galeri-2.b64",
+   "lebar": false,
+   "keterangan": {
+    "id": "Kagayaki Butter Unagi Don",
+    "en": "Kagayaki Butter Unagi Don"
+   },
+   "alt": {
+    "id": "Chef Sushi NIKA menghias Kagayaki Butter Unagi Don di mangkuk Jepang bermotif bunga",
+    "en": "A Sushi NIKA chef garnishing the Kagayaki Butter Unagi Don in a floral Japanese bowl"
+   }
+  },
+  {
+   "id": "galeri-3",
+   "foto": "galeri-3.b64",
+   "lebar": false,
+   "keterangan": {
+    "id": "Assorted Sushi Moriawase",
+    "en": "Assorted Sushi Moriawase"
+   },
+   "alt": {
+    "id": "Tangan chef menata lima nigiri Assorted Sushi Moriawase di atas daun bambu",
+    "en": "A chef's hands arranging five pieces of Assorted Sushi Moriawase nigiri on a bamboo leaf"
+   }
+  },
+  {
+   "id": "galeri-4",
+   "foto": "galeri-4.b64",
+   "lebar": false,
+   "keterangan": {
+    "id": "Ebi tempura",
+    "en": "Ebi tempura"
+   },
+   "alt": {
+    "id": "Chef Sushi NIKA menyajikan ebi tempura di mangkuk Jepang bermotif bunga",
+    "en": "A Sushi NIKA chef serving ebi tempura in a floral Japanese bowl"
+   }
+  },
+  {
+   "id": "galeri-5",
+   "foto": "galeri-5.b64",
+   "lebar": false,
+   "keterangan": {
+    "id": "Tampak depan resto",
+    "en": "Front of the restaurant"
+   },
+   "alt": {
+    "id": "Tampak depan restoran Sushi NIKA PIK dengan papan logo bulat berwarna merah",
+    "en": "Front view of Sushi NIKA PIK restaurant with a round red logo sign"
+   }
+  },
+  {
+   "id": "galeri-6",
+   "foto": "galeri-6.b64",
+   "lebar": false,
+   "keterangan": {
+    "id": "Sushi counter",
+    "en": "Sushi counter"
+   },
+   "alt": {
+    "id": "Chef bekerja di balik sushi counter Sushi NIKA dengan tirai noren besar",
+    "en": "Chefs working behind the Sushi NIKA sushi counter with the large noren curtain"
+   }
+  },
+  {
+   "id": "galeri-7",
+   "foto": "galeri-7.b64",
+   "lebar": false,
+   "keterangan": {
+    "id": "Zirah samurai",
+    "en": "Samurai armor"
+   },
+   "alt": {
+    "id": "Zirah samurai di Sushi NIKA PIK dengan latar dinding kaligrafi Jepang",
+    "en": "Samurai armor at Sushi NIKA PIK against a wall of Japanese calligraphy"
+   }
+  },
+  {
+   "id": "galeri-8",
+   "foto": "galeri-8.b64",
+   "lebar": false,
+   "keterangan": {
+    "id": "Tim Sushi NIKA",
+    "en": "The Sushi NIKA team"
+   },
+   "alt": {
+    "id": "Tim Sushi NIKA berfoto bersama di depan zirah samurai",
+    "en": "The Sushi NIKA team posing together in front of the samurai armor"
+   }
+  }
+ ]
 }
