@@ -33,7 +33,7 @@
       "id": "signature-nika-roll-8-pcs",
       "nama": "Signature Nika Roll, 8 pcs",
       "kategori": "roll",
-      "harga": 220000,
+      "harga": 240000,
       "tag": "Signature",
       "deskripsi": {
         "id": "Roll sushi 8 pcs berisi kanifumi karage, tanuki, dan mentimun Jepang, dengan topping unagi, spicy mayo, tobiko oranye, tobiko hitam, dan wakegi.",
@@ -49,7 +49,7 @@
       "id": "golden-gate-nika-roll-8-pcs",
       "nama": "Golden Gate Nika Roll, 8 pcs",
       "kategori": "roll",
-      "harga": 165000,
+      "harga": 175000,
       "tag": null,
       "deskripsi": {
         "id": "Roll sushi 8 pcs berisi crab stick mayo dan udang goreng, dengan topping salmon belly, telur salmon, dan daun bawang.",
@@ -65,7 +65,7 @@
       "id": "nika-belly-roll",
       "nama": "Nika Belly Roll",
       "kategori": "roll",
-      "harga": 150000,
+      "harga": 165000,
       "tag": null,
       "deskripsi": {
         "id": "Roll sushi 8 pcs berisi tamago, alpukat, dan crab stick, dengan topping salmon belly.",
@@ -241,7 +241,7 @@
       "id": "salmon-sashimi",
       "nama": "Salmon Sashimi",
       "kategori": "sashimi",
-      "harga": 50000,
+      "harga": 60000,
       "tag": null,
       "deskripsi": {
         "id": "Irisan salmon segar disajikan dengan lobak dan daun oba.",
