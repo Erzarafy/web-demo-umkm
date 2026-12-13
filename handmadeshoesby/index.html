@@ -79,10 +79,11 @@ nav.main a:hover{color:var(--karamel)}
 .lingkaran.b{bottom:18px;right:-22px}
 /* langkah */
 .langkah{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:44px;position:relative}
-.langkah .rute{position:absolute;top:46px;left:10%;right:10%;width:80%;height:60px;overflow:visible;pointer-events:none}
-.langkah .rute path{fill:none;stroke:rgba(169,113,47,.5);stroke-width:2;stroke-dasharray:5 7;stroke-linecap:round}
-.langkah article{background:var(--putih);border:1px solid var(--garis);border-radius:var(--radius);padding:26px 18px 24px;position:relative;z-index:1;text-align:center}
-.langkah .medali{width:92px;height:92px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fdf6e0,var(--krem2));display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(169,113,47,.35)}
+.langkah .rute{position:absolute;top:2px;left:6%;right:6%;width:88%;height:140px;overflow:visible;pointer-events:none;z-index:3}
+.langkah .rute path{fill:none;stroke:rgba(169,113,47,.75);stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round;animation:ruteJalan 1.4s linear infinite}
+@keyframes ruteJalan{to{stroke-dashoffset:-24}}
+.langkah article{background:var(--putih);border:1px solid var(--garis);border-radius:var(--radius);padding:26px 18px 24px;position:relative;text-align:center}
+.langkah .medali{width:92px;height:92px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fdf6e0,var(--krem2));display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(169,113,47,.35);position:relative;z-index:4}
 .langkah .medali svg{width:54px;height:54px}
 .langkah h3{font-size:1.08rem;margin:0 0 8px}
 .langkah p{font-size:.88rem;color:var(--tinta2)}
@@ -363,7 +364,7 @@ footer.site .f-grid{display:flex;justify-content:space-between;gap:24px;flex-wra
     <p class="kicker">Cara Kerja</p>
     <h2>Dari Pilih Model Sampai Barang Dikirim</h2>
     <p class="sub">Tidak perlu mengetik ulang spesifikasi di chat. Ikuti alur ini, semua pilihanmu dirangkum dalam satu permintaan penawaran.</p>
-    <div class="langkah"><svg class="rute" viewBox="0 0 920 60" preserveAspectRatio="none" aria-hidden="true"><path d="M20 30 C120 -12 200 72 300 30 C400 -12 480 72 580 30 C680 -12 800 72 900 30"/></svg>
+    <div class="langkah"><svg class="rute" viewBox="0 0 920 140" preserveAspectRatio="none" aria-hidden="true"><path d="M20 70 C110 4 190 136 280 70 C370 4 450 136 540 70 C630 4 710 136 800 70 C850 36 880 52 905 70"/></svg>
       <article class="muncul"><div class="medali" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#241a12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22h36l-3 30a4 4 0 01-4 4H21a4 4 0 01-4-4L14 22z" fill="#fffdf9"/><path d="M23 22v-4a9 9 0 0118 0v4" stroke="#a9712f"/><circle cx="32" cy="38" r="7" fill="#e9d9ae" stroke="none"/><path d="M29 38h6M32 35v6" stroke="#a9712f"/></svg></div><h3>Pilih Model</h3><p>Jelajahi katalog di bawah, cari nama model atau filter berdasarkan kategori.</p></article>
       <article class="muncul"><div class="medali" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#241a12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14h24l12 12v24a4 4 0 01-4 4H14a4 4 0 01-4-4V18a4 4 0 014-4z" fill="#fffdf9" transform="translate(2 0)"/><path d="M36 14v12h12" stroke="#a9712f"/><path d="M22 38l6 6 12-13" stroke="#3e6b4f" stroke-width="3"/></svg></div><h3>Tandai Model</h3><p>Tekan tombol tambah ke penawaran pada model yang kamu suka, atur jumlahnya.</p></article>
       <article class="muncul"><div class="medali" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#241a12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="36" height="44" rx="5" fill="#fffdf9"/><path d="M22 22h20M22 31h20M22 40h12" stroke="#a9712f"/><path d="M42 44l8-8 5 5-8 8h-5v-5z" fill="#e9d9ae"/></svg></div><h3>Isi Formulir</h3><p>Nama, nomor WhatsApp, kota, dan jenis pembeli. Tulis juga bila mau tempel logo atau request model.</p></article>
