@@ -486,6 +486,16 @@ footer{background:#0a2e2b;color:rgba(255,255,255,.82);padding:56px 0 120px}
 .watermark{font-size:12.5px;max-width:240px}
 .fac-illus{border-radius:16px;overflow:hidden;margin-bottom:20px;border:1px solid var(--line)}
 </style>
+
+<style>
+/* fasilitas geser hp 2026-12-13 */
+@media(max-width:859px){
+  .fac-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+    gap:14px;padding:4px 20px 14px;margin:0 -20px;scrollbar-width:none}
+  .fac-grid::-webkit-scrollbar{display:none}
+  .fac-card{flex:0 0 82%;scroll-snap-align:start}
+}
+</style>
 </head>
 <body>
 <header class="topbar">
