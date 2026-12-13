@@ -78,12 +78,14 @@ nav.main a:hover{color:var(--karamel)}
 .lingkaran.a{top:-8px;left:-28px}
 .lingkaran.b{bottom:18px;right:-22px}
 /* langkah */
-.langkah{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
-.langkah article{background:var(--putih);border:1px solid var(--garis);border-radius:var(--radius);padding:22px 18px;position:relative}
-.langkah .no{font-family:"Playfair Display",Georgia,serif;font-size:2rem;color:var(--emas);line-height:1}
-.langkah h3{font-size:1.05rem;margin:12px 0 6px}
+.langkah{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:44px;position:relative}
+.langkah .rute{position:absolute;top:46px;left:10%;right:10%;width:80%;height:60px;overflow:visible;pointer-events:none}
+.langkah .rute path{fill:none;stroke:rgba(169,113,47,.5);stroke-width:2;stroke-dasharray:5 7;stroke-linecap:round}
+.langkah article{background:var(--putih);border:1px solid var(--garis);border-radius:var(--radius);padding:26px 18px 24px;position:relative;z-index:1;text-align:center}
+.langkah .medali{width:92px;height:92px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fdf6e0,var(--krem2));display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(169,113,47,.35)}
+.langkah .medali svg{width:54px;height:54px}
+.langkah h3{font-size:1.08rem;margin:0 0 8px}
 .langkah p{font-size:.88rem;color:var(--tinta2)}
-.langkah .st{display:inline-block;margin-top:12px;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--hijau);background:#e9f2ec;border-radius:999px;padding:4px 10px}
 /* kategori */
 .kat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
 .kat{border-radius:var(--radius);padding:22px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;text-decoration:none;position:relative;overflow:hidden;box-shadow:var(--bayang);transition:transform .25s ease}
@@ -260,8 +262,10 @@ footer.site .f-grid{display:flex;justify-content:space-between;gap:24px;flex-wra
   .hero-grid{grid-template-columns:1fr;gap:36px}
   .hero-visual{max-width:440px;margin:0 auto;width:100%}
   .arch{min-height:400px}
-  .langkah{grid-template-columns:repeat(2,1fr)}
-  .langkah article:last-child{grid-column:1/-1}
+  .langkah{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 11% 16px;margin-left:-20px;margin-right:-20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .langkah::-webkit-scrollbar{display:none}
+  .langkah article{flex:0 0 78%;scroll-snap-align:center}
+  .langkah .rute{display:none}
   .kat-grid{grid-template-columns:repeat(2,1fr)}
   .grid-produk{grid-template-columns:repeat(3,1fr)}
   .paket-grid{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}
@@ -358,13 +362,13 @@ footer.site .f-grid{display:flex;justify-content:space-between;gap:24px;flex-wra
   <div class="wrap">
     <p class="kicker">Cara Kerja</p>
     <h2>Dari Pilih Model Sampai Barang Dikirim</h2>
-    <p class="sub">Lima langkah sederhana. Kamu tidak perlu mengetik ulang spesifikasi di chat, karena semua sudah dirangkum dalam satu permintaan penawaran.</p>
-    <div class="langkah">
-      <article class="muncul"><div class="no">01</div><h3>Pilih Model</h3><p>Jelajahi katalog di bawah, cari nama model atau filter berdasarkan kategori.</p><span class="st">Mulai di sini</span></article>
-      <article class="muncul"><div class="no">02</div><h3>Tandai Model</h3><p>Tekan tombol tambah ke penawaran pada model yang kamu suka, atur jumlahnya.</p><span class="st">Tanpa daftar akun</span></article>
-      <article class="muncul"><div class="no">03</div><h3>Isi Formulir</h3><p>Nama, nomor WhatsApp, kota, dan jenis pembeli. Tulis juga bila mau tempel logo atau request model.</p><span class="st">Satu menit</span></article>
-      <article class="muncul"><div class="no">04</div><h3>Admin Konfirmasi</h3><p>Admin membalas harga grosir, ketersediaan stok, dan rincian paket pada jam layanan.</p><span class="st">08.00-20.00 WIB</span></article>
-      <article class="muncul"><div class="no">05</div><h3>Bayar dan Kirim</h3><p>Setelah cocok, bayar sesuai arahan admin. Barang dikirim ke seluruh Indonesia dan luar negeri.</p><span class="st">Selesai</span></article>
+    <p class="sub">Tidak perlu mengetik ulang spesifikasi di chat. Ikuti alur ini, semua pilihanmu dirangkum dalam satu permintaan penawaran.</p>
+    <div class="langkah"><svg class="rute" viewBox="0 0 920 60" preserveAspectRatio="none" aria-hidden="true"><path d="M20 30 C120 -12 200 72 300 30 C400 -12 480 72 580 30 C680 -12 800 72 900 30"/></svg>
+      <article class="muncul"><div class="medali" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#241a12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22h36l-3 30a4 4 0 01-4 4H21a4 4 0 01-4-4L14 22z" fill="#fffdf9"/><path d="M23 22v-4a9 9 0 0118 0v4" stroke="#a9712f"/><circle cx="32" cy="38" r="7" fill="#e9d9ae" stroke="none"/><path d="M29 38h6M32 35v6" stroke="#a9712f"/></svg></div><h3>Pilih Model</h3><p>Jelajahi katalog di bawah, cari nama model atau filter berdasarkan kategori.</p></article>
+      <article class="muncul"><div class="medali" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#241a12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14h24l12 12v24a4 4 0 01-4 4H14a4 4 0 01-4-4V18a4 4 0 014-4z" fill="#fffdf9" transform="translate(2 0)"/><path d="M36 14v12h12" stroke="#a9712f"/><path d="M22 38l6 6 12-13" stroke="#3e6b4f" stroke-width="3"/></svg></div><h3>Tandai Model</h3><p>Tekan tombol tambah ke penawaran pada model yang kamu suka, atur jumlahnya.</p></article>
+      <article class="muncul"><div class="medali" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#241a12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="36" height="44" rx="5" fill="#fffdf9"/><path d="M22 22h20M22 31h20M22 40h12" stroke="#a9712f"/><path d="M42 44l8-8 5 5-8 8h-5v-5z" fill="#e9d9ae"/></svg></div><h3>Isi Formulir</h3><p>Nama, nomor WhatsApp, kota, dan jenis pembeli. Tulis juga bila mau tempel logo atau request model.</p></article>
+      <article class="muncul"><div class="medali" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#241a12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h40a4 4 0 014 4v24a4 4 0 01-4 4H26l-12 10V16a4 4 0 014-4z" fill="#fffdf9"/><circle cx="22" cy="28" r="2.6" fill="#3e6b4f" stroke="none"/><circle cx="32" cy="28" r="2.6" fill="#a9712f" stroke="none"/><circle cx="42" cy="28" r="2.6" fill="#241a12" stroke="none"/></svg></div><h3>Admin Konfirmasi</h3><p>Admin membalas harga grosir, ketersediaan stok, dan rincian paket pada jam layanan.</p></article>
+      <article class="muncul"><div class="medali" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#241a12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20l24-9 24 9v24l-24 9-24-9V20z" fill="#fffdf9"/><path d="M8 20l24 9 24-9M32 29v24" stroke="#a9712f"/><path d="M20 15l24 9" stroke="#e9d9ae"/></svg></div><h3>Bayar dan Kirim</h3><p>Setelah cocok, bayar sesuai arahan admin. Barang dikirim ke seluruh Indonesia dan luar negeri.</p></article>
     </div>
   </div>
 </section>
