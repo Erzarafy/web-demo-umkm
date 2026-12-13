@@ -554,6 +554,16 @@ footer{background:#0a2e2b;color:rgba(255,255,255,.82);padding:56px 0 120px}
 @keyframes routeMarch{to{stroke-dashoffset:-24}}
 @media (prefers-reduced-motion: reduce){.route-map path{animation:none}}
 </style>
+
+<style>
+/* porto geser hp 2026-12-13 */
+@media(max-width:859px){
+  .porto-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+    gap:14px;padding:4px 20px 14px;margin:0 -20px;scrollbar-width:none}
+  .porto-cards::-webkit-scrollbar{display:none}
+  .porto-card{flex:0 0 82%;scroll-snap-align:start}
+}
+</style>
 </head>
 <body>
 <div class="intro" id="introSilalahi" role="presentation" aria-hidden="true">
