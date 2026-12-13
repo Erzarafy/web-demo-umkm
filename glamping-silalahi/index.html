@@ -566,14 +566,24 @@ html,body{overflow-x:clip;max-width:100%}
 <style>
 /* slider rapi hp 2026-12-13 */
 @media(max-width:859px){
-  .porto-cards,.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+  .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
     gap:14px;padding:6px 11% 16px;margin:0 -20px;scrollbar-width:none;
     -webkit-overflow-scrolling:touch}
-  .porto-cards::-webkit-scrollbar,.steps::-webkit-scrollbar{display:none}
-  .porto-card,.step{flex:0 0 100%;scroll-snap-align:center}
+  .steps::-webkit-scrollbar{display:none}
+  .step{flex:0 0 100%;scroll-snap-align:center}
   .slider-dots{display:flex;justify-content:center;gap:7px;margin-top:2px}
   .slider-dots span{width:7px;height:7px;border-radius:99px;background:#cbbfa5;transition:.3s}
   .slider-dots span.on{width:22px;background:var(--gold)}
+}
+</style>
+
+<style>
+/* porto berjejer hp 2026-12-13 */
+@media(max-width:859px){
+  .porto-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .porto-card{padding:14px}
+  .porto-card b{font-size:14.5px}
+  .porto-card p{font-size:12.5px}
 }
 </style>
 </head>
@@ -988,7 +998,7 @@ html,body{overflow-x:clip;max-width:100%}
 /* titik slider hp 2026-12-13 */
 (function(){
   if(window.innerWidth>859)return;
-  document.querySelectorAll(".porto-cards,.steps").forEach(function(track){
+  document.querySelectorAll(".steps").forEach(function(track){
     var cards=track.children,dots=document.createElement("div");
     dots.className="slider-dots";
     for(var i=0;i<cards.length;i++)dots.appendChild(document.createElement("span"));
