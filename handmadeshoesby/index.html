@@ -383,6 +383,23 @@ footer.site .f-grid{display:flex;justify-content:space-between;gap:24px;flex-wra
   .arch{min-height:296px}
   .lingkaran{width:80px;height:80px}
 }
+
+/* langkah-lingkaran-mobile: lima langkah jadi lingkaran sebaris, tanpa geser */
+@media(max-width:900px){
+  .langkah{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;overflow:visible;padding:4px 0 2px;margin:26px 0 0;scroll-snap-type:none}
+  .langkah article{flex:none;background:transparent;border:none;border-radius:0;padding:0;box-shadow:none}
+  .langkah .medali{width:58px;height:58px;margin:0 auto 8px}
+  .langkah .medali svg{width:34px;height:34px}
+  .langkah h3{font-size:.66rem;line-height:1.3;margin:0;font-family:"Plus Jakarta Sans",sans-serif;font-weight:700}
+  .langkah p{display:none}
+  .langkah .rute{display:block;top:0;left:8%;right:8%;width:84%;height:58px}
+}
+@media(max-width:400px){
+  .langkah .medali{width:52px;height:52px}
+  .langkah .medali svg{width:30px;height:30px}
+  .langkah .rute{height:52px}
+  .langkah h3{font-size:.6rem}
+}
 </style>
 </head>
 <body>
