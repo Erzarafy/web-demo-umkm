@@ -555,29 +555,26 @@ footer{background:#0a2e2b;color:rgba(255,255,255,.82);padding:56px 0 120px}
 @media (prefers-reduced-motion: reduce){.route-map path{animation:none}}
 </style>
 
-<style>
-/* porto geser hp 2026-12-13 */
-@media(max-width:859px){
-  .porto-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
-    gap:14px;padding:4px 20px 14px;margin:0 -20px;scrollbar-width:none}
-  .porto-cards::-webkit-scrollbar{display:none}
-  .porto-card{flex:0 0 82%;scroll-snap-align:start}
-}
-</style>
 
-<style>
-/* langkah geser hp 2026-12-13 */
-@media(max-width:859px){
-  .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
-    gap:14px;padding:4px 20px 14px;margin:0 -20px;scrollbar-width:none}
-  .steps::-webkit-scrollbar{display:none}
-  .step{flex:0 0 82%;scroll-snap-align:start}
-}
-</style>
 
 <style>
 /* anti zoom out 2026-12-13 */
 html,body{overflow-x:clip;max-width:100%}
+</style>
+
+<style>
+/* porto dan langkah berjejer hp 2026-12-13 */
+@media(max-width:859px){
+  .porto-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .porto-card{padding:14px}
+  .porto-card b{font-size:14.5px}
+  .porto-card p{font-size:12.5px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .step{padding:16px 10px}
+  .step h3{font-size:15px}
+  .step p{font-size:12px;line-height:1.55}
+  .step .step-illus,.step svg{transform:scale(.72)}
+}
 </style>
 </head>
 <body>
