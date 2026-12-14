@@ -417,6 +417,40 @@ footer.site .f-grid{display:flex;justify-content:space-between;gap:24px;flex-wra
   .langkah .rute{height:52px}
   .langkah h3{font-size:.6rem}
 }
+
+/* perbaikan-ui-kompetitor */
+.detail-cek{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+.detail-cek li{font-size:.86rem;color:var(--tinta2);padding-left:24px;position:relative}
+.detail-cek li:before{content:"\2713";position:absolute;left:0;color:var(--hijau);font-weight:800}
+.detail-terkait{margin-top:18px}
+.detail-terkait h3{font-size:1rem;margin-bottom:10px}
+.terkait-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.terkait-grid button{background:var(--putih);border:1px solid var(--garis);border-radius:12px;padding:8px;cursor:pointer;text-align:left;font:inherit}
+.terkait-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.terkait-grid span{display:block;font-size:.74rem;font-weight:600;margin-top:7px;line-height:1.35}
+.terkait-grid b{font-size:.74rem;color:var(--karamel)}
+.kalkulator{margin-top:22px;background:var(--putih);border:1px solid var(--garis);border-radius:var(--radius);padding:26px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;box-shadow:var(--bayang)}
+.kalkulator h3{font-size:1.3rem;margin-bottom:8px}
+.kalkulator p{color:var(--tinta2);font-size:.92rem}
+.kalkulator-kontrol label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600;margin-bottom:10px}
+.kalkulator-kontrol input[type=range]{width:100%;accent-color:var(--karamel)}
+.kalkulator-hasil{margin:12px 0 16px;font-size:1rem}
+.kalkulator-hasil b{font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;color:var(--karamel)}
+.percaya-angka{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0 20px}
+.percaya-angka div{background:var(--putih);border:1px solid var(--garis);border-radius:14px;padding:16px 14px}
+.percaya-angka b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.4rem;color:var(--karamel)}
+.percaya-angka span{font-size:.78rem;color:var(--tinta2);line-height:1.45;display:block;margin-top:3px}
+.custom .ikon svg{width:34px;height:34px}
+@media(max-width:900px){.kalkulator{grid-template-columns:1fr}.percaya-angka{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+  .terkait-grid{grid-template-columns:repeat(2,1fr)}
+  .kalkulator{padding:18px;gap:16px}
+  .kalkulator h3{font-size:1.12rem}
+  .percaya-angka{gap:10px}
+  .percaya-angka div{padding:12px}
+  .percaya-angka b{font-size:1.12rem}
+  .percaya-angka span{font-size:.7rem}
+}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Store", "name": "Handmadeshoesby", "description": "Handmadeshoesby, grosir tas dan sepatu wanita di Jetis, Mojokerto. Paket usaha mulai Rp1.000.000, mix produk, tempel logo sendiri. Admin 0895-3473-37316.", "url": "https://webgampang.com/handmadeshoesby/", "image": "https://down-id.img.susercontent.com/file/id-11134207-7ras8-m299o0rh2tsz6e", "telephone": "+62-895-3473-37316", "priceRange": "Rp5.000 - Rp165.000", "address": {"@type": "PostalAddress", "streetAddress": "Dsn. Jetis RT.5/RW.2, Desa Jetis", "addressLocality": "Jetis, Kab. Mojokerto", "addressRegion": "Jawa Timur", "postalCode": "61352", "addressCountry": "ID"}, "geo": {"@type": "GeoCoordinates", "latitude": -7.4722, "longitude": 112.434}, "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "08:00", "closes": "20:00"}, "sameAs": ["https://www.instagram.com/handmadeshoesby/", "https://www.instagram.com/handmadeshoesby.catalog/", "https://shopee.co.id/handmadeshoesby.office"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Berapa minimum order grosir?", "acceptedAnswer": {"@type": "Answer", "text": "Minimum order grosir Rp1.000.000. Jumlah produk yang didapat menyesuaikan model yang kamu pilih, karena harga tiap model berbeda."}}, {"@type": "Question", "name": "Apakah boleh mix produk tas dan sepatu?", "acceptedAnswer": {"@type": "Answer", "text": "Boleh. Tas dan sepatu bisa dicampur dalam satu paket atau satu order, termasuk mix model, warna, dan ukuran."}}, {"@type": "Question", "name": "Apakah bisa tempel logo sendiri?", "acceptedAnswer": {"@type": "Answer", "text": "Bisa, white label. Kirim file logo kamu lewat WhatsApp ke admin. Syarat dan biaya custom, bila ada, dikonfirmasi admin sebelum produksi."}}, {"@type": "Question", "name": "Apakah bisa request model dari foto atau sketsa?", "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Kirim foto referensi atau sketsa model yang kamu mau ke admin, lalu admin memberi tahu apakah model itu bisa dibuat."}}, {"@type": "Question", "name": "Berapa harga grosir per model?", "acceptedAnswer": {"@type": "Answer", "text": "Harga produk mulai Rp5.000. Harga grosir tiap model dikonfirmasi admin lewat WhatsApp, karena harga grosir mengikuti jumlah pembelian. Diskon grosir sampai Rp15.000 per pcs."}}, {"@type": "Question", "name": "Apakah bisa beli ecer?", "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Pembelian ecer juga dilayani, dan di marketplace tersedia pembayaran cicil dan COD."}}, {"@type": "Question", "name": "Bagaimana pembayaran dan pengiriman?", "acceptedAnswer": {"@type": "Answer", "text": "Pengiriman ke seluruh Indonesia dan luar negeri, ekspedisi bisa menyesuaikan permintaan. Cara bayar dan rincian ongkir dikonfirmasi admin saat pemesanan."}}, {"@type": "Question", "name": "Bagaimana membedakan akun resmi dan akun penipu?", "acceptedAnswer": {"@type": "Answer", "text": "Hanya hubungi admin lewat Instagram resmi @handmadeshoesby dan katalog @handmadeshoesby.catalog. Nomor WhatsApp admin resmi hanya 0895-3473-37316, 0878-8505-5163, dan 0878-5452-0030. Jangan transfer ke nomor lain yang mengaku Handmadeshoesby."}}]}]</script>
 </head>
@@ -531,6 +565,13 @@ footer.site .f-grid{display:flex;justify-content:space-between;gap:24px;flex-wra
         <option value="harga-naik">Harga eceran: termurah</option>
         <option value="harga-turun">Harga eceran: termahal</option>
       </select>
+      <select class="pilih" id="pilihHarga" aria-label="Filter rentang harga eceran">
+        <option value="semua">Harga eceran: semua</option>
+        <option value="0-50000">Di bawah Rp50.000</option>
+        <option value="50000-75000">Rp50.000 sampai Rp75.000</option>
+        <option value="75000-100000">Rp75.000 sampai Rp100.000</option>
+        <option value="100000-999999999">Di atas Rp100.000</option>
+      </select>
     </div>
     <div class="chip-row" id="chipRow">
       <button class="chip on" type="button" data-kat="Semua">Semua</button>
@@ -599,6 +640,18 @@ footer.site .f-grid{display:flex;justify-content:space-between;gap:24px;flex-wra
       </article>
     </div>
     <p class="paket-catatan">Isi dan jumlah produk tiap paket menyesuaikan model yang kamu pilih. Admin akan menghitung rincian lengkap, termasuk harga grosir dan diskon, sebelum kamu membayar.</p>
+    <div class="kalkulator muncul">
+      <div>
+        <h3>Perkiraan Isi Paket dari Modalmu</h3>
+        <p>Geser modalnya. Perkiraan jumlah pcs dihitung dari rata-rata harga eceran katalog, jadi dengan harga grosir dan diskon sampai Rp15.000 per pcs, isinya bisa lebih banyak. Angka pastinya dihitung admin setelah kamu memilih model.</p>
+      </div>
+      <div class="kalkulator-kontrol">
+        <label for="modalRange">Modal <b id="modalNilai">Rp1.000.000</b></label>
+        <input type="range" id="modalRange" min="1000000" max="10000000" step="500000" value="1000000">
+        <p class="kalkulator-hasil">Perkiraan isi sekitar <b id="modalPcs">-</b> pcs</p>
+        <a class="btn btn-wa" id="modalWa" target="_blank" rel="noopener" href="https://wa.me/62895347337316?text=Halo%20Handmadeshoesby%2C%20saya%20mau%20ambil%20paket%20usaha%20modal%20Rp1.000.000.">Tanya Paket Ini di WhatsApp</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -608,10 +661,10 @@ footer.site .f-grid{display:flex;justify-content:space-between;gap:24px;flex-wra
     <h2>Jualan Tas dan Sepatu dengan Namamu Sendiri</h2>
     <p class="sub">Empat hal yang bisa kamu atur sebelum pesan. Semua dibicarakan dulu dengan admin supaya hasilnya sesuai harapan.</p>
     <div class="custom-grid">
-      <article class="custom muncul"><div class="ikon">🏷️</div><h3>Tempel Logo Sendiri</h3><p>White label. Logo brand kamu ditempel di tas dan sepatu, jadi pembeli mengenal brand kamu, bukan brand orang lain.</p></article>
-      <article class="custom muncul"><div class="ikon">✏️</div><h3>Request Model</h3><p>Punya referensi model dari foto atau sketsa? Kirim ke admin, lalu admin memberi tahu apakah model itu bisa dibuat dan berapa perkiraannya.</p></article>
-      <article class="custom muncul"><div class="ikon">🧺</div><h3>Mix Produk Bebas</h3><p>Tas dan sepatu boleh dicampur dalam satu paket atau satu order. Atur sendiri komposisinya sesuai selera pembelimu.</p></article>
-      <article class="custom muncul"><div class="ikon">🚚</div><h3>Request Ekspedisi</h3><p>Pengiriman ke seluruh Indonesia dan luar negeri. Ekspedisi bisa menyesuaikan permintaanmu, tanyakan dulu ke admin.</p></article>
+      <article class="custom muncul"><div class="ikon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#241a12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h22l18 18-22 22L12 34z" fill="#fffdf9"/><circle cx="22" cy="22" r="4" stroke="#a9712f"/></svg></div><h3>Tempel Logo Sendiri</h3><p>White label. Logo brand kamu ditempel di tas dan sepatu, jadi pembeli mengenal brand kamu, bukan brand orang lain.</p></article>
+      <article class="custom muncul"><div class="ikon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#241a12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 50l4-14L44 10l10 10-26 26z" fill="#fffdf9"/><path d="M38 16l10 10" stroke="#a9712f"/></svg></div><h3>Request Model</h3><p>Punya referensi model dari foto atau sketsa? Kirim ke admin, lalu admin memberi tahu apakah model itu bisa dibuat dan berapa perkiraannya.</p></article>
+      <article class="custom muncul"><div class="ikon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#241a12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 26h44l-5 26a4 4 0 01-4 3H19a4 4 0 01-4-3z" fill="#fffdf9"/><path d="M22 26l10-14 10 14" stroke="#a9712f"/><path d="M24 36v10M32 36v10M40 36v10"/></svg></div><h3>Mix Produk Bebas</h3><p>Tas dan sepatu boleh dicampur dalam satu paket atau satu order. Atur sendiri komposisinya sesuai selera pembelimu.</p></article>
+      <article class="custom muncul"><div class="ikon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#241a12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16h32v28H6z" fill="#fffdf9"/><path d="M38 26h10l8 9v9H38" fill="#e9d9ae"/><circle cx="17" cy="48" r="5"/><circle cx="46" cy="48" r="5"/></svg></div><h3>Request Ekspedisi</h3><p>Pengiriman ke seluruh Indonesia dan luar negeri. Ekspedisi bisa menyesuaikan permintaanmu, tanyakan dulu ke admin.</p></article>
     </div>
     <div class="custom-catatan"><b>Yang perlu disiapkan untuk custom:</b> kirim file logo dan contoh model yang kamu mau lewat WhatsApp. Syarat, biaya tambahan bila ada, dan waktu pengerjaan dikonfirmasi admin sebelum produksi dimulai.</div>
   </div>
@@ -622,6 +675,12 @@ footer.site .f-grid{display:flex;justify-content:space-between;gap:24px;flex-wra
     <p class="kicker">Kenapa Handmadeshoesby</p>
     <h2>Supplier Grosir Tas dan Sepatu di Mojokerto</h2>
     <p class="sub">Kami supplier tangan pertama. Kamu bisa datang langsung ke gudang, atau cukup chat admin pada jam layanan.</p>
+    <div class="percaya-angka muncul">
+      <div><b>854 ribu</b><span>Pengikut Instagram resmi @handmadeshoesby</span></div>
+      <div><b>4,8</b><span>Rating Handmadeshoesby Official Store di Shopee</span></div>
+      <div><b>53 produk</b><span>Seluruh katalog toko resmi tampil di website ini</span></div>
+      <div><b>3 admin</b><span>Fast respon setiap hari 08.00 sampai 20.00 WIB</span></div>
+    </div>
     <div class="percaya-grid">
       <article class="percaya muncul"><h3>Alamat Gudang Jelas</h3><p>Dsn. Jetis, RT.5/RW.2, Desa Jetis, Jetis, Kab. Mojokerto 61352, Jawa Timur. Gudang buka 08.00-20.00 WIB.</p></article>
       <article class="percaya muncul"><h3>3 Admin Siap Membantu</h3><p>Fast respon setiap hari 08.00-20.00 WIB. Tiga nomor admin resmi: 0895-3473-37316, 0878-8505-5163, 0878-5452-0030.</p></article>
@@ -746,6 +805,12 @@ footer.site .f-grid{display:flex;justify-content:space-between;gap:24px;flex-wra
         <button type="button" id="qtyTambah" aria-label="Tambah jumlah">+</button>
         <span>pcs untuk penawaran</span>
       </div>
+      <ul class="detail-cek">
+        <li>Boleh mix dengan tas dan sepatu lain</li>
+        <li>Bisa tempel logo brand kamu sendiri</li>
+        <li>Restok setiap hari, kirim seluruh Indonesia dan luar negeri</li>
+      </ul>
+      <div class="detail-terkait" id="detailTerkait"></div>
       <div class="aksi-detail">
         <button class="btn btn-karamel" type="button" id="detailTandai">Tambah ke Penawaran</button>
         <a class="btn btn-wa" id="detailWa" target="_blank" rel="noopener" href="#">Tanya Model Ini di WhatsApp</a>
@@ -817,6 +882,7 @@ var katAktif = "Semua";
 var cariAktif = "";
 var urutAktif = "pilihan";
 var tampilSemua = false;
+var hargaAktif = "semua";
 var BATAS_TAMPIL = 12;
 var rfq = {};
 var grid = document.getElementById("gridProduk");
@@ -833,7 +899,12 @@ function renderKatalog(){
     var okKat = katAktif === "Semua" || p.kat === katAktif;
     var hay = (p.nama + " " + p.kat + " " + p.ket).toLowerCase();
     var okCari = !cariAktif || hay.indexOf(cariAktif.toLowerCase()) !== -1;
-    return okKat && okCari;
+    var okHarga = true;
+    if(hargaAktif !== "semua"){
+      var batas = hargaAktif.split("-");
+      okHarga = p.harga >= parseInt(batas[0], 10) && p.harga < parseInt(batas[1], 10);
+    }
+    return okKat && okCari && okHarga;
   });
   if(urutAktif === "nama-az"){ hasil.sort(function(a,b){ return a.nama.localeCompare(b.nama); }); }
   if(urutAktif === "nama-za"){ hasil.sort(function(a,b){ return b.nama.localeCompare(a.nama); }); }
@@ -927,6 +998,15 @@ function bukaDetail(id){
   document.getElementById("detailKet").textContent = p.ket + ". Model ini bisa dicampur dengan tas dan sepatu lain dalam satu paket usaha, dan bisa ditempel logo brand kamu sendiri.";
   document.getElementById("qtyInput").value = rfq[p.id] || 10;
   document.getElementById("detailTandai").textContent = rfq[p.id] ? "Perbarui Jumlah di Penawaran" : "Tambah ke Penawaran";
+  var terkait = PRODUK.filter(function(x){ return x.kat === p.kat && x.id !== p.id && !x.habis; }).slice(0, 4);
+  document.getElementById("detailTerkait").innerHTML = terkait.length
+    ? "<h3>Model lain di kategori " + p.kat + "</h3><div class=\"terkait-grid\">" + terkait.map(function(x){
+        return "<button type=\"button\" data-terkait=\"" + x.id + "\"><img src=\"" + x.foto + "\" alt=\"" + x.nama + "\"><span>" + x.nama + "</span><b>" + formatRupiah(x.harga) + "</b></button>";
+      }).join("") + "</div>"
+    : "";
+  document.querySelectorAll("[data-terkait]").forEach(function(b){
+    b.addEventListener("click", function(){ bukaDetail(b.getAttribute("data-terkait")); });
+  });
   document.getElementById("detailWa").href = waLink("Halo Handmadeshoesby, saya mau tanya model " + p.nama + ". Apakah masih tersedia dan berapa harga grosirnya?");
   var panelDetail = document.getElementById("detailPanel");
   panelDetail.classList.add("buka");
@@ -1003,6 +1083,16 @@ function bangunPesan(){
       if(p){ baris.push("- " + p.nama + " (" + p.kat + ") x " + rfq[id] + " pcs"); }
     });
   }
+  if(ids.length){
+    var totalPcs = 0, totalEceran = 0;
+    ids.forEach(function(id){
+      var p = null;
+      PRODUK.forEach(function(x){ if(x.id === id){ p = x; } });
+      if(p){ totalPcs += rfq[id]; totalEceran += p.harga * rfq[id]; }
+    });
+    baris.push("");
+    baris.push("Total: " + totalPcs + " pcs, perkiraan nilai eceran " + formatRupiah(totalEceran) + " sebelum diskon grosir.");
+  }
   if(catatan){ baris.push(""); baris.push("Catatan: " + catatan); }
   baris.push("");
   baris.push("Mohon info harga grosir dan ketersediaan. Terima kasih.");
@@ -1048,6 +1138,25 @@ document.getElementById("btnCari").addEventListener("click", function(){
 });
 document.getElementById("pilihUrut").addEventListener("change", function(e){
   urutAktif = e.target.value;
+  renderKatalog();
+});
+(function(){
+  var range = document.getElementById("modalRange");
+  if(!range){ return; }
+  var tersedia = PRODUK.filter(function(x){ return !x.habis; });
+  var rata = tersedia.reduce(function(a, x){ return a + x.harga; }, 0) / tersedia.length;
+  function perbarui(){
+    var modal = parseInt(range.value, 10);
+    document.getElementById("modalNilai").textContent = formatRupiah(modal);
+    document.getElementById("modalPcs").textContent = Math.floor(modal / rata);
+    document.getElementById("modalWa").href = waLink("Halo Handmadeshoesby, saya mau ambil paket usaha modal " + formatRupiah(modal) + ". Mohon info isi paket dan model yang tersedia.");
+  }
+  range.addEventListener("input", perbarui);
+  perbarui();
+})();
+document.getElementById("pilihHarga").addEventListener("change", function(e){
+  hargaAktif = e.target.value;
+  tampilSemua = false;
   renderKatalog();
 });
 document.getElementById("btnSelengkapnya").addEventListener("click", function(){
