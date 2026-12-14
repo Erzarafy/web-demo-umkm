@@ -462,6 +462,15 @@ footer.site .f-grid{display:flex;justify-content:space-between;gap:24px;flex-wra
 a.chip{text-decoration:none;display:inline-flex;align-items:center}
 
 /* halaman-paket */
+
+/* kartu-melayang-silalahi */
+.melayang-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:860px;margin:26px auto 0;text-align:left}
+.melayang{background:var(--putih);border:1px solid var(--garis);border-radius:18px;padding:20px 22px;box-shadow:0 10px 28px rgba(36,26,18,.08);text-decoration:none;display:block;transition:transform .25s ease,box-shadow .25s ease}
+.melayang:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(36,26,18,.14)}
+.melayang b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.25rem;color:var(--tinta)}
+.melayang span{display:block;color:var(--tinta2);font-size:.88rem;margin-top:3px}
+.melayang i{display:block;font-style:normal;font-weight:700;font-size:.82rem;color:var(--karamel);margin-top:12px}
+@media(max-width:640px){.melayang-grid{grid-template-columns:repeat(2,1fr);gap:10px}.melayang-grid.tiga{grid-template-columns:1fr}.melayang{padding:14px 16px}.melayang b{font-size:1.02rem}.melayang span{font-size:.78rem}.melayang i{margin-top:8px;font-size:.76rem}}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Store", "name": "Handmadeshoesby", "description": "Handmadeshoesby, grosir tas dan sepatu wanita di Jetis, Mojokerto. Paket usaha mulai Rp1.000.000, mix produk, tempel logo sendiri. Admin 0895-3473-37316.", "url": "https://webgampang.com/handmadeshoesby/", "image": "https://down-id.img.susercontent.com/file/id-11134207-7ras8-m299o0rh2tsz6e", "telephone": "+62-895-3473-37316", "priceRange": "Rp5.000 - Rp165.000", "address": {"@type": "PostalAddress", "streetAddress": "Dsn. Jetis RT.5/RW.2, Desa Jetis", "addressLocality": "Jetis, Kab. Mojokerto", "addressRegion": "Jawa Timur", "postalCode": "61352", "addressCountry": "ID"}, "geo": {"@type": "GeoCoordinates", "latitude": -7.4722, "longitude": 112.434}, "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "08:00", "closes": "20:00"}, "sameAs": ["https://www.instagram.com/handmadeshoesby/", "https://www.instagram.com/handmadeshoesby.catalog/", "https://shopee.co.id/handmadeshoesby.office"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Berapa minimum order grosir?", "acceptedAnswer": {"@type": "Answer", "text": "Minimum order grosir Rp1.000.000. Jumlah produk yang didapat menyesuaikan model yang kamu pilih, karena harga tiap model berbeda."}}, {"@type": "Question", "name": "Apakah boleh mix produk tas dan sepatu?", "acceptedAnswer": {"@type": "Answer", "text": "Boleh. Tas dan sepatu bisa dicampur dalam satu paket atau satu order, termasuk mix model, warna, dan ukuran."}}, {"@type": "Question", "name": "Apakah bisa tempel logo sendiri?", "acceptedAnswer": {"@type": "Answer", "text": "Bisa, white label. Kirim file logo kamu lewat WhatsApp ke admin. Syarat dan biaya custom, bila ada, dikonfirmasi admin sebelum produksi."}}, {"@type": "Question", "name": "Apakah bisa request model dari foto atau sketsa?", "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Kirim foto referensi atau sketsa model yang kamu mau ke admin, lalu admin memberi tahu apakah model itu bisa dibuat."}}, {"@type": "Question", "name": "Berapa harga grosir per model?", "acceptedAnswer": {"@type": "Answer", "text": "Harga produk mulai Rp5.000. Harga grosir tiap model dikonfirmasi admin lewat WhatsApp, karena harga grosir mengikuti jumlah pembelian. Diskon grosir sampai Rp15.000 per pcs."}}, {"@type": "Question", "name": "Apakah bisa beli ecer?", "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Pembelian ecer juga dilayani, dan di marketplace tersedia pembayaran cicil dan COD."}}, {"@type": "Question", "name": "Bagaimana pembayaran dan pengiriman?", "acceptedAnswer": {"@type": "Answer", "text": "Pengiriman ke seluruh Indonesia dan luar negeri, ekspedisi bisa menyesuaikan permintaan. Cara bayar dan rincian ongkir dikonfirmasi admin saat pemesanan."}}, {"@type": "Question", "name": "Bagaimana membedakan akun resmi dan akun penipu?", "acceptedAnswer": {"@type": "Answer", "text": "Hanya hubungi admin lewat Instagram resmi @handmadeshoesby dan katalog @handmadeshoesby.catalog. Nomor WhatsApp admin resmi hanya 0895-3473-37316, 0878-8505-5163, dan 0878-5452-0030. Jangan transfer ke nomor lain yang mengaku Handmadeshoesby."}}]}]</script>
 </head>
@@ -562,13 +571,13 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
     <p class="kicker">Katalog Grosir</p>
     <h2>53 Produk di Halaman Katalog</h2>
     <p class="sub">Seluruh katalog toko resmi Handmadeshoesby kini punya halaman sendiri. Cari model, saring kategori dan rentang harga, lalu tandai model untuk permintaan penawaran.</p>
-    <div class="chip-row" style="justify-content:center">
-      <a class="chip" href="katalog/?kat=Tas">Tas 17</a>
-      <a class="chip" href="katalog/?kat=Flat%20Shoes">Flat Shoes 13</a>
-      <a class="chip" href="katalog/?kat=Heels">Heels 7</a>
-      <a class="chip" href="katalog/?kat=Sandal">Sandal 8</a>
-      <a class="chip" href="katalog/?kat=Dompet">Dompet 5</a>
-      <a class="chip" href="katalog/?kat=Lainnya">Lainnya 3</a>
+    <div class="melayang-grid">
+      <a class="melayang" href="katalog/?kat=Tas"><b>Tas</b><span>17 produk</span><i>Lihat katalog &rarr;</i></a>
+      <a class="melayang" href="katalog/?kat=Flat%20Shoes"><b>Flat Shoes</b><span>13 produk</span><i>Lihat katalog &rarr;</i></a>
+      <a class="melayang" href="katalog/?kat=Heels"><b>Heels</b><span>7 produk</span><i>Lihat katalog &rarr;</i></a>
+      <a class="melayang" href="katalog/?kat=Sandal"><b>Sandal</b><span>8 produk</span><i>Lihat katalog &rarr;</i></a>
+      <a class="melayang" href="katalog/?kat=Dompet"><b>Dompet</b><span>5 produk</span><i>Lihat katalog &rarr;</i></a>
+      <a class="melayang" href="katalog/?kat=Lainnya"><b>Lainnya</b><span>3 produk</span><i>Lihat katalog &rarr;</i></a>
     </div>
     <p style="margin-top:22px"><a class="btn btn-karamel" href="katalog/">Buka Halaman Katalog</a></p>
   </div>
@@ -579,10 +588,10 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
     <p class="kicker">Paket Usaha</p>
     <h2>Paket Usaha Tas dan Sepatu Mulai Rp1.000.000</h2>
     <p class="sub">Tiga jalan masuk sesuai kebutuhanmu: Paket Pemula untuk yang baru mulai jualan, Paket Reseller untuk restok rutin, dan Paket Brand Sendiri untuk tempel logo. Semua boleh mix produk tas dan sepatu.</p>
-    <div class="chip-row" style="justify-content:center">
-      <a class="chip" href="paket-usaha/">Paket Pemula Rp1.000.000</a>
-      <a class="chip" href="paket-usaha/">Paket Reseller</a>
-      <a class="chip" href="paket-usaha/">Paket Brand Sendiri</a>
+    <div class="melayang-grid tiga">
+      <a class="melayang" href="paket-usaha/"><b>Paket Pemula</b><span>Mulai Rp1.000.000</span><i>Lihat paket &rarr;</i></a>
+      <a class="melayang" href="paket-usaha/"><b>Paket Reseller</b><span>Restok rutin, mix bebas</span><i>Lihat paket &rarr;</i></a>
+      <a class="melayang" href="paket-usaha/"><b>Paket Brand Sendiri</b><span>Tempel logo sendiri</span><i>Lihat paket &rarr;</i></a>
     </div>
     <p style="margin-top:22px"><a class="btn btn-karamel" href="paket-usaha/">Buka Halaman Paket Usaha</a></p>
   </div>
