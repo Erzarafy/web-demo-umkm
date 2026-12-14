@@ -1068,7 +1068,7 @@ function revealTerlihat(){
 setTimeout(revealTerlihat, 700);
 window.addEventListener("scroll", revealTerlihat, {passive:true});
 
-document.getElementById("chipRow").querySelectorAll(".chip").forEach(function(c){
+document.getElementById("chipRow")?.querySelectorAll(".chip[data-kat]").forEach(function(c){
   var kat = c.getAttribute("data-kat");
   var jml = kat === "Semua" ? PRODUK.length : PRODUK.filter(function(p){ return p.kat === kat; }).length;
   c.innerHTML = kat + '<span class="jml-kat">' + jml + "</span>";
