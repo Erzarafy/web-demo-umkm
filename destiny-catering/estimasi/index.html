@@ -130,9 +130,10 @@ input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
       <div class="grup">
         <span>Pilihan Paket</span>
         <div class="chips" id="chips-paket">
-          <button type="button" class="chip" data-nilai="Standar" data-harga="80000">Standar<small>Prasmanan utama</small></button>
-          <button type="button" class="chip aktif" data-nilai="Premium" data-harga="110000">Premium<small>Prasmanan dan stall</small></button>
-          <button type="button" class="chip" data-nilai="Eksklusif" data-harga="150000">Eksklusif<small>Stall lengkap dan dessert</small></button>
+          <button type="button" class="chip" data-nilai="Anthurium" data-harga="80000">Anthurium<small>Rp80.000 per tamu</small></button>
+          <button type="button" class="chip aktif" data-nilai="Vanda" data-harga="100000">Vanda<small>Rp100.000 per tamu</small></button>
+          <button type="button" class="chip" data-nilai="Caladenia" data-harga="130000">Caladenia<small>Rp130.000 per tamu</small></button>
+          <button type="button" class="chip" data-nilai="Brassica" data-harga="145000">Brassica<small>Rp145.000 per tamu</small></button>
         </div>
       </div>
 
@@ -144,17 +145,17 @@ input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
 
     <aside class="hasil" aria-live="polite">
       <span>Estimasi Biaya</span>
-      <p class="angka" id="hasil-angka">Rp29,7 - 36,3 jt</p>
-      <p class="per-pax" id="hasil-per-pax">sekitar Rp110.000 per tamu</p>
+      <p class="angka" id="hasil-angka">Rp27 - 33 jt</p>
+      <p class="per-pax" id="hasil-per-pax">sekitar Rp100.000 per tamu</p>
       <div class="ringkasan">
         <div><span>Acara</span><b id="r-acara">Pernikahan</b></div>
         <div><span>Tanggal</span><b id="r-tanggal">Belum dipilih</b></div>
         <div><span>Tamu</span><b id="r-tamu">300 orang</b></div>
-        <div><span>Paket</span><b id="r-paket">Premium</b></div>
+        <div><span>Paket</span><b id="r-paket">Vanda</b></div>
         <div><span>Dekorasi</span><b id="r-dekorasi">Tidak</b></div>
       </div>
       <a class="btn" id="btn-wa" href="#" target="_blank" rel="noopener">Kirim Ringkasan via WhatsApp <span aria-hidden="true">&rarr;</span></a>
-      <p class="catatan">Estimasi contoh untuk gambaran awal. Harga final menyesuaikan pilihan menu, lokasi, dan kebutuhan acara, dan akan kami sampaikan setelah konsultasi.</p>
+      <p class="catatan">Harga paket mengikuti info publik Destiny Catering. Harga final menyesuaikan pilihan menu, lokasi, dan kebutuhan acara, dan akan kami sampaikan setelah konsultasi.</p>
     </aside>
   </div>
 
@@ -168,7 +169,7 @@ input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
 
 <script>
 (function(){
-  var acara = 'Pernikahan', paket = 'Premium', hargaPax = 110000;
+  var acara = 'Pernikahan', paket = 'Vanda', hargaPax = 100000;
   var elTanggal = document.getElementById('tanggal');
   var elTamu = document.getElementById('tamu');
   var elDekorasi = document.getElementById('dekorasi');
