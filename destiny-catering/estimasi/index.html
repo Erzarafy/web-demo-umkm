@@ -95,6 +95,11 @@ input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
 @media (max-width:640px){.watermark{max-width:230px;font-size:.8rem;padding:10px 13px}.watermark b{font-size:.88rem}}
 @media (max-width:860px){.kartu{grid-template-columns:1fr}.hasil{position:static}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* transisi logo terbang */
+.transisi-latar{position:fixed;inset:0;background:#4A0A13;z-index:200;opacity:0;pointer-events:none;transition:opacity .55s ease}
+.transisi-logo{position:fixed;z-index:201;pointer-events:none;transition:all .65s cubic-bezier(.22,1,.36,1)}
+.transisi-garis{position:fixed;z-index:201;height:1px;background:#C9A227;pointer-events:none;transform:translateX(-50%);transition:all .65s cubic-bezier(.22,1,.36,1)}
 </style>
 </head>
 <body>
@@ -297,6 +302,63 @@ input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
   elTamu.addEventListener('input', hitung);
   tampilDetail();
   hitung();
+})();
+</script>
+
+<script>
+(function(){
+  var kurangGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var masuk = false;
+  try { masuk = sessionStorage.getItem('destiny-transisi') === 'masuk'; sessionStorage.removeItem('destiny-transisi'); } catch(e) {}
+  if (masuk && !kurangGerak) {
+    var logo = document.querySelector('header .logo img');
+    var latar = document.createElement('div'); latar.className = 'transisi-latar'; latar.style.opacity = '1';
+    var terbang = document.createElement('img'); terbang.src = logo.src; terbang.className = 'transisi-logo';
+    var w = Math.min(340, window.innerWidth * 0.72);
+    var rasio = logo.naturalHeight / logo.naturalWidth || 0.19;
+    terbang.style.width = w + 'px'; terbang.style.height = (w * rasio) + 'px';
+    terbang.style.left = ((window.innerWidth - w)/2) + 'px';
+    terbang.style.top = (window.innerHeight/2 - (w * rasio)/2 - 14) + 'px';
+    var garis = document.createElement('div'); garis.className = 'transisi-garis';
+    garis.style.left = '50%'; garis.style.width = Math.min(220, window.innerWidth * 0.5) + 'px';
+    garis.style.top = (window.innerHeight/2 + 52) + 'px';
+    document.body.appendChild(latar); document.body.appendChild(terbang); document.body.appendChild(garis);
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        var r = logo.getBoundingClientRect();
+        latar.style.opacity = '0';
+        terbang.style.left = r.left + 'px'; terbang.style.top = r.top + 'px';
+        terbang.style.width = r.width + 'px'; terbang.style.height = r.height + 'px';
+        garis.style.width = '0px'; garis.style.opacity = '0';
+        setTimeout(function(){ latar.remove(); terbang.remove(); garis.remove(); }, 750);
+      });
+    });
+  }
+  document.querySelectorAll('a[href="../"]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      if (kurangGerak || ev.metaKey || ev.ctrlKey) return;
+      ev.preventDefault();
+      var logo = document.querySelector('header .logo img');
+      var r = logo.getBoundingClientRect();
+      var latar = document.createElement('div'); latar.className = 'transisi-latar';
+      var terbang = document.createElement('img'); terbang.src = logo.src; terbang.className = 'transisi-logo';
+      terbang.style.left = r.left + 'px'; terbang.style.top = r.top + 'px';
+      terbang.style.width = r.width + 'px'; terbang.style.height = r.height + 'px';
+      var garis = document.createElement('div'); garis.className = 'transisi-garis';
+      garis.style.left = '50%'; garis.style.width = '0px';
+      garis.style.top = (window.innerHeight/2 + 52) + 'px';
+      document.body.appendChild(latar); document.body.appendChild(terbang); document.body.appendChild(garis);
+      requestAnimationFrame(function(){
+        latar.style.opacity = '1';
+        var w = Math.min(340, window.innerWidth * 0.72);
+        terbang.style.width = w + 'px'; terbang.style.height = (w * r.height / r.width) + 'px';
+        terbang.style.left = ((window.innerWidth - w)/2) + 'px';
+        terbang.style.top = (window.innerHeight/2 - (w * r.height / r.width)/2 - 14) + 'px';
+        garis.style.width = Math.min(220, window.innerWidth * 0.5) + 'px';
+      });
+      setTimeout(function(){ window.location.href = '../'; }, 720);
+    });
+  });
 })();
 </script>
 </body>

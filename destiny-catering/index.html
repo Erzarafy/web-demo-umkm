@@ -265,6 +265,11 @@ footer a{color:var(--emas-terang);text-decoration:none}
 .klien-kartu p{color:var(--tinta-lembut);font-size:.95rem}
 @media (max-width:980px){.klien-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.klien-grid{grid-template-columns:1fr}.klien-kartu .nama{min-height:0}}
+
+/* transisi logo terbang */
+.transisi-latar{position:fixed;inset:0;background:#4A0A13;z-index:200;opacity:0;pointer-events:none;transition:opacity .55s ease}
+.transisi-logo{position:fixed;z-index:201;pointer-events:none;transition:all .65s cubic-bezier(.22,1,.36,1)}
+.transisi-garis{position:fixed;z-index:201;height:1px;background:#C9A227;pointer-events:none;transform:translateX(-50%);transition:all .65s cubic-bezier(.22,1,.36,1)}
 </style>
 </head>
 <body>
@@ -731,6 +736,38 @@ var k="1.1.14";function w(r,t,e){return Math.max(r,Math.min(t,e))}function _(r,t
   });
 
   window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+
+<script>
+(function(){
+  var kurangGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('a[href="estimasi/"]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      if (kurangGerak || ev.metaKey || ev.ctrlKey) return;
+      ev.preventDefault();
+      var logo = document.querySelector('header .logo img');
+      var r = logo.getBoundingClientRect();
+      var latar = document.createElement('div'); latar.className = 'transisi-latar';
+      var terbang = document.createElement('img'); terbang.src = logo.src; terbang.className = 'transisi-logo';
+      terbang.style.left = r.left + 'px'; terbang.style.top = r.top + 'px';
+      terbang.style.width = r.width + 'px'; terbang.style.height = r.height + 'px';
+      var garis = document.createElement('div'); garis.className = 'transisi-garis';
+      garis.style.left = '50%'; garis.style.width = '0px';
+      garis.style.top = (window.innerHeight/2 + 52) + 'px';
+      document.body.appendChild(latar); document.body.appendChild(terbang); document.body.appendChild(garis);
+      requestAnimationFrame(function(){
+        latar.style.opacity = '1';
+        var w = Math.min(340, window.innerWidth * 0.72);
+        terbang.style.width = w + 'px'; terbang.style.height = (w * r.height / r.width) + 'px';
+        terbang.style.left = ((window.innerWidth - w)/2) + 'px';
+        terbang.style.top = (window.innerHeight/2 - (w * r.height / r.width)/2 - 14) + 'px';
+        garis.style.width = Math.min(220, window.innerWidth * 0.5) + 'px';
+      });
+      try { sessionStorage.setItem('destiny-transisi', 'masuk'); } catch(e) {}
+      setTimeout(function(){ window.location.href = 'estimasi/'; }, 720);
+    });
+  });
 })();
 </script>
 </body>
