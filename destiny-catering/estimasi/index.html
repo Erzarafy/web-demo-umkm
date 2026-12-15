@@ -189,15 +189,10 @@ input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
     var kotak = document.getElementById('status-tanggal');
     var teks = document.getElementById('status-teks');
     if (!iso){ kotak.style.display = 'none'; return ''; }
-    var jumlah = 0;
-    for (var i = 0; i < iso.length; i++) jumlah += iso.charCodeAt(i) * (i + 3);
-    var terbatas = jumlah % 4 === 0;
     kotak.style.display = 'flex';
-    kotak.classList.toggle('terbatas', terbatas);
-    teks.textContent = terbatas
-      ? 'Tanggal ini mulai terbatas, sebaiknya segera amankan jadwal Anda.'
-      : 'Tanggal ini masih tersedia untuk dipesan.';
-    return terbatas ? 'mulai terbatas' : 'masih tersedia';
+    kotak.classList.remove('terbatas');
+    teks.textContent = 'Contoh tampilan status tanggal. Ketersediaan tanggal asli akan dikonfirmasi admin Destiny Catering.';
+    return '';
   }
 
   function hitung(){
