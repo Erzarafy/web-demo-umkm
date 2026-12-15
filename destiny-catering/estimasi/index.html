@@ -65,6 +65,13 @@ input[type="date"]{font-family:inherit;font-size:1rem;padding:13px 18px;border:1
 .baris-tamu output{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:600;color:var(--merah);min-width:118px}
 .baris-tamu output small{font-family:'Jost',sans-serif;font-size:.85rem;color:var(--tinta-lembut);font-weight:400}
 input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
+.detail-paket{margin-top:18px;background:#fff;border:1px solid #E7D9BE;border-radius:18px;padding:22px 24px}
+.detail-paket h3{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--merah);margin-bottom:10px}
+.detail-paket ul{list-style:none;color:var(--tinta-lembut);font-size:.98rem}
+.detail-paket li{padding:4px 0 4px 22px;position:relative}
+.detail-paket li::before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--emas)}
+.detail-paket b{color:var(--tinta);font-weight:500}
+.detail-catatan{margin-top:12px;font-size:.86rem;color:var(--tinta-lembut)}
 .ketentuan{list-style:none;color:var(--tinta-lembut);font-size:.98rem}
 .ketentuan li{padding:5px 0 5px 22px;position:relative}
 .ketentuan li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--emas)}
@@ -136,6 +143,11 @@ input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
           <button type="button" class="chip aktif" data-nilai="Vanda" data-harga="100000">Vanda<small>Rp100.000 per tamu</small></button>
           <button type="button" class="chip" data-nilai="Caladenia" data-harga="130000">Caladenia<small>Rp130.000 per tamu</small></button>
           <button type="button" class="chip" data-nilai="Brassica" data-harga="145000">Brassica<small>Rp145.000 per tamu</small></button>
+        </div>
+        <div class="detail-paket" id="detail-paket">
+          <h3 id="detail-judul">Paket Vanda</h3>
+          <ul id="detail-isi"></ul>
+          <p class="detail-catatan">Contoh isi paket mengikuti brosur publik Destiny Catering. Pilihan menu final disesuaikan saat konsultasi dengan admin.</p>
         </div>
       </div>
 
@@ -249,10 +261,39 @@ input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
       hitung();
     });
   }
+  var DETAIL = {
+    'Anthurium': [
+      '<b>Prasmanan:</b> nasi putih, sop pengantin, bistik kombinasi atau ayam bahari, kakap asam manis, tumis sayur, macaroni schotel atau salad bangkok, kerupuk, acar, air mineral.',
+      '<b>Food stall pilihan:</b> sate lontong, chicken teriyaki, mie kocok, aneka pasta, baso tahu, roti cane.',
+      '<b>Dessert:</b> es puter, aneka pudding, buah potong, fruit punch atau es cendol.',
+      '<b>Dekorasi:</b> pelaminan etnik, modifikasi, mas, tembaga, atau mutiara dengan bunga hidup, dekorasi ruang resepsi, karpet jalan, meja penerima tamu, ice carving 2 buah.'
+    ],
+    'Vanda': [
+      '<b>Prasmanan:</b> nasi putih dan nasi goreng pilihan, sop telur asparagus atau sop melati, sapi lada hitam atau beef stew, olahan seafood, tumis sayur, kerupuk, acar, air mineral.',
+      '<b>Food stall pilihan:</b> black pepper steak, korean barbeque, bulgogi dan sushi, selat solo, chicken wing oriental.',
+      '<b>Dessert:</b> melted ice cream, waffle ice cream, apple strudel, aneka crepes, buah potong, es buah Destiny, aneka kolak.',
+      '<b>Dekorasi:</b> pelaminan minimalis, etnik modifikasi, mas, tembaga, atau mutiara dengan bunga hidup, dekorasi ruang resepsi, karpet jalan, meja penerima tamu, ice carving 3 buah.'
+    ],
+    'Caladenia': [
+      '<b>Tingkatan di atas Vanda</b> dengan pilihan menu prasmanan, food stall, dan dessert yang lebih lengkap.',
+      'Detail menu paket ini belum tampil di info publik Destiny Catering.',
+      'Sampaikan pilihan ini lewat WhatsApp, admin akan mengirimkan rincian menu dan fasilitasnya.'
+    ],
+    'Brassica': [
+      '<b>Paket tertinggi Destiny Catering</b> dengan pilihan menu prasmanan, food stall, dan dessert paling lengkap.',
+      'Detail menu paket ini belum tampil di info publik Destiny Catering.',
+      'Sampaikan pilihan ini lewat WhatsApp, admin akan mengirimkan rincian menu dan fasilitasnya.'
+    ]
+  };
+  function tampilDetail(){
+    document.getElementById('detail-judul').textContent = 'Paket ' + paket + ' - ' + rupiah(hargaPax) + ' per tamu';
+    document.getElementById('detail-isi').innerHTML = DETAIL[paket].map(function(x){ return '<li>' + x + '</li>'; }).join('');
+  }
   pasangChips('chips-acara', function(t){ acara = t.dataset.nilai; });
-  pasangChips('chips-paket', function(t){ paket = t.dataset.nilai; hargaPax = parseInt(t.dataset.harga, 10); });
+  pasangChips('chips-paket', function(t){ paket = t.dataset.nilai; hargaPax = parseInt(t.dataset.harga, 10); tampilDetail(); });
   elTanggal.addEventListener('change', hitung);
   elTamu.addEventListener('input', hitung);
+  tampilDetail();
   hitung();
 })();
 </script>
