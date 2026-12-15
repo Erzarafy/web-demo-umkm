@@ -65,8 +65,10 @@ input[type="date"]{font-family:inherit;font-size:1rem;padding:13px 18px;border:1
 .baris-tamu output{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:600;color:var(--merah);min-width:118px}
 .baris-tamu output small{font-family:'Jost',sans-serif;font-size:.85rem;color:var(--tinta-lembut);font-weight:400}
 input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
-.saklar{display:inline-flex;align-items:center;gap:12px;cursor:pointer;font-size:1rem;min-height:48px}
-.saklar input{width:22px;height:22px;accent-color:var(--merah);cursor:pointer}
+.ketentuan{list-style:none;color:var(--tinta-lembut);font-size:.98rem}
+.ketentuan li{padding:5px 0 5px 22px;position:relative}
+.ketentuan li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--emas)}
+.peringatan{display:none;margin-top:12px;background:#FBF0DC;border:1px solid #E3C98F;color:#6B4A0E;border-radius:12px;padding:12px 16px;font-size:.95rem}
 .hasil{background:linear-gradient(160deg,var(--merah) 0%,var(--merah-gelap) 100%);border-radius:22px;color:#fff;padding:clamp(24px,3vw,36px);align-self:start;position:sticky;top:24px}
 .hasil>span{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:var(--emas-terang);font-weight:500}
 .hasil .angka{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3.4vw,2.35rem);font-weight:600;line-height:1.2;margin:14px 0 6px}
@@ -122,8 +124,8 @@ input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
       <div class="grup">
         <span>Jumlah Tamu</span>
         <div class="baris-tamu">
-          <input type="range" id="tamu" min="50" max="2000" step="10" value="300" aria-label="Jumlah tamu">
-          <output id="tamu-output">300 <small>tamu</small></output>
+          <input type="range" id="tamu" min="100" max="3000" step="10" value="1000" aria-label="Jumlah tamu">
+          <output id="tamu-output">1.000 <small>tamu</small></output>
         </div>
       </div>
 
@@ -138,24 +140,30 @@ input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
       </div>
 
       <div class="grup">
-        <span>Tambahan</span>
-        <label class="saklar"><input type="checkbox" id="dekorasi"> Sekalian dekorasi acara</label>
+        <span>Ketentuan Pemesanan</span>
+        <ul class="ketentuan">
+          <li>Pesanan pernikahan minimal 1.000 tamu.</li>
+          <li>Pesanan 750 sampai di bawah 1.000 tamu dikenakan biaya dekorasi Rp7.000.000.</li>
+          <li>Uang muka Rp5.000.000, pelunasan paling lambat 2 minggu sebelum acara.</li>
+          <li>Perubahan menu dan jumlah pesanan paling lambat 2 minggu sebelum acara.</li>
+        </ul>
+        <p class="peringatan" id="peringatan-tamu"></p>
       </div>
     </div>
 
     <aside class="hasil" aria-live="polite">
       <span>Estimasi Biaya</span>
-      <p class="angka" id="hasil-angka">Rp27 - 33 jt</p>
+      <p class="angka" id="hasil-angka">Rp90 - 110 jt</p>
       <p class="per-pax" id="hasil-per-pax">sekitar Rp100.000 per tamu</p>
       <div class="ringkasan">
         <div><span>Acara</span><b id="r-acara">Pernikahan</b></div>
         <div><span>Tanggal</span><b id="r-tanggal">Belum dipilih</b></div>
-        <div><span>Tamu</span><b id="r-tamu">300 orang</b></div>
+        <div><span>Tamu</span><b id="r-tamu">1.000 orang</b></div>
         <div><span>Paket</span><b id="r-paket">Vanda</b></div>
-        <div><span>Dekorasi</span><b id="r-dekorasi">Tidak</b></div>
+        <div id="baris-dekorasi" style="display:none"><span>Biaya dekorasi</span><b id="r-dekorasi">Rp7.000.000</b></div>
       </div>
       <a class="btn" id="btn-wa" href="#" target="_blank" rel="noopener">Kirim Ringkasan via WhatsApp <span aria-hidden="true">&rarr;</span></a>
-      <p class="catatan">Harga paket mengikuti info publik Destiny Catering. Harga final menyesuaikan pilihan menu, lokasi, dan kebutuhan acara, dan akan kami sampaikan setelah konsultasi.</p>
+      <p class="catatan">Harga paket dan ketentuan mengikuti info publik Destiny Catering. Harga final menyesuaikan pilihan menu, lokasi, dan kebutuhan acara, dan akan kami sampaikan setelah konsultasi.</p>
     </aside>
   </div>
 
@@ -172,7 +180,6 @@ input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
   var acara = 'Pernikahan', paket = 'Vanda', hargaPax = 100000;
   var elTanggal = document.getElementById('tanggal');
   var elTamu = document.getElementById('tamu');
-  var elDekorasi = document.getElementById('dekorasi');
   var hariIni = new Date(); hariIni.setDate(hariIni.getDate() + 14);
   elTanggal.min = hariIni.toISOString().slice(0,10);
 
@@ -198,23 +205,34 @@ input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
 
   function hitung(){
     var tamu = parseInt(elTamu.value, 10);
-    var perPax = hargaPax * (elDekorasi.checked ? 1.15 : 1);
-    var total = tamu * perPax;
+    var perPax = hargaPax;
+    var biayaDekorasi = (acara === 'Pernikahan' && tamu >= 750 && tamu < 1000) ? 7000000 : 0;
+    var total = tamu * perPax + biayaDekorasi;
     var bawah = total * 0.9, atas = total * 1.1;
     document.getElementById('tamu-output').innerHTML = tamu.toLocaleString('id-ID') + ' <small>tamu</small>';
     document.getElementById('hasil-angka').textContent = 'Rp' + juta(bawah) + ' - ' + juta(atas) + ' jt';
-    document.getElementById('hasil-per-pax').textContent = 'sekitar ' + rupiah(perPax) + ' per tamu' + (elDekorasi.checked ? ', termasuk dekorasi' : '');
+    document.getElementById('hasil-per-pax').textContent = 'sekitar ' + rupiah(perPax) + ' per tamu' + (biayaDekorasi ? ', ditambah biaya dekorasi Rp7.000.000' : '');
     document.getElementById('r-acara').textContent = acara;
     document.getElementById('r-tanggal').textContent = tanggalIndo(elTanggal.value);
     document.getElementById('r-tamu').textContent = tamu.toLocaleString('id-ID') + ' orang';
     document.getElementById('r-paket').textContent = paket;
-    document.getElementById('r-dekorasi').textContent = elDekorasi.checked ? 'Ya' : 'Tidak';
+    document.getElementById('baris-dekorasi').style.display = biayaDekorasi ? 'flex' : 'none';
+    var peringatan = document.getElementById('peringatan-tamu');
+    if (acara === 'Pernikahan' && tamu < 750) {
+      peringatan.style.display = 'block';
+      peringatan.textContent = 'Ketentuan Destiny Catering: pesanan pernikahan minimal 1.000 tamu, dan 750 sampai di bawah 1.000 tamu dikenakan biaya dekorasi. Untuk jumlah di bawah itu, silakan konsultasikan langsung dengan admin.';
+    } else if (biayaDekorasi) {
+      peringatan.style.display = 'block';
+      peringatan.textContent = 'Sesuai ketentuan, pesanan 750 sampai di bawah 1.000 tamu dikenakan biaya dekorasi Rp7.000.000 dan sudah termasuk dalam estimasi.';
+    } else {
+      peringatan.style.display = 'none';
+    }
     var status = statusTanggal(elTanggal.value);
     var pesan = 'Halo Destiny Catering, saya baru menghitung estimasi di website.\n'
       + 'Acara: ' + acara + '\n'
       + 'Tanggal: ' + tanggalIndo(elTanggal.value) + (status ? ' (' + status + ')' : '') + '\n'
       + 'Jumlah tamu: ' + tamu.toLocaleString('id-ID') + ' orang\n'
-      + 'Paket: ' + paket + (elDekorasi.checked ? ' + dekorasi' : '') + '\n'
+      + 'Paket: ' + paket + (biayaDekorasi ? ' + biaya dekorasi Rp7.000.000 (di bawah 1.000 tamu)' : '') + '\n'
       + 'Estimasi website: Rp' + juta(bawah) + ' - ' + juta(atas) + ' jt\n'
       + 'Mohon info penawaran final dan ketersediaan tanggalnya. Terima kasih.';
     document.getElementById('btn-wa').href = 'https://wa.me/6282119702019?text=' + encodeURIComponent(pesan);
@@ -235,7 +253,6 @@ input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
   pasangChips('chips-paket', function(t){ paket = t.dataset.nilai; hargaPax = parseInt(t.dataset.harga, 10); });
   elTanggal.addEventListener('change', hitung);
   elTamu.addEventListener('input', hitung);
-  elDekorasi.addEventListener('change', hitung);
   hitung();
 })();
 </script>
