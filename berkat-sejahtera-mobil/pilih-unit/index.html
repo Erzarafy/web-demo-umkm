@@ -34,11 +34,11 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-2Y0NZYXEB3');
 document.addEventListener('click',function(e){var a=e.target.closest('a[href*="wa.me"]');if(a&&window.gtag)gtag('event','whatsapp_click',{link_url:a.href})});</script>
 <style>
-:root{--ink:#0d1015;--ink2:#161b23;--paper:#f6f4ef;--gold:#c8a24a;--red:#b3271e;--mut:#5c6470;--line:rgba(13,16,21,.12);
+:root{--ink:#0d1015;--ink2:#161b23;--paper:#f6f4ef;--gold:#c8a24a;--red:#b3271e;--mut:#5c6470;--line:rgba(13,16,21,.12);--wmh:48px;
 --ease-out-expo:cubic-bezier(.16,1,.3,1);--ease-out-quart:cubic-bezier(.25,1,.5,1);--ease-soft:cubic-bezier(.65,0,.35,1)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:var(--wmh)}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
@@ -165,7 +165,7 @@ header.scrolled .burger span{background:var(--ink)}
 .cinfo{display:grid;gap:22px;align-content:start}
 .cinfo div b{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
 .cinfo div{font-size:17px}
-footer{background:#080a0e;color:rgba(255,255,255,.62);padding:44px 0 130px;font-size:14px}
+footer{background:#080a0e;color:rgba(255,255,255,.62);padding:44px 0 84px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
 footer .wordmark{color:#fff}
 footer address{font-style:normal;line-height:1.7}
@@ -174,11 +174,11 @@ footer nav{display:grid;gap:2px;align-content:start}
 footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 2px}
 .cinfo address{font-style:normal}
 .cinfo a{text-decoration:underline;text-underline-offset:3px}
-/* watermark dan fab */
-.wm{position:fixed;left:18px;bottom:18px;z-index:70;background:rgba(13,16,21,.93);color:#fff;border:1px solid var(--gold);border-radius:14px;padding:14px 18px;max-width:320px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
-.wm b{display:block;font-family:Archivo,sans-serif;font-size:16px}
-.wm span{font-size:13px;color:rgba(255,255,255,.78);line-height:1.45;display:block;margin-top:3px}
-.wafab{position:fixed;right:18px;bottom:18px;z-index:70;background:#178a43;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.3);transition:transform .2s var(--ease-out-quart)}
+/* watermark bilah bawah penuh, ruang aman konten lewat padding body */
+.wm{position:fixed;left:0;right:0;bottom:0;z-index:70;min-height:var(--wmh);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;background:rgba(13,16,21,.97);color:#fff;border-top:2px solid var(--gold);padding:8px 92px 8px 24px}
+.wm b{font-family:Archivo,sans-serif;font-size:14.5px;color:var(--gold);white-space:nowrap}
+.wm span{font-size:13px;color:rgba(255,255,255,.82);line-height:1.4}
+.wafab{position:fixed;right:18px;bottom:calc(var(--wmh) + 14px);z-index:71;background:#178a43;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.3);transition:transform .2s var(--ease-out-quart)}
 .wafab svg{width:30px;height:30px}
 .walogo{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#178a43;color:#fff;transition:transform .2s var(--ease-out-quart)}
 .walogo:hover{transform:translateY(-2px)}
@@ -193,9 +193,7 @@ nav.main{display:none}.burger{display:block}
 @media(max-width:560px){
 .cards,.units{grid-template-columns:1fr}
 .hero .inner{padding:130px 0 120px}
-.wm{max-width:228px;padding:11px 14px;left:12px;bottom:12px}
-.wm b{font-size:14px}.wm span{font-size:12px}
-.wafab{right:12px;bottom:12px;width:54px;height:54px}
+.wafab{right:12px;width:54px;height:54px}
 .hero .facts{gap:24px}
 }
 @media(max-width:768px){
@@ -265,12 +263,13 @@ header .bar{padding:14px 0}
 .cgrid{gap:28px;margin-top:30px}
 .cinfo{gap:16px}
 .cinfo div{font-size:15.5px}
-footer{padding:36px 0 118px}
-/* watermark kecil tetap lengkap dan terlihat, tidak menutupi isi */
-.wm{left:10px;bottom:10px;max-width:196px;padding:9px 12px;border-radius:11px}
+footer{padding:36px 0 76px}
+/* watermark bilah bawah, teks lengkap, FAB melayang di atasnya */
+:root{--wmh:68px}
+.wm{gap:2px 8px;padding:7px 16px;align-content:center}
 .wm b{font-size:12.5px}
-.wm span{font-size:10.5px;line-height:1.4;margin-top:2px}
-.wafab{right:10px;bottom:10px;width:52px;height:52px}
+.wm span{font-size:11px;line-height:1.35}
+.wafab{right:10px;bottom:calc(var(--wmh) + 10px);width:52px;height:52px}
 .btn{min-height:48px}
 .sec .btn{width:100%;justify-content:center;text-align:center}
 }
@@ -373,6 +372,7 @@ input:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
 .btn-line{border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 .static-info{margin-top:24px}
 .static-info p{color:var(--mut);font-size:15px;margin-top:10px;max-width:900px}
+.sumbar{display:none}
 .success{text-align:center;padding:20px 0}
 .success .ck{width:76px;height:76px;border-radius:50%;background:#178a43;color:#fff;display:grid;place-items:center;font-size:36px;margin:0 auto 22px}
 @media(max-width:900px){.fgrid{grid-template-columns:1fr}.sum{position:static}.unitpick{grid-template-columns:1fr}.panel{padding:26px 22px}}
@@ -411,11 +411,22 @@ input[type=text],input[type=tel],input[type=date],select{min-height:50px;padding
 .sum .total b{font-size:19px;white-space:nowrap}
 .sum .btn{min-height:54px;font-size:15px}
 .sum .soft{padding:13px 0 2px;min-height:44px}
+/* bilah ringkasan lengket mobile, di atas bilah watermark, FAB menyatu di ujung kanan */
+body.flowpage{padding-bottom:calc(var(--wmh) + 90px)}
+.sumbar{position:fixed;left:0;right:0;bottom:var(--wmh);z-index:69;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;background:var(--ink);color:#fff;border-top:1px solid rgba(200,162,74,.55);padding:9px 74px 9px 18px;min-height:80px;transition:transform .3s var(--ease-out-quart),opacity .3s}
+.sumbar .sb-unit{grid-column:1/3;font-family:Archivo,sans-serif;font-weight:800;font-size:13.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sumbar .sb-meta{font-size:12px;color:rgba(255,255,255,.68);line-height:1.35;white-space:nowrap}
+.sumbar .sb-cicilan{text-align:right}
+.sumbar .sb-cicilan small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);line-height:1.2}
+.sumbar .sb-cicilan b{font-family:Archivo,sans-serif;font-size:16.5px;font-weight:900;color:var(--gold);white-space:nowrap;line-height:1.25}
+body.flowpage .wafab{bottom:calc(var(--wmh) + 14px);right:10px}
+body.sum-visible .sumbar,body.sum-done .sumbar{transform:translateY(calc(100% + var(--wmh)));opacity:0;pointer-events:none}
+body.sum-visible .wafab,body.sum-done .wafab{bottom:calc(var(--wmh) + 10px)}
 .success .ck{width:64px;height:64px;font-size:30px}
 }
 </style>
 </head>
-<body>
+<body class="flowpage">
 <header><div class="wrap"><div class="bar">
 <a class="wordmark" href="../">BERKAT SEJAHTERA<small>MOBIL SURABAYA</small></a>
 <nav class="main" aria-label="Navigasi utama">
@@ -518,6 +529,7 @@ Instagram <a href="https://www.instagram.com/berkatsejahteramobil.sby" target="_
 </nav>
 </div></footer>
 
+<div class="sumbar" id="sumbar" aria-hidden="true"><span class="sb-unit" id="bUnit">Mitsubishi Xpander Ultimate Facelift</span><span class="sb-meta" id="bMeta">DP Rp70.000.000, 48 bulan</span><div class="sb-cicilan"><small>Cicilan</small><b id="bCicilan">Rp4.066.970/bln</b></div></div>
 <a class="wm" href="https://webgampang.com/" target="_blank" rel="noopener"><b>Demo buatan WebGampang</b><span>Website ini hanya contoh tampilan untuk Berkat Sejahtera Mobil dan bukan situs resmi Berkat Sejahtera Mobil.</span></a>
 <a class="wafab" href="https://wa.me/62816528880?text=Halo%20Berkat%20Sejahtera%20Mobil%2C%20saya%20ingin%20bertanya%20tentang%20unit%20mobil%20bekas." target="_blank" rel="noopener" aria-label="Chat WhatsApp" title="Chat WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5.1 2.4 7.2L4 29l7.1-2.3c1.5.8 3.2 1.2 4.9 1.2 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3.3 1.1 1.1-3.2-.2-.3c-.9-1.5-1.4-3.1-1.4-4.9C7.4 10.4 11.2 6.6 16 6.6s8.6 3.8 8.6 8.5-3.8 9.7-8.6 9.7zm4.7-6.5c-.3-.1-1.5-.8-1.8-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.2.2-.3.2-.6.1-2.7-1.3-4.4-3.8-4.9-4.5-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9 1.1 2.2 2.7 4 4.8 5.2 1.8 1 2.4 1.1 3.3.9.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg></a>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoDealer", "@id": "https://webgampang.com/berkat-sejahtera-mobil/#autodealer", "name": "Berkat Sejahtera Mobil", "description": "Contoh tampilan demo buatan WebGampang untuk Berkat Sejahtera Mobil. Berkat Sejahtera Mobil adalah showroom mobil bekas di Surabaya, Jawa Timur, melayani pembelian tunai, kredit, jual beli, dan tukar tambah di Jl. Baratajaya 19 No. 47, 60, 68, dan 69, Surabaya 60284.", "url": "https://webgampang.com/berkat-sejahtera-mobil/", "image": "https://webgampang.com/berkat-sejahtera-mobil/og.jpg", "telephone": "+62315045193", "contactPoint": [{"@type": "ContactPoint", "name": "WhatsApp Berkat Sejahtera Mobil", "telephone": "+62816528880", "contactType": "sales", "areaServed": "ID", "availableLanguage": "id"}, {"@type": "ContactPoint", "telephone": "+62315045193", "contactType": "customer service", "areaServed": "ID", "availableLanguage": "id"}], "address": {"@type": "PostalAddress", "streetAddress": "Jl. Baratajaya 19 No. 47, 60, 68, dan 69", "addressLocality": "Surabaya", "addressRegion": "Jawa Timur", "postalCode": "60284", "addressCountry": "ID"}, "geo": {"@type": "GeoCoordinates", "latitude": -7.30192, "longitude": 112.75949}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Berkat+Sejahtera+Mobil+Jl.+Baratajaya+19+Surabaya", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "18:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "17:00"}], "sameAs": ["https://www.instagram.com/berkatsejahteramobil.sby"], "areaServed": {"@type": "City", "name": "Surabaya"}, "currenciesAccepted": "IDR", "paymentAccepted": "Tunai, kredit, tukar tambah", "brand": [{"@type": "Brand", "name": "Mazda"}, {"@type": "Brand", "name": "Wuling"}, {"@type": "Brand", "name": "Mitsubishi"}, {"@type": "Brand", "name": "Hyundai"}, {"@type": "Brand", "name": "Toyota"}, {"@type": "Brand", "name": "Suzuki"}, {"@type": "Brand", "name": "Nissan"}, {"@type": "Brand", "name": "Volkswagen"}], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Layanan Berkat Sejahtera Mobil", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pembelian mobil bekas tunai"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pembelian mobil bekas kredit"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Tukar tambah mobil"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Jual mobil Anda"}}]}}</script>
@@ -657,6 +669,9 @@ function sync(){
  $('sDp').textContent=rp(state.dp);
  $('sTenor').textContent=state.tenor+' bulan';
  $('sCicilan').textContent=rp(cicilan())+' / bulan';
+ $('bUnit').textContent=state.unit.name;
+ $('bMeta').textContent='DP '+rp(state.dp)+', '+state.tenor+' bulan';
+ $('bCicilan').textContent=rp(cicilan())+'/bln';
  updateStepbar();
  $('sNama').textContent=state.nama||'Belum diisi';
  $('sJadwal').textContent=state.tanggal?new Date(state.tanggal+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+', '+state.jam+' WIB':'Belum dipilih';
@@ -698,7 +713,7 @@ function validate(requireDate){
 $('kirim').addEventListener('click',function(){
  if(!validate(true))return;
  window.open('https://wa.me/62816528880?text='+encodeURIComponent(pesan()),'_blank');
- $('formWrap').style.display='none';$('sukses').style.display='block';
+ $('formWrap').style.display='none';$('sukses').style.display='block';document.body.classList.add('sum-done');
  if(window.gtag)gtag('event','booking_test_drive_demo',{unit:state.unit.name});
 });
 $('soft').addEventListener('click',function(e){
@@ -711,6 +726,9 @@ document.querySelectorAll('.stepbar button').forEach(function(b){
   var el=$(b.dataset.target);
   if(el)el.scrollIntoView({behavior:'smooth',block:'start'});});
 });
+if(window.IntersectionObserver){
+ new IntersectionObserver(function(es){es.forEach(function(e){document.body.classList.toggle('sum-visible',e.isIntersecting)})},{rootMargin:'0px 0px -40% 0px'}).observe(document.querySelector('aside.sum'));
+}
 renderPicks();
 sync();
 })();
