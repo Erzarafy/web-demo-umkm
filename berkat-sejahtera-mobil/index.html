@@ -34,11 +34,11 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-2Y0NZYXEB3');
 document.addEventListener('click',function(e){var a=e.target.closest('a[href*="wa.me"]');if(a&&window.gtag)gtag('event','whatsapp_click',{link_url:a.href})});</script>
 <style>
-:root{--ink:#0d1015;--ink2:#161b23;--paper:#f6f4ef;--gold:#c8a24a;--red:#b3271e;--mut:#5c6470;--line:rgba(13,16,21,.12);
+:root{--ink:#0d1015;--ink2:#161b23;--paper:#f6f4ef;--gold:#c8a24a;--red:#b3271e;--mut:#5c6470;--line:rgba(13,16,21,.12);--wmh:48px;
 --ease-out-expo:cubic-bezier(.16,1,.3,1);--ease-out-quart:cubic-bezier(.25,1,.5,1);--ease-soft:cubic-bezier(.65,0,.35,1)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:var(--wmh)}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
@@ -165,7 +165,7 @@ header.scrolled .burger span{background:var(--ink)}
 .cinfo{display:grid;gap:22px;align-content:start}
 .cinfo div b{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
 .cinfo div{font-size:17px}
-footer{background:#080a0e;color:rgba(255,255,255,.62);padding:44px 0 130px;font-size:14px}
+footer{background:#080a0e;color:rgba(255,255,255,.62);padding:44px 0 84px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
 footer .wordmark{color:#fff}
 footer address{font-style:normal;line-height:1.7}
@@ -174,11 +174,11 @@ footer nav{display:grid;gap:2px;align-content:start}
 footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 2px}
 .cinfo address{font-style:normal}
 .cinfo a{text-decoration:underline;text-underline-offset:3px}
-/* watermark dan fab */
-.wm{position:fixed;left:18px;bottom:18px;z-index:70;background:rgba(13,16,21,.93);color:#fff;border:1px solid var(--gold);border-radius:14px;padding:14px 18px;max-width:320px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
-.wm b{display:block;font-family:Archivo,sans-serif;font-size:16px}
-.wm span{font-size:13px;color:rgba(255,255,255,.78);line-height:1.45;display:block;margin-top:3px}
-.wafab{position:fixed;right:18px;bottom:18px;z-index:70;background:#178a43;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.3);transition:transform .2s var(--ease-out-quart)}
+/* watermark bilah bawah penuh, ruang aman konten lewat padding body */
+.wm{position:fixed;left:0;right:0;bottom:0;z-index:70;min-height:var(--wmh);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;background:rgba(13,16,21,.97);color:#fff;border-top:2px solid var(--gold);padding:8px 92px 8px 24px}
+.wm b{font-family:Archivo,sans-serif;font-size:14.5px;color:var(--gold);white-space:nowrap}
+.wm span{font-size:13px;color:rgba(255,255,255,.82);line-height:1.4}
+.wafab{position:fixed;right:18px;bottom:calc(var(--wmh) + 14px);z-index:71;background:#178a43;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.3);transition:transform .2s var(--ease-out-quart)}
 .wafab svg{width:30px;height:30px}
 .walogo{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#178a43;color:#fff;transition:transform .2s var(--ease-out-quart)}
 .walogo:hover{transform:translateY(-2px)}
@@ -193,9 +193,7 @@ nav.main{display:none}.burger{display:block}
 @media(max-width:560px){
 .cards,.units{grid-template-columns:1fr}
 .hero .inner{padding:130px 0 120px}
-.wm{max-width:228px;padding:11px 14px;left:12px;bottom:12px}
-.wm b{font-size:14px}.wm span{font-size:12px}
-.wafab{right:12px;bottom:12px;width:54px;height:54px}
+.wafab{right:12px;width:54px;height:54px}
 .hero .facts{gap:24px}
 }
 @media(max-width:768px){
@@ -265,12 +263,13 @@ header .bar{padding:14px 0}
 .cgrid{gap:28px;margin-top:30px}
 .cinfo{gap:16px}
 .cinfo div{font-size:15.5px}
-footer{padding:36px 0 118px}
-/* watermark kecil tetap lengkap dan terlihat, tidak menutupi isi */
-.wm{left:10px;bottom:10px;max-width:196px;padding:9px 12px;border-radius:11px}
+footer{padding:36px 0 76px}
+/* watermark bilah bawah, teks lengkap, FAB melayang di atasnya */
+:root{--wmh:68px}
+.wm{gap:2px 8px;padding:7px 16px;align-content:center}
 .wm b{font-size:12.5px}
-.wm span{font-size:10.5px;line-height:1.4;margin-top:2px}
-.wafab{right:10px;bottom:10px;width:52px;height:52px}
+.wm span{font-size:11px;line-height:1.35}
+.wafab{right:10px;bottom:calc(var(--wmh) + 10px);width:52px;height:52px}
 .btn{min-height:48px}
 .sec .btn{width:100%;justify-content:center;text-align:center}
 }
