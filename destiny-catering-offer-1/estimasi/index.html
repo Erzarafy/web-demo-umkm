@@ -95,6 +95,41 @@ input[type="range"]{flex:1;accent-color:var(--emas);height:44px;cursor:pointer}
 @media (max-width:640px){.watermark{max-width:230px;font-size:.8rem;padding:10px 13px}.watermark b{font-size:.88rem}}
 @media (max-width:860px){.kartu{grid-template-columns:1fr}.hasil{position:static}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* mobile: ringkas dan enak dipandang */
+@media (max-width:640px){
+  body{padding-bottom:52px}
+  .wrap{padding:0 16px}
+  header{padding:16px 0 4px}
+  header .wrap{gap:10px}
+  .logo img{height:26px}
+  .logo span{font-size:.56rem;letter-spacing:.34em}
+  .kembali{font-size:.84rem;padding:8px 14px;white-space:nowrap}
+  .hero-teks{padding:24px 0 18px}
+  .label{font-size:.66rem;letter-spacing:.24em}
+  .hero-teks h1{font-size:2.02rem;margin:10px 0 10px}
+  .hero-teks p{font-size:.97rem;line-height:1.58}
+  .langkah{margin:2px auto 20px}
+  .langkah .nomor{width:34px;height:34px;margin-bottom:6px}
+  .langkah .nama-langkah{font-size:.78rem}
+  .kartu{border-radius:22px;padding:22px 18px;gap:26px}
+  .grup{margin-bottom:24px}
+  .chips{gap:8px}
+  .chip{font-size:.92rem;padding:10px 15px;min-height:44px}
+  .baris-tamu{gap:14px}
+  .baris-tamu output{font-size:1.32rem}
+  .detail-paket{padding:16px 18px;border-radius:14px}
+  .detail-paket li,.ketentuan li{font-size:.92rem}
+  .hasil{border-radius:18px;padding:22px 20px}
+  .hasil .angka{font-size:1.95rem}
+  .navigasi{flex-direction:column}
+  .tombol,.tombol-kembali{width:100%;min-width:0}
+  .badge-sertif{gap:8px;padding:24px 0 6px}
+  .badge,.badge-sertif span{font-size:.8rem;padding:6px 13px}
+  footer{padding:12px 0 34px}
+  .watermark{left:0;right:0;bottom:0;max-width:none;border-radius:0;border-left:0;border-right:0;border-bottom:0;padding:8px 14px;font-size:.72rem;line-height:1.45;text-align:center}
+  .watermark b{display:inline;font-size:.78rem;margin:0 6px 0 0}
+}
+
 
 /* transisi logo terbang */
 .transisi-latar{position:fixed;inset:0;background:#4A0A13;z-index:200;opacity:0;pointer-events:none;transition:opacity .55s ease}
