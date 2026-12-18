@@ -116,6 +116,7 @@ footer .logo{width:84px;height:84px;border-radius:50%;object-fit:cover;filter:in
 .page-hero h1{font-size:clamp(40px,6vw,68px);margin:14px auto 16px;max-width:18ch}
 .page-hero p{color:rgba(255,255,255,.82);max-width:62ch;margin:0 auto;font-size:16.5px}
 .tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 14px}
+.swipe-hint{display:none}
 .tabs button{font-family:inherit;font-size:14.5px;padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);cursor:pointer;transition:all .25s}
 .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .kat-sec{padding:64px 0 8px}
@@ -188,6 +189,13 @@ footer .logo{width:84px;height:84px;border-radius:50%;object-fit:cover;filter:in
  .summary h2{font-size:26px;margin-bottom:12px}
  .summary .row2{padding:8px 0}
  .summary .ph{aspect-ratio:16/9}
+ .tabs{flex-wrap:nowrap;justify-content:center;padding:4px 2px 10px}
+ .tabs button{display:none}
+ .tabs button.on{display:block}
+ .swipe-hint{display:block;text-align:center;color:var(--muted);font-size:13px;margin:0 0 6px}
+ .kat-banner{height:auto;min-height:320px}
+ .kat-banner .txt{padding:24px}
+ .kat-banner h2{font-size:30px}
  nav{gap:18px}nav a{font-size:12.5px}
  .brand small{display:none}.brand b{font-size:18px}
  section{padding:64px 0}

@@ -33,7 +33,7 @@
 <button data-filter="Wedding">Wedding (12)</button>
 <button data-filter="Engagement">Engagement (4)</button>
 <button data-filter="Prewedding">Prewedding (5)</button>
-<button data-filter="Wedding Content Creator">WCC (2)</button></div>
+<button data-filter="Wedding Content Creator">WCC (2)</button></div><p class="swipe-hint">Geser ke kiri atau kanan untuk melihat kategori lain</p>
 <div class="kat-sec" data-sec="Wedding"><div class="kat-banner" data-reveal>
 <img src="../img/paket-wedding.jpg" alt="Pasangan pengantin adat Jawa di panggung dekorasi hijau, dokumentasi Easy Photography Jogja" loading="lazy"><span class="veil"></span>
 <div class="txt"><p class="label" style="color:var(--gold2)">12 paket</p><h2>Paket Foto Wedding Jogja</h2><p>Dua belas paket foto pernikahan untuk akad, resepsi, boyongan, dan paket free prewedding di Jogja, Semarang, dan Solo. Durasi sampai 8 jam, pilihan foto saja atau foto dan video cinematic, semuanya unlimited shoot.</p></div></div>
@@ -172,12 +172,22 @@
 </ul></div>
 </div></section>
 <script>
-document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
- document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+var tabBtns=[].slice.call(document.querySelectorAll('.tabs button'));
+function pilihTab(b){tabBtns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
  var f=b.dataset.filter;
  document.querySelectorAll('[data-sec]').forEach(function(s){s.style.display=(f==='Semua'||s.dataset.sec===f)?'':'none';});
  document.querySelectorAll('[data-reveal]').forEach(function(el){el.classList.add('in');});
-});});
+ if(innerWidth<=900)b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}
+tabBtns.forEach(function(b){b.addEventListener('click',function(){pilihTab(b);});});
+var sx=0,sy=0;
+document.addEventListener('touchstart',function(e){sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY;},{passive:true});
+document.addEventListener('touchend',function(e){if(innerWidth>900)return;
+ var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+ if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
+ var i=tabBtns.findIndex(function(b){return b.classList.contains('on')});
+ var j=dx>0?Math.min(i+1,tabBtns.length-1):Math.max(i-1,0);
+ if(j!==i){pilihTab(tabBtns[j]);window.scrollTo({top:document.querySelector('.tabs').offsetTop-90,behavior:'smooth'});}
+},{passive:true});
 </script><footer><div class="wrap"><div class="cols">
 <div><img class="logo" src="../img/logo.jpg" alt="Logo Easy Photography Jogja">
 <p>Easy Photography Jogja adalah jasa foto wedding Yogyakarta untuk wedding, prewedding, engagement, dan wedding content creator. Studio kami di Menayu Kulon RT.06, Tirtonirmolo, Kasihan, dan tim kami melayani Jogja, Semarang, dan Solo. Capture the moment and tell your story.</p></div>
