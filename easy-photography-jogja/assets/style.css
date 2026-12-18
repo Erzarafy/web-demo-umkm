@@ -190,6 +190,8 @@ footer .logo{width:84px;height:84px;border-radius:50%;object-fit:cover;filter:in
  .summary .row2{padding:8px 0}
  .summary .ph{aspect-ratio:16/9}
  .tabs{flex-wrap:nowrap;justify-content:center;padding:4px 2px 10px}
+ .kat-sec,.tabs,.swipe-hint{touch-action:pan-y}
+ .kat-banner img{pointer-events:none}
  .tabs button{display:none}
  .tabs button.on{display:block}
  .swipe-hint{display:block;text-align:center;color:var(--muted);font-size:13px;margin:0 0 6px}
