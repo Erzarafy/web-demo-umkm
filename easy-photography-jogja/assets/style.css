@@ -184,11 +184,10 @@ footer .logo{width:84px;height:84px;border-radius:50%;object-fit:cover;filter:in
  .kats{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}
  .split,.flow{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
  footer .cols{grid-template-columns:1fr}
- .summary{order:-1;position:sticky;top:80px;z-index:40;padding:20px 22px}
- .summary h2{font-size:24px;margin-bottom:8px}
- .summary .row2{padding:5px 0}
- .summary small{display:none}
- .summary .ph{display:none}
+ .summary{order:2;position:static;padding:26px 22px}
+ .summary h2{font-size:26px;margin-bottom:12px}
+ .summary .row2{padding:8px 0}
+ .summary .ph{aspect-ratio:16/9}
  nav{gap:18px}nav a{font-size:12.5px}
  .brand small{display:none}.brand b{font-size:18px}
  section{padding:64px 0}
