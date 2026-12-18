@@ -129,7 +129,8 @@ header.scrolled nav .btn{color:#fff}
 .doctor .bd{padding:26px;display:flex;flex-direction:column;gap:8px}
 .doctor .role{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .doctor p{color:var(--mut);font-size:14.5px}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:42px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery figure:last-child{grid-column:span 2;aspect-ratio:16/9}}
 .gallery figure{border-radius:4px;overflow:hidden;position:relative;aspect-ratio:1/1.08}
 .gallery figure.wide{grid-column:span 2;aspect-ratio:1.85/1.08}
 .gallery figure.banner img{object-position:center 72%}
@@ -371,6 +372,7 @@ footer a:hover{color:#fff}
 <div class="gallery" data-reveal-group>
 <figure data-reveal><img src="img/ambience-ruang-tunggu.jpg" alt="Ambience ruang tunggu Charme Clinic Solo" loading="lazy"></figure>
 <figure data-reveal><img src="img/ambience-sofa.jpg" alt="Sofa lengkung dan pencahayaan hangat di Charme Clinic" loading="lazy"></figure>
+<figure data-reveal><img src="img/ambience-akupunktur.jpg" alt="Perawatan akupunktur di Charme Clinic Solo" loading="lazy"></figure>
 </div></section>
 
 <section class="cream2" style="padding-top:0"><div class="wrap" style="padding-top:84px">
