@@ -1,0 +1,22 @@
+# Charme Clinic Aesthetic & Wellness Solo
+
+> Contoh tampilan demo buatan WebGampang, bukan situs resmi Charme Clinic. Isi demo memakai data publik resmi Charme yang dibaca 18 Desember 2026.
+
+Charme Clinic adalah klinik kecantikan dan wellness di Jl. K.H. Samanhudi No.15, Purwosari, Laweyan, Surakarta 57149. Buka setiap hari 09.00 sampai 19.00 WIB. WhatsApp 0813-3099-993. Instagram @charmeclinic.id. Rating Google Maps 5,0 dari 19 review saat data dibaca.
+
+## Dokter
+- dr. Adela Ramadhani, founder dan dokter, menangani treatment estetik dan akupunktur termasuk akupunktur slimming.
+- dr. Ade Putri, dokter kecantikan dengan pengalaman estetik sekitar tujuh tahun menurut konten resmi Charme.
+
+## Layanan dan harga
+Pricelist terbuka 148 treatment dalam 16 kategori: Facial Ritual, Skinbooster, Skinbooster Series, Collagen Stimulator, Charme Signature Blend, Botox, I2PL, Ellisys, EPN dan Microneedling, Ultraformer MPT, Peeling, Mesolipo dan Inject, Akupunktur, Wellness dan Immunity, Slimming Ritual, Contouring.
+- Facial mulai Rp129.000 (Basic Facial 60 sampai 90 menit).
+- Skinbooster mulai Rp499.000 (Flek Fighter Booster).
+- Bundling Desember 2026 mulai Rp359.000, berlaku sampai 31 Desember 2026 menurut pengumuman Charme.
+- Daftar lengkap: https://webgampang.com/charme-clinic/treatment/
+
+## Reservasi
+https://webgampang.com/charme-clinic/reservasi/ lalu ringkasan terkirim ke WhatsApp Charme untuk konfirmasi jadwal dan harga akhir.
+
+## Batas klaim
+Harga mengikuti pricelist publik Charme dan dapat berubah, harga akhir dikonfirmasi admin. Treatment tertentu termasuk program slimming dan vaksin memerlukan konsultasi dokter. Demo ini tidak menjanjikan hasil perawatan tertentu.
