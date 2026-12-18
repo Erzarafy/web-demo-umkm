@@ -131,7 +131,10 @@ header.scrolled nav .btn{color:#fff}
 .doctor p{color:var(--mut);font-size:14.5px}
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:42px}
 .gallery figure{border-radius:4px;overflow:hidden;position:relative;aspect-ratio:1/1.08}
-.gallery figure.wide{grid-column:span 2}
+.gallery figure.wide{grid-column:span 2;aspect-ratio:1.85/1.08}
+.gallery figure.banner img{object-position:center 72%}
+.gallery figure.banner{grid-column:span 4;aspect-ratio:21/8}
+@media(max-width:900px){.gallery figure.banner{grid-column:span 2;aspect-ratio:16/9}}
 .gallery img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .6s var(--ease)}
 .gallery figure:hover img{transform:scale(1.05)}
 .gallery figcaption{display:none}
@@ -366,13 +369,10 @@ footer a:hover{color:#fff}
 <div data-reveal><span class="label">Galeri</span>
 <h2>Ambience <em>Charme</em></h2></div>
 <div class="gallery" data-reveal-group>
-<figure class="wide" data-reveal><img src="img/galeri-grand-opening.jpg" alt="Suasana grand opening Charme Clinic Solo di depan dinding logo" loading="lazy"><figcaption>Grand opening Charme</figcaption></figure>
-<figure data-reveal><img src="img/galeri-resepsionis.jpg" alt="Area resepsionis Charme Clinic dengan logo di dinding" loading="lazy"><figcaption>Resepsionis</figcaption></figure>
-<figure data-reveal><img src="img/galeri-interior.jpg" alt="Ruang tunggu Charme Clinic yang hangat dan tenang" loading="lazy"><figcaption>Ruang tunggu</figcaption></figure>
-<figure data-reveal><img src="img/galeri-tim.jpg" alt="Tim Charme Clinic Aesthetic and Wellness" loading="lazy"><figcaption>Tim Charme</figcaption></figure>
-<figure data-reveal><img src="img/galeri-dua-dokter.jpg" alt="dr. Ade Putri dan dr. Adela Ramadhani di Charme Clinic" loading="lazy"><figcaption>Dua dokter Charme</figcaption></figure>
-<figure class="wide" data-reveal><img src="img/galeri-gedung.jpg" alt="Gedung Charme Clinic di Jl. K.H. Samanhudi Laweyan Solo" loading="lazy"><figcaption>Gedung Charme di Laweyan</figcaption></figure>
-</div>
+<figure class="wide" data-reveal><img src="img/ambience-ruang-tunggu.jpg" alt="Ambience ruang tunggu Charme Clinic Solo" loading="lazy"></figure>
+<figure data-reveal><img src="img/ambience-resepsionis.jpg" alt="Dinding logo Charme di area resepsionis" loading="lazy"></figure>
+<figure data-reveal><img src="img/ambience-sofa.jpg" alt="Sofa lengkung dan pencahayaan hangat di Charme Clinic" loading="lazy"></figure>
+<figure class="banner" data-reveal><img src="img/ambience-gedung.jpg" alt="Gedung Charme Clinic di Jl. K.H. Samanhudi Laweyan Solo" loading="lazy"></figure>
 </div></section>
 
 <section class="cream2" style="padding-top:0"><div class="wrap" style="padding-top:84px">
