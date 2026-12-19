@@ -130,7 +130,17 @@ header.scrolled nav .btn{color:#fff}
 .doctor .bd{padding:26px;display:flex;flex-direction:column;gap:8px}
 .doctor .role{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .doctor p{color:var(--mut);font-size:14.5px}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:42px}
+.amb-head{max-width:640px}
+.amb-head .lead{margin-top:16px}
+.ambience{display:grid;grid-template-columns:7fr 5fr;gap:28px;margin-top:48px;align-items:start}
+.ambience figure{margin:0;overflow:hidden}
+.amb-main{border-radius:240px 240px 18px 18px;aspect-ratio:4/4.4}
+.amb-side{margin-top:110px}
+.amb-small{border-radius:18px 140px 18px 18px;aspect-ratio:4/3.2}
+.ambience img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.ambience figure:hover img{transform:scale(1.04)}
+.amb-note{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.45;color:var(--brown);margin-top:30px;max-width:340px}
+@media(max-width:900px){.ambience{grid-template-columns:1fr;gap:18px}.amb-side{margin-top:0}.amb-main{aspect-ratio:4/3.6;border-radius:160px 160px 14px 14px}.amb-note{font-size:20px}}
 @media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery figure:last-child{grid-column:span 2;aspect-ratio:16/9}}
 .gallery figure{border-radius:4px;overflow:hidden;position:relative;aspect-ratio:1/1.08}
 .gallery figure.wide{grid-column:span 2;aspect-ratio:1.85/1.08}
