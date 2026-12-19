@@ -137,13 +137,13 @@ header.scrolled nav .btn{color:#fff}
 .ambience{display:grid;grid-template-columns:7fr 5fr;gap:28px;margin-top:48px;align-items:start}
 .ambience figure{margin:0;overflow:hidden}
 .amb-main{border-radius:240px 240px 18px 18px;aspect-ratio:4/3.1}
-.amb-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
-.amb-row figure{margin:0;overflow:hidden;border-radius:140px 140px 14px 14px;aspect-ratio:4/5}
-.amb-row figure:nth-child(2){margin-top:44px}
-.amb-row figure:nth-child(4){margin-top:44px}
+.amb-row{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:18px;margin-top:18px;height:620px}
+.amb-row figure{margin:0;overflow:hidden;border-radius:14px}
+.amb-row figure:nth-child(1){grid-row:span 2;border-radius:220px 14px 14px 14px}
+.amb-row figure:nth-child(4){grid-column:span 2}
 .amb-row img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .amb-row figure:hover img{transform:scale(1.04)}
-@media(max-width:900px){.amb-row{grid-template-columns:repeat(2,1fr)}.amb-row figure:nth-child(2),.amb-row figure:nth-child(4){margin-top:24px}}
+@media(max-width:900px){.amb-row{grid-template-columns:1fr 1fr;grid-template-rows:none;height:auto}.amb-row figure{aspect-ratio:4/4.6}.amb-row figure:nth-child(1){grid-row:auto;border-radius:140px 14px 14px 14px}.amb-row figure:nth-child(4){grid-column:span 2;aspect-ratio:16/9}}
 .amb-side{margin-top:110px}
 .amb-small{border-radius:18px 140px 18px 18px;aspect-ratio:4/3.2}
 .ambience img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
@@ -398,10 +398,10 @@ footer a:hover{color:#fff}
 </div>
 </div>
 <div class="amb-row">
-<figure data-reveal><img src="img/amb-treatment.jpg" alt="Ruang treatment Charme dengan handuk berlogo" loading="lazy"></figure>
 <figure data-reveal><img src="img/amb-ruang.jpg" alt="Ruang perawatan privat dengan pencahayaan hangat" loading="lazy"></figure>
-<figure data-reveal><img src="img/amb-rak-produk.jpg" alt="Rak produk perawatan di niche arch Charme" loading="lazy"></figure>
+<figure data-reveal><img src="img/amb-treatment.jpg" alt="Ruang treatment Charme dengan handuk berlogo" loading="lazy"></figure>
 <figure data-reveal><img src="img/amb-detail-sofa.jpg" alt="Detail sofa lengkung dan meja bunga di lounge Charme" loading="lazy"></figure>
+<figure data-reveal><img src="img/amb-rak-produk.jpg" alt="Rak produk perawatan di niche arch Charme" loading="lazy"></figure>
 </div>
 </div></section>
 
