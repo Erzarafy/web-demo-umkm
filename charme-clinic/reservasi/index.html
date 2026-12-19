@@ -46,7 +46,7 @@ document.addEventListener('click', function(e){
 });
 </script>
 <style>
-:root{--ink:#2b1b12;--brown:#5d3d28;--gold:#a87f52;--gold2:#c8a678;--cream:#faf6ef;--cream2:#f3eadd;--mut:#6f5b4c;--line:#e3d5c2;--ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.25,1,.5,1)}
+:root{--ink:#2b1b12;--brown:#5d3d28;--gold:#8a6238;--gold2:#c8a678;--cream:#faf6ef;--cream2:#f3eadd;--mut:#6f5b4c;--line:#e3d5c2;--ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.25,1,.5,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;padding-bottom:82px;overflow-x:hidden}
@@ -137,6 +137,8 @@ header.scrolled nav .btn{color:#fff}
 .babor-strip figure{margin:0;overflow:hidden;border-radius:14px;aspect-ratio:4/4.4}
 .babor-strip img{width:100%;height:100%;object-fit:cover}
 @media(max-width:900px){.babor-strip{grid-template-columns:1fr 1fr}.babor-strip>div{grid-column:span 2}}
+.sticky-cta{display:none}
+@media(max-width:900px){.sticky-cta{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:104px;z-index:67;background:var(--ink);color:#fff;text-decoration:none;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:15px 28px;border-radius:999px;white-space:nowrap;box-shadow:0 16px 38px rgba(43,27,18,.30)}}
 .amb-head{max-width:640px}
 .amb-head .lead{margin-top:16px}
 .ambience{display:grid;grid-template-columns:7fr 5fr;gap:28px;margin-top:48px;align-items:start}
@@ -302,7 +304,7 @@ footer a:hover{color:#fff}
 <header><div class="wrap bar">
 <a class="brand" href="../" aria-label="Charme Clinic Aesthetic and Wellness, kembali ke beranda">
 <img class="logo-putih" src="../img/logo-putih.png" alt="Logo Charme Aesthetic and Wellness">
-<img class="logo-gelap" src="../img/logo-gelap-rapat.png" alt="" aria-hidden="true">
+<img class="logo-gelap" src="../img/logo-gelap-rapat.png" alt="Logo Charme Aesthetic and Wellness">
 </a>
 <nav>
 <a href="../">Beranda</a>
@@ -332,6 +334,9 @@ footer a:hover{color:#fff}
 <p style="color:var(--mut);font-size:13.5px;margin-top:10px">Seluruh 148 treatment pricelist Charme tersedia di daftar ini. Harga mengikuti pricelist resmi dan perlu konfirmasi admin.</p></div>
 <div class="field"><label for="nama">Nama Anda</label>
 <input id="nama" type="text" placeholder="Nama lengkap" autocomplete="name"></div>
+<div class="field"><label for="wa">Nomor WhatsApp Anda</label>
+<input id="wa" type="tel" inputmode="tel" placeholder="Contoh: 081234567890" autocomplete="tel" aria-describedby="wa-hint">
+<p id="wa-hint" style="color:var(--mut);font-size:13.5px;margin-top:10px">Nomor ini ikut terkirim ke admin agar mudah membalas konfirmasi jadwal.</p></div>
 <div class="field"><label for="tanggal">Tanggal kunjungan</label>
 <input id="tanggal" type="date"></div>
 <div class="field"><label>Jam contoh kedatangan</label>
@@ -367,7 +372,7 @@ footer a:hover{color:#fff}
   var state={slug:'',name:'',price:'',time:''};
   var select=document.getElementById('treatment-select');
   var times=document.querySelectorAll('#times button');
-  var nama=document.getElementById('nama'), tanggal=document.getElementById('tanggal'), catatan=document.getElementById('catatan');
+  var nama=document.getElementById('nama'), wa=document.getElementById('wa'), tanggal=document.getElementById('tanggal'), catatan=document.getElementById('catatan');
   var today=new Date(); var iso=today.toISOString().slice(0,10);
   tanggal.min=iso;
   function fmtDate(v){
@@ -383,6 +388,9 @@ footer a:hover{color:#fff}
     document.getElementById('sum-jam').textContent=state.time?state.time+' WIB (contoh)':'-';
     var lines=['Halo Charme Clinic, saya ingin reservasi treatment.',''];
     if(nama.value.trim()) lines.push('Nama: '+nama.value.trim());
+    var waNum=wa.value.replace(/[^0-9]/g,'');
+    if(waNum) lines.push('Nomor WhatsApp saya: '+waNum);
+    wa.setCustomValidity(waNum && waNum.length<9 ? 'Nomor WhatsApp sepertinya kurang lengkap' : '');
     lines.push('Treatment: '+(state.name||'Belum dipilih, mohon dibantu pilihkan'));
     if(state.price) lines.push('Harga promo yang saya lihat: '+state.price+' (perlu konfirmasi)');
     if(tanggal.value) lines.push('Tanggal kunjungan: '+fmtDate(tanggal.value));
@@ -403,7 +411,7 @@ footer a:hover{color:#fff}
     times.forEach(function(x){x.classList.remove('on');}); b.classList.add('on');
     state.time=b.dataset.time; render();
   }); });
-  [nama,tanggal,catatan].forEach(function(el){ el.addEventListener('input',render); el.addEventListener('change',render); });
+  [nama,wa,tanggal,catatan].forEach(function(el){ el.addEventListener('input',render); el.addEventListener('change',render); });
   var wanted=new URLSearchParams(location.search).get('treatment');
   if(wanted){ select.value=wanted; select.dispatchEvent(new Event('change')); }
   render();

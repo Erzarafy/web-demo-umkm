@@ -46,7 +46,7 @@ document.addEventListener('click', function(e){
 });
 </script>
 <style>
-:root{--ink:#2b1b12;--brown:#5d3d28;--gold:#a87f52;--gold2:#c8a678;--cream:#faf6ef;--cream2:#f3eadd;--mut:#6f5b4c;--line:#e3d5c2;--ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.25,1,.5,1)}
+:root{--ink:#2b1b12;--brown:#5d3d28;--gold:#8a6238;--gold2:#c8a678;--cream:#faf6ef;--cream2:#f3eadd;--mut:#6f5b4c;--line:#e3d5c2;--ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.25,1,.5,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;padding-bottom:82px;overflow-x:hidden}
@@ -137,6 +137,8 @@ header.scrolled nav .btn{color:#fff}
 .babor-strip figure{margin:0;overflow:hidden;border-radius:14px;aspect-ratio:4/4.4}
 .babor-strip img{width:100%;height:100%;object-fit:cover}
 @media(max-width:900px){.babor-strip{grid-template-columns:1fr 1fr}.babor-strip>div{grid-column:span 2}}
+.sticky-cta{display:none}
+@media(max-width:900px){.sticky-cta{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:104px;z-index:67;background:var(--ink);color:#fff;text-decoration:none;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:15px 28px;border-radius:999px;white-space:nowrap;box-shadow:0 16px 38px rgba(43,27,18,.30)}}
 .amb-head{max-width:640px}
 .amb-head .lead{margin-top:16px}
 .ambience{display:grid;grid-template-columns:7fr 5fr;gap:28px;margin-top:48px;align-items:start}
@@ -302,7 +304,7 @@ footer a:hover{color:#fff}
 <header><div class="wrap bar">
 <a class="brand" href="" aria-label="Charme Clinic Aesthetic and Wellness, kembali ke beranda">
 <img class="logo-putih" src="img/logo-putih.png" alt="Logo Charme Aesthetic and Wellness">
-<img class="logo-gelap" src="img/logo-gelap-rapat.png" alt="" aria-hidden="true">
+<img class="logo-gelap" src="img/logo-gelap-rapat.png" alt="Logo Charme Aesthetic and Wellness">
 </a>
 <nav>
 <a href="" class="active">Beranda</a>
@@ -368,7 +370,7 @@ footer a:hover{color:#fff}
 <figure><img src="img/bundling-babor-v2.jpg" alt="BABOR Gentle Cleansing Cream di Charme Clinic" loading="lazy"></figure>
 <figure><img src="img/bundling-produk-v2.jpg" alt="BABOR Deep Cleansing Foam di Charme Clinic" loading="lazy"></figure>
 </div>
-<div class="note" data-reveal>Masih ada lima paket Big Deals akhir tahun dan pricelist lengkap 148 treatment dalam 16 kategori, dari Basic Facial Rp129.000 sampai Profhilo Structura Rp8.700.000. Seluruhnya tampil terbuka di halaman Treatment &amp; Pricelist.</div>
+<div class="note" data-reveal>Masih ada lima paket Big Deals akhir tahun dan pricelist lengkap 148 treatment dalam 16 kategori, dari Basic Facial Rp129.000 sampai Profhilo Structura Rp8.700.000. Seluruhnya tampil terbuka di halaman Treatment &amp; Pricelist. Lihat juga <a href="facial-solo/">facial di Solo</a>, <a href="skin-booster-solo/">skin booster di Solo</a>, dan <a href="akupunktur-solo/">akupunktur di Solo</a>.</div>
 </div></section>
 
 <section id="dokter"><div class="wrap">

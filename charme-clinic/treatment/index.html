@@ -46,7 +46,7 @@ document.addEventListener('click', function(e){
 });
 </script>
 <style>
-:root{--ink:#2b1b12;--brown:#5d3d28;--gold:#a87f52;--gold2:#c8a678;--cream:#faf6ef;--cream2:#f3eadd;--mut:#6f5b4c;--line:#e3d5c2;--ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.25,1,.5,1)}
+:root{--ink:#2b1b12;--brown:#5d3d28;--gold:#8a6238;--gold2:#c8a678;--cream:#faf6ef;--cream2:#f3eadd;--mut:#6f5b4c;--line:#e3d5c2;--ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.25,1,.5,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;padding-bottom:82px;overflow-x:hidden}
@@ -137,6 +137,8 @@ header.scrolled nav .btn{color:#fff}
 .babor-strip figure{margin:0;overflow:hidden;border-radius:14px;aspect-ratio:4/4.4}
 .babor-strip img{width:100%;height:100%;object-fit:cover}
 @media(max-width:900px){.babor-strip{grid-template-columns:1fr 1fr}.babor-strip>div{grid-column:span 2}}
+.sticky-cta{display:none}
+@media(max-width:900px){.sticky-cta{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:104px;z-index:67;background:var(--ink);color:#fff;text-decoration:none;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:15px 28px;border-radius:999px;white-space:nowrap;box-shadow:0 16px 38px rgba(43,27,18,.30)}}
 .amb-head{max-width:640px}
 .amb-head .lead{margin-top:16px}
 .ambience{display:grid;grid-template-columns:7fr 5fr;gap:28px;margin-top:48px;align-items:start}
@@ -302,7 +304,7 @@ footer a:hover{color:#fff}
 <header><div class="wrap bar">
 <a class="brand" href="../" aria-label="Charme Clinic Aesthetic and Wellness, kembali ke beranda">
 <img class="logo-putih" src="../img/logo-putih.png" alt="Logo Charme Aesthetic and Wellness">
-<img class="logo-gelap" src="../img/logo-gelap-rapat.png" alt="" aria-hidden="true">
+<img class="logo-gelap" src="../img/logo-gelap-rapat.png" alt="Logo Charme Aesthetic and Wellness">
 </a>
 <nav>
 <a href="../">Beranda</a>
@@ -764,7 +766,7 @@ footer a:hover{color:#fff}
 <h2>Hal yang sering <em>ditanyakan</em></h2></div>
 <div class="faq" data-reveal-group><details><summary><span>Berapa harga facial di Charme Clinic Solo?</span><span class="toggle">Lihat jawaban</span></summary><p>Facial di Charme mulai Rp129.000 untuk Basic Facial 60 sampai 90 menit. Acne Facial Rp149.000, Barrier Facial dan Glow Facial Rp179.000, Signature Facial 120 menit Rp449.000, menurut pricelist resmi Charme.</p></details><details><summary><span>Berapa harga skinbooster di Charme Clinic Solo?</span><span class="toggle">Lihat jawaban</span></summary><p>Skinbooster di Charme mulai Rp499.000 untuk Flek Fighter Booster pada kategori Skinbooster Series. Skinbooster reguler seperti Rejuran, Profhilo, dan Nucleofil Strong berkisar Rp1.499.000 sampai Rp8.700.000, dan banyak di antaranya berlabel free facial di pricelist resmi.</p></details><details><summary><span>Apakah treatment di Charme harus konsultasi dokter dulu?</span><span class="toggle">Lihat jawaban</span></summary><p>Treatment tertentu memerlukan konsultasi dokter terlebih dahulu, termasuk program slimming, vaksin, dan treatment injeksi. Konsultasi memastikan treatment sesuai kondisi Anda sebelum reservasi dikonfirmasi.</p></details><details><summary><span>Apakah ada downtime setelah treatment?</span><span class="toggle">Lihat jawaban</span></summary><p>Downtime berbeda tiap treatment. Facial umumnya tanpa downtime berarti, sedangkan treatment seperti peeling, microneedling, dan injeksi dapat menimbulkan kemerahan sementara. Dokter akan menjelaskan perkiraan pemulihan sebelum treatment dimulai.</p></details><details><summary><span>Berapa kali treatment perlu diulang?</span><span class="toggle">Lihat jawaban</span></summary><p>Jumlah sesi bergantung pada treatment dan kondisi kulit masing-masing. Dokter akan menyarankan rencana sesi saat konsultasi, dan Anda dapat memilih mengambil satu sesi dulu tanpa paket.</p></details><details><summary><span>Bagaimana cara reservasi dan konfirmasi harga akhir?</span><span class="toggle">Lihat jawaban</span></summary><p>Pilih treatment di daftar harga ini untuk masuk ke halaman reservasi, atau kirim ringkasannya ke WhatsApp Charme di 0813-3099-993. Harga akhir dan ketersediaan jadwal dikonfirmasi admin sebelum kedatangan.</p></details></div>
 </div></section>
-</main>
+<a class="sticky-cta" href="../reservasi/">Reservasi Treatment</a></main>
 <footer><div class="wrap cols">
 <div><img src="../img/logo-putih.png" alt="Logo Charme Aesthetic and Wellness">
 <p>Charme Clinic Aesthetic &amp; Wellness, klinik kecantikan di Laweyan, Solo. Treatment dan harga promo terbuka, reservasi terstruktur ke WhatsApp.</p></div>
