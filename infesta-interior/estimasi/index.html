@@ -182,6 +182,14 @@ input[type=range]{width:100%;accent-color:var(--gold);height:34px}
 .ringkasan .btn{width:100%;margin-top:22px;background:var(--wa);border-color:var(--wa);color:#fff}
 .ringkasan .btn:hover{background:#178a43;border-color:#178a43}
 .ringkasan .btn svg{width:21px;height:21px;fill:#fff}
+.field .jelas{font-weight:500;color:var(--mut);font-size:13.5px;line-height:1.5;margin:-2px 0 10px}
+.kota-wrap{position:relative}
+.kota-list{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #d8c6a8;border-radius:14px;box-shadow:0 18px 40px rgba(60,45,25,.16);overflow:hidden;z-index:40;display:none}
+.kota-list.tampil{display:block}
+.kota-list button{display:block;width:100%;text-align:left;font:inherit;font-size:14.5px;color:var(--ink);background:#fff;border:0;border-bottom:1px solid #f0e4cf;padding:12px 16px;cursor:pointer;line-height:1.4}
+.kota-list button:last-child{border-bottom:0}
+.kota-list button:hover,.kota-list button.aktif{background:#f7f0df}
+.kota-kosong{padding:12px 16px;font-size:14px;color:var(--mut)}
 .error{display:none;background:#fbeae8;border:1px solid #e5b3ad;color:#8c2f26;border-radius:14px;padding:14px 18px;font-size:14.5px;margin-top:18px}
 .error.tampil{display:block}
 html.js-motion [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:var(--d,0ms)}
@@ -299,13 +307,13 @@ html.js-motion .hero-foto .utama{animation:zoom 1.6s var(--ease) both}
 <section class="page-hero"><div class="wrap">
 <span class="label hero-anim">Estimasi dan survei</span>
 <h1 class="hero-anim" style="--d:90ms"><span class="sr-only">Estimasi biaya dan survei gratis jasa interior Surabaya dan Sidoarjo. </span>Hitung dulu, survei kemudian, tanpa kewajiban.</h1>
-<p class="lead hero-anim" style="--d:200ms">Pilih jenis pekerjaan dan ukuran perkiraan, estimasi langsung tampil dari harga publik Infesta Interior. Setelah itu isi data survei, dan ringkasan lengkapnya terkirim ke WhatsApp 085-606060-911. Survei area Surabaya dan Sidoarjo gratis.</p>
+<p class="lead hero-anim" style="--d:200ms">Pilih jenis pekerjaan dan panjang yang mau dibuat, perkiraan biayanya langsung tampil dari harga publik Infesta Interior. Setelah itu isi data survei, dan ringkasan lengkapnya terkirim ke WhatsApp 085-606060-911. Survei area Surabaya dan Sidoarjo gratis.</p>
 </div></section>
 
 <section style="padding-top:20px"><div class="wrap form-grid">
 <div class="panel" data-reveal>
 <h3>Kebutuhan ruangan Anda</h3>
-<p class="sub">Boleh lebih dari satu kebutuhan, misalnya kitchen set dan wardrobe sekaligus. Ukuran awal boleh perkiraan, pengukuran pastinya saat survei.</p>
+<p class="sub">Boleh lebih dari satu kebutuhan, misalnya kitchen set dan wardrobe sekaligus. Panjangnya perkiraan saja tidak apa-apa, ukuran pastinya diukur tim saat survei.</p>
 <div id="item-list"></div>
 <button type="button" class="btn ghost" id="tambah-item" style="margin-bottom:26px">Tambah kebutuhan lain</button>
 
@@ -319,7 +327,10 @@ html.js-motion .hero-foto .utama{animation:zoom 1.6s var(--ease) both}
 <p class="sub">Jadwal di bawah adalah pilihan contoh untuk memudahkan pengaturan. Jadwal pastinya dikonfirmasi tim Infesta Interior melalui WhatsApp.</p>
 <div class="dua">
 <div class="field"><label for="nama">Nama Anda</label><input type="text" id="nama" placeholder="Nama lengkap" autocomplete="name"></div>
-<div class="field"><label for="kota">Kota atau area lokasi</label><input type="text" id="kota" placeholder="Contoh: Sidoarjo kota"></div>
+<div class="field"><label for="kota">Kota atau kecamatan lokasi survei</label>
+<p class="jelas">Ketik nama kota atau kecamatan Anda, lalu pilih dari daftar yang muncul.</p>
+<div class="kota-wrap"><input type="text" id="kota" placeholder="Contoh: ketik Surabaya atau Waru" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="kota-list" aria-autocomplete="list">
+<div class="kota-list" id="kota-list" role="listbox"></div></div></div>
 </div>
 <div class="dua">
 <div class="field"><label for="hari">Pilihan hari survei <span class="hint">(contoh)</span></label>
@@ -347,7 +358,7 @@ html.js-motion .hero-foto .utama{animation:zoom 1.6s var(--ease) both}
 <div class="baris" id="baris-promo" style="display:none"><span>Promo diskon 7 persen</span><b id="nilai-promo">Rp0</b></div>
 <p class="kecil" style="margin-top:14px">Estimasi sesudah promo, bila slot masih tersedia</p>
 <p class="total" id="total-akhir">Rp0</p>
-<p class="kecil">Dihitung dari harga publik Infesta Interior per meter. Material, finishing, dan ukuran final dikonfirmasi saat survei, sehingga harga akhir dapat berbeda.</p>
+<p class="kecil">Dihitung dari harga publik Infesta Interior per meter. Bahan, lapisan akhir (finishing), dan ukuran pastinya dikonfirmasi saat survei, sehingga harga akhir dapat berbeda.</p>
 <button type="button" class="btn" id="kirim"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 .9 1-3.9-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg> Kirim ringkasan ke WhatsApp</button>
 <p class="kecil" style="margin-top:14px;text-align:center">Terkirim ke 085-606060-911. Tidak ada pembayaran di halaman ini.</p>
 </aside>
@@ -362,12 +373,13 @@ html.js-motion .hero-foto .utama{animation:zoom 1.6s var(--ease) both}
 <option value="wardrobe">Wardrobe, Rp2.300.000 per meter</option>
 <option value="backdrop">Backdrop, Rp1.300.000 per meter</option>
 </select></div>
-<div class="field"><label>Ukuran perkiraan <span class="hint">(meter lari, boleh perkiraan awal)</span></label>
+<div class="field"><label>Panjang yang mau dibuat (meter)</label>
+<p class="jelas meter-jelas">Perkiraan saja tidak apa-apa. Contohnya kitchen set sepanjang dinding dapur 3 meter. Ukuran pastinya diukur tim saat survei.</p>
 <div class="meter-row">
-<input type="range" class="meter-range" min="0.5" max="15" step="0.5" value="3" aria-label="Ukuran dalam meter">
-<input type="number" class="meter-num" min="0" max="100" step="0.1" value="3" aria-label="Ukuran dalam meter, angka">
+<input type="range" class="meter-range" min="0.5" max="15" step="0.5" value="3" aria-label="Panjang yang mau dibuat, dalam meter">
+<input type="number" class="meter-num" min="0" max="100" step="0.1" value="3" aria-label="Panjang yang mau dibuat, dalam meter, angka">
 </div></div>
-<div class="field" style="margin-bottom:6px"><label>Pilihan material atau finishing <span class="hint">(kebutuhan, dikonfirmasi saat survei)</span></label>
+<div class="field" style="margin-bottom:6px"><label>Bahan dan lapisan akhir (finishing) <span class="hint">boleh belum tahu, dibahas saat survei</span></label>
 <select class="material">
 <option>Belum tahu, minta rekomendasi</option>
 <option>HPL</option>
@@ -376,7 +388,7 @@ html.js-motion .hero-foto .utama{animation:zoom 1.6s var(--ease) both}
 <option>Melamin</option>
 <option>Lainnya, dibahas saat survei</option>
 </select></div>
-<p style="font-weight:700;color:var(--gold)">Subtotal estimasi: <span class="item-subtotal">-</span></p>
+<p style="font-weight:700;color:var(--gold)">Perkiraan biaya kebutuhan ini: <span class="item-subtotal">-</span></p>
 </div>
 </template>
 
@@ -426,10 +438,16 @@ html.js-motion .hero-foto .utama{animation:zoom 1.6s var(--ease) both}
 })();
 </script>
 
+<script src="../wilayah.js"></script>
 <script>
 (function(){
   var HARGA = {kitchen:2300000, wardrobe:2300000, backdrop:1300000};
   var NAMA = {kitchen:'Kitchen set', wardrobe:'Wardrobe', backdrop:'Backdrop'};
+  var JELAS = {
+    kitchen:'Perkiraan saja tidak apa-apa. Contohnya kitchen set sepanjang dinding dapur 3 meter. Ukuran pastinya diukur tim saat survei.',
+    wardrobe:'Perkiraan saja tidak apa-apa. Contohnya lemari selebar 2 meter di dinding kamar. Ukuran pastinya diukur tim saat survei.',
+    backdrop:'Perkiraan saja tidak apa-apa. Contohnya backdrop selebar dinding TV 3 meter. Ukuran pastinya diukur tim saat survei.'
+  };
   var list = document.getElementById('item-list');
   var tpl = document.getElementById('item-template');
   var promo = document.getElementById('promo');
@@ -464,7 +482,7 @@ html.js-motion .hero-foto .utama{animation:zoom 1.6s var(--ease) both}
       kanan.textContent = it.meter > 0 ? rupiah(sub) : '-';
       div.appendChild(kiri); div.appendChild(kanan);
       baris.appendChild(div);
-      it.el.querySelector('.item-subtotal').textContent = it.meter > 0 ? rupiah(sub) : 'Isi ukuran untuk melihat subtotal';
+      it.el.querySelector('.item-subtotal').textContent = it.meter > 0 ? rupiah(sub) : 'Isi panjangnya untuk melihat perkiraan biaya';
     });
     var diskon = promo.checked ? total * 0.07 : 0;
     document.getElementById('total-awal').textContent = rupiah(total);
@@ -483,7 +501,10 @@ html.js-motion .hero-foto .utama{animation:zoom 1.6s var(--ease) both}
       if(!isNaN(v)){ slider.value = Math.min(15, Math.max(0.5, v)); }
       hitung();
     });
-    el.querySelector('.jenis').addEventListener('change', hitung);
+    el.querySelector('.jenis').addEventListener('change', function(){
+      el.querySelector('.meter-jelas').textContent = JELAS[el.querySelector('.jenis').value];
+      hitung();
+    });
     el.querySelector('.material').addEventListener('change', hitung);
     el.querySelector('.hapus').addEventListener('click', function(){
       if(list.querySelectorAll('.item').length > 1){ el.remove(); renumber(); hitung(); }
@@ -501,6 +522,7 @@ html.js-motion .hero-foto .utama{animation:zoom 1.6s var(--ease) both}
     counter++;
     var node = tpl.content.firstElementChild.cloneNode(true);
     node.querySelector('.jenis').value = jenis || 'kitchen';
+    node.querySelector('.meter-jelas').textContent = JELAS[node.querySelector('.jenis').value];
     node.querySelector('.meter-num').value = meter || 3;
     node.querySelector('.meter-range').value = meter || 3;
     list.appendChild(node);
@@ -511,14 +533,74 @@ html.js-motion .hero-foto .utama{animation:zoom 1.6s var(--ease) both}
   promo.addEventListener('change', hitung);
   tambah('kitchen', 3);
 
+  var kotaInput = document.getElementById('kota');
+  var kotaList = document.getElementById('kota-list');
+  var kotaTerpilih = '';
+  var kotaAktif = -1;
+  function tutupKota(){ kotaList.classList.remove('tampil'); kotaInput.setAttribute('aria-expanded','false'); kotaAktif = -1; }
+  function tandaiKota(){
+    Array.prototype.forEach.call(kotaList.querySelectorAll('button'), function(b, i){
+      b.classList.toggle('aktif', i === kotaAktif);
+    });
+  }
+  function pilihKota(label){
+    kotaTerpilih = label;
+    kotaInput.value = label;
+    tutupKota();
+  }
+  function tampilKota(){
+    var q = kotaInput.value.trim();
+    if(q !== kotaTerpilih){ kotaTerpilih = ''; }
+    if(q.length < 2 || !window.WILAYAH){ tutupKota(); return; }
+    var hasil = window.WILAYAH.cari(q, 8);
+    kotaList.innerHTML = '';
+    kotaAktif = -1;
+    if(!hasil.length){
+      var kosong = document.createElement('div');
+      kosong.className = 'kota-kosong';
+      kosong.textContent = 'Tidak ditemukan. Coba ketik nama kota atau kecamatan lain.';
+      kotaList.appendChild(kosong);
+    } else {
+      hasil.forEach(function(label){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('role','option');
+        b.textContent = label;
+        b.addEventListener('mousedown', function(ev){ ev.preventDefault(); pilihKota(label); });
+        kotaList.appendChild(b);
+      });
+    }
+    kotaList.classList.add('tampil');
+    kotaInput.setAttribute('aria-expanded','true');
+  }
+  kotaInput.addEventListener('input', tampilKota);
+  kotaInput.addEventListener('focus', tampilKota);
+  kotaInput.addEventListener('blur', function(){ setTimeout(tutupKota, 120); });
+  kotaInput.addEventListener('keydown', function(ev){
+    var tombol = kotaList.querySelectorAll('button');
+    if(ev.key === 'ArrowDown' || ev.key === 'ArrowUp'){
+      ev.preventDefault();
+      if(!kotaList.classList.contains('tampil')){ tampilKota(); return; }
+      kotaAktif = ev.key === 'ArrowDown'
+        ? Math.min(tombol.length - 1, kotaAktif + 1)
+        : Math.max(0, kotaAktif - 1);
+      tandaiKota();
+    } else if(ev.key === 'Enter' && kotaAktif > -1 && tombol[kotaAktif]){
+      ev.preventDefault();
+      pilihKota(tombol[kotaAktif].textContent);
+    } else if(ev.key === 'Escape'){
+      tutupKota();
+    }
+  });
+
   document.getElementById('kirim').addEventListener('click', function(){
     var h = hitung();
     var nama = document.getElementById('nama').value.trim();
-    var kota = document.getElementById('kota').value.trim();
+    var kota = kotaTerpilih;
     var masalah = [];
-    if(h.valid === 0){ masalah.push('isi ukuran minimal satu kebutuhan'); }
+    if(h.valid === 0){ masalah.push('isi panjang minimal satu kebutuhan'); }
     if(!nama){ masalah.push('isi nama Anda'); }
-    if(!kota){ masalah.push('isi kota atau area lokasi'); }
+    if(!kota){ masalah.push('pilih kota atau kecamatan lokasi survei dari daftar yang muncul saat Anda mengetik'); }
     if(masalah.length){
       errorBox.textContent = 'Mohon ' + masalah.join(', ') + ' sebelum mengirim.';
       errorBox.classList.add('tampil');

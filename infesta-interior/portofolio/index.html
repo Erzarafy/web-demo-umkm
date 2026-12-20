@@ -149,7 +149,9 @@ footer a:hover{color:#fff}
 .page-hero{padding:58px 0 10px}
 .page-hero .lead{margin-top:18px}
 .contoh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
-.contoh{background:var(--dark);color:#f3ead9;border-radius:22px;padding:28px 26px;display:flex;flex-direction:column;gap:8px;transition:transform .3s var(--ease2)}
+.contoh{background:var(--dark);color:#f3ead9;border-radius:22px;padding:0 0 26px;overflow:hidden;display:flex;flex-direction:column;gap:8px;transition:transform .3s var(--ease2)}
+.contoh img{width:100%;height:160px;object-fit:cover;display:block;margin-bottom:14px}
+.contoh h3,.contoh span,.contoh b{padding-left:26px;padding-right:26px}
 .contoh:hover{transform:translateY(-6px)}
 .contoh b{font-family:var(--serif);font-size:27px;color:var(--gold2);margin-top:auto;padding-top:14px}
 .contoh span{color:#ddd0ba;font-size:14.5px}
@@ -222,7 +224,7 @@ html.js-motion .hero-foto .utama{animation:zoom 1.6s var(--ease) both}
  .galeri figcaption{font-size:13.5px;padding:26px 13px 11px}
  .kerja-grid>img{height:400px}
  .contoh-grid{grid-template-columns:1fr 1fr;gap:14px}
- .contoh{padding:22px 20px}.contoh b{font-size:21px}
+ .contoh{padding-bottom:20px}.contoh img{height:110px}.contoh h3,.contoh span,.contoh b{padding-left:18px;padding-right:18px}.contoh b{font-size:21px}
  .panel{padding:24px 20px}
  .dua{grid-template-columns:1fr}
  .meter-row{grid-template-columns:1fr 104px;gap:10px}
@@ -322,7 +324,7 @@ html.js-motion .hero-foto .utama{animation:zoom 1.6s var(--ease) both}
 
 <table class="tabel" data-reveal>
 <tr><th>Jenis pekerjaan</th><th>Harga publik per meter</th><th>Keterangan</th></tr>
-<tr><td><b>Kitchen set custom</b></td><td class="harga">Rp2.300.000</td><td>Per meter lari, mengikuti ukuran dan kebutuhan dapur Anda.</td></tr>
+<tr><td><b>Kitchen set custom</b></td><td class="harga">Rp2.300.000</td><td>Per meter panjang kitchen set, mengikuti kebutuhan dapur Anda.</td></tr>
 <tr><td><b>Wardrobe custom</b></td><td class="harga">Rp2.300.000</td><td>Per meter, susunan rak dan laci disesuaikan dengan isi lemari.</td></tr>
 <tr><td><b>Backdrop custom</b></td><td class="harga">Rp1.300.000</td><td>Per meter, untuk backdrop TV dan dinding aksen ruangan.</td></tr>
 </table>
@@ -335,10 +337,10 @@ html.js-motion .hero-foto .utama{animation:zoom 1.6s var(--ease) both}
 <h2 data-reveal style="--d:70ms">Gambaran biaya proyek yang pernah dikerjakan.</h2>
 <p class="lead" data-reveal style="--d:140ms">Contoh berikut diumumkan Infesta Interior melalui video resmi mereka. Total biaya ruangan Anda mengikuti ukuran, material, dan jumlah pekerjaan, sehingga angka ini hanya gambaran awal.</p>
 <div class="contoh-grid">
-<article class="contoh" data-reveal style="--d:0ms"><h3>Kitchen set</h3><span>Contoh total proyek kitchen set yang diumumkan Infesta Interior.</span><b>Rp50.000.000</b></article>
-<article class="contoh" data-reveal style="--d:80ms"><h3>Lemari custom</h3><span>Contoh total proyek lemari custom dari video resmi mereka.</span><b>Rp33.000.000</b></article>
-<article class="contoh" data-reveal style="--d:160ms"><h3>Backdrop TV</h3><span>Contoh total proyek backdrop TV untuk ruang keluarga.</span><b>Rp26.000.000</b></article>
-<article class="contoh" data-reveal style="--d:240ms"><h3>Divan dan wall moulding</h3><span>Contoh total proyek divan dan wall moulding kamar.</span><b>Rp20.000.000</b></article></div>
+<article class="contoh" data-reveal style="--d:0ms"><img src="../img/layanan-kitchen.jpg" alt="Kitchen set custom hasil Infesta Interior Surabaya contoh total proyek" loading="lazy"><h3>Kitchen set</h3><span>Contoh total proyek kitchen set yang diumumkan Infesta Interior.</span><b>Rp50.000.000</b></article>
+<article class="contoh" data-reveal style="--d:80ms"><img src="../img/port-wardrobe.jpg" alt="Wardrobe dan lemari custom hasil Infesta Interior Sidoarjo contoh total proyek" loading="lazy"><h3>Lemari custom</h3><span>Contoh total proyek lemari custom dari video resmi mereka.</span><b>Rp33.000.000</b></article>
+<article class="contoh" data-reveal style="--d:160ms"><img src="../img/hero-backdrop.jpg" alt="Backdrop TV panel kayu hasil Infesta Interior Surabaya contoh total proyek" loading="lazy"><h3>Backdrop TV</h3><span>Contoh total proyek backdrop TV untuk ruang keluarga.</span><b>Rp26.000.000</b></article>
+<article class="contoh" data-reveal style="--d:240ms"><img src="../img/layanan-kamar.jpg" alt="Kamar dengan divan dan wall moulding hasil Infesta Interior contoh total proyek" loading="lazy"><h3>Divan dan wall moulding</h3><span>Contoh total proyek divan dan wall moulding kamar.</span><b>Rp20.000.000</b></article></div>
 </div></section>
 
 <section><div class="wrap">
