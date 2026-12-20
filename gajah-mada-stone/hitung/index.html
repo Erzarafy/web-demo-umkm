@@ -400,7 +400,7 @@ footer ul{list-style:none;display:grid;gap:9px;font-size:15px}
   </form>
 
   <aside class="summary" aria-label="Ringkasan kebutuhan">
-   <div class="ph"><img id="sum-img" src="../img/bianco-olympic.jpg" alt="Slab pilihan"></div>
+   <div class="ph"><img id="sum-img" src="../img/bianco-olympic.jpg?v=2" alt="Slab pilihan"></div>
    <h3 id="sum-name">Bianco Olympic Blok 126</h3>
    <p class="sub" id="sum-sub">Marmer · Putih</p>
    <div class="sum-row"><span>Area</span><b id="sum-use">Lantai</b></div>
@@ -445,7 +445,7 @@ footer ul{list-style:none;display:grid;gap:9px;font-size:15px}
   var cabang=document.getElementById('cabang').value;
   var kota=document.getElementById('kota').value.trim();
   var catatan=document.getElementById('catatan').value.trim();
-  document.getElementById('sum-img').src='../img/'+slabEl.value+'.jpg';
+  document.getElementById('sum-img').src='../img/'+slabEl.value+'.jpg?v=2';
   document.getElementById('sum-img').alt='Slab '+s.name;
   document.getElementById('sum-name').textContent=s.name;
   document.getElementById('sum-sub').textContent=s.type+' · '+s.color+(s.stock?' · '+s.stock:'');
