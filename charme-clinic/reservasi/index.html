@@ -140,6 +140,28 @@ header.scrolled nav .btn{color:#fff}
 .sticky-cta{display:none}
 @media(max-width:900px){.sticky-cta{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:104px;z-index:67;background:var(--ink);color:#fff;text-decoration:none;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:15px 28px;border-radius:999px;white-space:nowrap;box-shadow:0 16px 38px rgba(43,27,18,.30)}}
 .dark-sec h2 em,.dark-sec h1 em{color:var(--gold2)}
+
+.stage{position:relative;overflow:hidden;padding:0 0 30px;background:radial-gradient(900px 520px at 50% 38%,rgba(200,166,120,.30),transparent 65%),linear-gradient(#2b1b12,#241610)}
+.stage:before{content:"CHARME";position:absolute;top:22px;right:30px;font-family:var(--serif);font-size:14px;letter-spacing:.55em;color:rgba(232,207,159,.55);z-index:3}
+.stage .main{position:relative;height:600px;overflow:hidden;touch-action:pan-y}
+.stage .main img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .6s ease,transform 6s ease}
+.stage .cap{position:absolute;left:0;right:0;bottom:0;padding:90px 36px 28px;background:linear-gradient(transparent,rgba(43,27,18,.78));color:#faf6ef;display:flex;justify-content:space-between;align-items:end}
+.stage .cap small{letter-spacing:.22em;font-size:11px;text-transform:uppercase;color:#e8cf9f}
+.stage .cap b{display:block;font-family:var(--serif);font-weight:400;font-size:38px;margin-top:6px}
+.stage .cap .num{font-family:var(--serif);font-size:22px}
+.stage .prog{height:2px;background:rgba(250,246,239,.25);margin:20px 32px 16px}
+.stage .prog i{display:block;height:100%;width:16.6%;background:#c8a678;transition:width .6s ease}
+.stage .strip{display:flex;gap:14px;padding:0 32px;overflow-x:auto;scrollbar-width:none}
+.stage .strip::-webkit-scrollbar{display:none}
+.stage .strip figure{flex:1;margin:0;opacity:.55;cursor:pointer;min-width:0}
+.stage .strip figure.sel{opacity:1;outline:2px solid #c8a678;outline-offset:3px}
+.stage .strip img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.stage .strip figcaption{color:#e8cf9f;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+.wave{display:block;width:100%;height:150px}
+@keyframes ombak{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+.wave path{animation:ombak 7s ease-in-out infinite alternate}
+@media(max-width:700px){.stage .main{height:460px}.stage .cap{padding:70px 20px 20px}.stage .cap b{font-size:26px}
+.stage .prog{margin-left:16px;margin-right:16px}.stage .strip{padding:0 16px}.stage .strip figure{flex:0 0 30%}.stage .strip figcaption{display:none}.wave{height:100px}}
 .amb-head{max-width:640px}
 .amb-head .lead{margin-top:16px}
 .ambience{display:grid;grid-template-columns:7fr 5fr;gap:28px;margin-top:48px;align-items:start}
@@ -575,6 +597,29 @@ footer a:hover{color:#fff}
     function sync(){ if(t) t.textContent=d.open?'Tutup':'Lihat jawaban'; }
     d.addEventListener('toggle',sync); sync();
   });
+
+  var stageFigs=document.querySelectorAll('#stage-strip figure');
+  if(stageFigs.length){
+    var sImg=document.getElementById('stage-img'),sCap=document.getElementById('stage-cap'),
+        sNum=document.getElementById('stage-num'),sProg=document.getElementById('stage-prog'),cur=0;
+    function show(i){
+      cur=(i+stageFigs.length)%stageFigs.length;
+      stageFigs.forEach(function(f,j){f.classList.toggle('sel',j===cur);});
+      sImg.style.opacity='0';
+      setTimeout(function(){
+        sImg.src=stageFigs[cur].dataset.src; sCap.textContent=stageFigs[cur].dataset.cap;
+        sNum.textContent=('0'+(cur+1))+' / 06'; sProg.style.width=((cur+1)/6*100)+'%';
+        sImg.style.opacity='1';
+      },220);
+    }
+    stageFigs.forEach(function(f,i){f.addEventListener('click',function(){show(i);});});
+    var sx=null,main=document.getElementById('stage-main');
+    main.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+    main.addEventListener('touchend',function(e){
+      if(sx===null)return; var dx=e.changedTouches[0].clientX-sx;
+      if(Math.abs(dx)>40)show(cur+(dx<0?1:-1)); sx=null;
+    },{passive:true});
+  }
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce || typeof gsap==='undefined') return;
   document.documentElement.classList.add('js-motion');
