@@ -192,6 +192,11 @@ a.row:hover{background:#f6efe3}
 .hasil-cari button{display:flex;justify-content:space-between;gap:16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 20px;font:inherit;cursor:pointer;color:var(--ink)}
 .hasil-cari button:last-child{border:0}.hasil-cari small{color:var(--gold)}
 .kat-detail .row{cursor:pointer}.kat-detail .row.sel{background:#faf1df;border-radius:10px;padding-left:14px;padding-right:14px}
+
+@keyframes goyang{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.goyang{animation:goyang .45s ease}
+.pesan-tolak{display:none;background:#f7e8e4;border:1px solid #d9a08f;color:#7a3524;border-radius:12px;padding:13px 18px;margin-top:14px;font-size:14.5px}
+.pesan-tolak.show{display:block}
 .lanjut-bar{display:none}
 @media(max-width:700px){.lanjut-bar{display:flex;position:fixed;left:14px;right:14px;bottom:64px;z-index:60;background:var(--espresso,#2b1b12);color:#faf6ef;border-radius:999px;padding:14px 20px;align-items:center;gap:12px;box-shadow:0 18px 38px rgba(43,27,18,.35);cursor:pointer;border:0;font:inherit;text-align:left}
 .lanjut-bar b{font-size:14px}.lanjut-bar span{margin-left:auto;font-size:13px;color:#e8cf9f;white-space:nowrap}}
@@ -394,13 +399,13 @@ footer a:hover{color:#fff}
 <div class="row"><span>Tanggal</span><b id="sum-tanggal">-</b></div>
 <div class="row"><span>Jam contoh</span><b id="sum-jam">-</b></div>
 <a class="btn" id="kirim" href="https://wa.me/628133099993" target="_blank" rel="noopener">Kirim ke WhatsApp Charme</a>
+<p class="pesan-tolak" id="pesan-tolak"></p>
 <small>Harga promo berlaku sampai 31 Desember 2026 dan perlu konfirmasi admin. Mengirim ringkasan ini belum mengunci jadwal, admin akan membalas untuk konfirmasi.</small>
 <img src="../img/treatment-akupunktur.jpg" alt="Treatment akupunktur bersama dr. Adela di Charme Clinic Solo" loading="lazy" style="border-radius:18px;margin-top:20px;aspect-ratio:4/3;object-fit:cover;width:100%">
 </aside>
 </div>
 </div></section>
 <button type="button" class="lanjut-bar" id="lanjut-bar"><b id="lanjut-nama">Pilih treatment dulu</b><span>Lanjut isi data</span></button>
-<div class="mini-summary"><div><b id="mini-treatment">Belum memilih treatment</b><span id="mini-price">Pilih treatment untuk melihat harga promo</span></div><a id="mini-kirim" href="https://wa.me/628133099993" target="_blank" rel="noopener">Kirim</a></div>
 
 <section><div class="wrap">
 <div style="text-align:center" data-reveal><span class="label">Pertanyaan umum</span>
@@ -441,9 +446,9 @@ footer a:hover{color:#fff}
     lines.push('','Mohon info ketersediaan jadwalnya. Terima kasih.');
     var href='https://wa.me/628133099993?text='+encodeURIComponent(lines.join('\n'));
     document.getElementById('kirim').href=href;
-    document.getElementById('mini-kirim').href=href;
-    document.getElementById('mini-treatment').textContent=state.name||'Belum memilih treatment';
-    document.getElementById('mini-price').textContent=state.price?('Harga promo '+state.price):'Pilih treatment untuk melihat harga promo';
+    
+    
+    
   }
 
   function pilih(slug,scroll){
@@ -497,6 +502,24 @@ footer a:hover{color:#fff}
   [nama,wa,tanggal,catatan].forEach(function(el){ el.addEventListener('input',render); el.addEventListener('change',render); });
   var wanted=new URLSearchParams(location.search).get('treatment');
   if(wanted){ pilih(wanted,false); }
+
+  document.getElementById('kirim').addEventListener('click',function(e){
+    var kurang=[];
+    if(!state.name)kurang.push('treatment');
+    if(!nama.value.trim())kurang.push('nama');
+    if(wa.value.replace(/[^0-9]/g,'').length<9)kurang.push('nomor WhatsApp');
+    if(!tanggal.value)kurang.push('tanggal');
+    if(!state.time)kurang.push('jam');
+    if(kurang.length){
+      e.preventDefault();
+      var btn=document.getElementById('kirim');btn.classList.remove('goyang');void btn.offsetWidth;btn.classList.add('goyang');
+      var p=document.getElementById('pesan-tolak');
+      p.textContent='Isi dulu ya, yang belum lengkap: '+kurang.join(', ')+'.';
+      p.classList.add('show');
+      var target=!state.name?document.getElementById('cepat'):(!nama.value.trim()?nama:(wa.value.replace(/[^0-9]/g,'').length<9?wa:(!tanggal.value?tanggal:document.getElementById('times'))));
+      target.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  });
   render();
 })();
 </script>
