@@ -157,7 +157,7 @@ header.scrolled nav .btn{color:#fff}
 .stage .strip figure.sel{opacity:1;outline:2px solid #c8a678;outline-offset:3px}
 .stage .strip img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .stage .strip figcaption{color:#e8cf9f;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
-.sticky-res{display:none}@media(max-width:700px){.sticky-res{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:64px;z-index:60;background:#2b1b12;color:#faf6ef;padding:13px 28px;border-radius:999px;font-size:14px;letter-spacing:.08em;box-shadow:0 14px 34px rgba(43,27,18,.35)}}
+.sticky-res{display:none}@media(max-width:700px){.sticky-res{display:block;position:fixed;left:50%;bottom:64px;z-index:60;background:#2b1b12;color:#faf6ef;padding:10px 22px;border-radius:999px;font-size:13px;letter-spacing:.08em;box-shadow:0 14px 34px rgba(43,27,18,.35);opacity:0;pointer-events:none;transition:opacity .4s ease,transform .4s ease;transform:translateX(-50%) translateY(12px)}.sticky-res.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}}
 .wave{display:block;width:100%;height:150px}
 @keyframes ombak{from{transform:translateY(0)}to{transform:translateY(14px)}}
 .wave path{animation:ombak 7s ease-in-out infinite alternate}
@@ -903,6 +903,8 @@ footer a:hover{color:#fff}
   var header=document.querySelector('header');
   function onScroll(){ if(header) header.classList.toggle('scrolled', window.scrollY>40); }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var sr=document.querySelector('.sticky-res');
+  if(sr){var srToggle=function(){sr.classList.toggle('show',window.scrollY>720);};window.addEventListener('scroll',srToggle,{passive:true});srToggle();}
   document.querySelectorAll('.faq details').forEach(function(d){
     var t=d.querySelector('.toggle');
     function sync(){ if(t) t.textContent=d.open?'Tutup':'Lihat jawaban'; }
