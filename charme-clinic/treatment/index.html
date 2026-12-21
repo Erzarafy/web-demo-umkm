@@ -157,6 +157,7 @@ header.scrolled nav .btn{color:#fff}
 .stage .strip figure.sel{opacity:1;outline:2px solid #c8a678;outline-offset:3px}
 .stage .strip img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .stage .strip figcaption{color:#e8cf9f;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+.sticky-res{display:none}@media(max-width:700px){.sticky-res{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:64px;z-index:60;background:#2b1b12;color:#faf6ef;padding:13px 28px;border-radius:999px;font-size:14px;letter-spacing:.08em;box-shadow:0 14px 34px rgba(43,27,18,.35)}}
 .wave{display:block;width:100%;height:150px}
 @keyframes ombak{from{transform:translateY(0)}to{transform:translateY(14px)}}
 .wave path{animation:ombak 7s ease-in-out infinite alternate}
@@ -229,7 +230,7 @@ a.row:hover{background:#f6efe3}
 .kat-card{cursor:pointer;background:none;border:0;text-align:left;font:inherit;padding:0;color:var(--ink)}
 .kat-card img{width:100%;display:block;border-radius:10px;box-shadow:0 18px 38px rgba(43,27,18,.16)}
 .kat-card.sel img{outline:3px solid var(--gold);outline-offset:4px}
-.kat-card b{display:block;margin-top:10px;font-family:Georgia,serif;font-weight:400;font-size:20px}
+.kat-card b{display:block;margin-top:12px;font-family:Georgia,serif;font-weight:400;font-size:21px}.kat-card i{display:block;font-style:normal;color:#6b5546;font-size:14px;margin-top:2px}
 .kat-card span{color:var(--gold);font-size:13px}
 .kat-detail{grid-column:1/-1;background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:26px 30px;display:none}
 .kat-detail.open{display:block}
@@ -432,7 +433,7 @@ footer a:hover{color:#fff}
 <div class="galeri-kat" id="katalog">
 <button type="button" class="kat-card sel" data-cat="facial-ritual" aria-expanded="true">
 <img src="../img/sampul-facial.jpg" alt="Sampul kategori Facial Ritual dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>Facial Ritual</b><span>8 treatment, mulai Rp50.000</span></button>
+<b>Facial Ritual</b><i>Perawatan Wajah</i><span>8 treatment, mulai Rp50.000</span></button>
 <div class="kat-detail open" data-cat="facial-ritual"><h3>Facial Ritual</h3>
 <div class="pricelist">
 <a class="row" data-name="basic facial 60-90 menit" href="../reservasi/?treatment=basic-facial-60-90-menit"><div><h3>Basic Facial 60-90 menit</h3></div>
@@ -453,7 +454,7 @@ footer a:hover{color:#fff}
 <span class="was">Rp650.000</span><span class="now">Rp499.000</span></a></div></div>
 <button type="button" class="kat-card" data-cat="skinbooster" aria-expanded="false">
 <img src="../img/sampul-skinbooster.jpg" alt="Sampul kategori Skinbooster dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>Skinbooster</b><span>29 treatment, mulai Rp1.499.000</span></button>
+<b>Skinbooster</b><i>Suntik Nutrisi Kulit</i><span>29 treatment, mulai Rp1.499.000</span></button>
 <div class="kat-detail" data-cat="skinbooster"><h3>Skinbooster</h3>
 <div class="pricelist">
 <a class="row" data-name="rejuran i" href="../reservasi/?treatment=rejuran-i"><div><h3>Rejuran I</h3></div>
@@ -516,7 +517,7 @@ footer a:hover{color:#fff}
 <span class="was">Rp9.500.000</span><span class="now">Rp8.700.000</span></a></div></div>
 <button type="button" class="kat-card" data-cat="skinbooster-series" aria-expanded="false">
 <img src="../img/sampul-skinbooster-series.jpg" alt="Sampul kategori Skinbooster Series dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>Skinbooster Series</b><span>6 treatment, mulai Rp499.000</span></button>
+<b>Skinbooster Series</b><i>Seri Nutrisi Kulit</i><span>6 treatment, mulai Rp499.000</span></button>
 <div class="kat-detail" data-cat="skinbooster-series"><h3>Skinbooster Series</h3>
 <div class="pricelist">
 <a class="row" data-name="exo glow" href="../reservasi/?treatment=exo-glow"><div><h3>Exo Glow</h3></div>
@@ -533,7 +534,7 @@ footer a:hover{color:#fff}
 <span class="was">Rp2.000.000</span><span class="now">Rp1.599.000</span></a></div></div>
 <button type="button" class="kat-card" data-cat="collagen-stimulator" aria-expanded="false">
 <img src="../img/sampul-collagen.jpg" alt="Sampul kategori Collagen Stimulator dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>Collagen Stimulator</b><span>5 treatment, mulai Rp3.800.000</span></button>
+<b>Collagen Stimulator</b><i>Perangsang Kolagen</i><span>5 treatment, mulai Rp3.800.000</span></button>
 <div class="kat-detail" data-cat="collagen-stimulator"><h3>Collagen Stimulator</h3>
 <div class="pricelist">
 <a class="row" data-name="radiesse" href="../reservasi/?treatment=radiesse"><div><h3>Radiesse</h3></div>
@@ -548,7 +549,7 @@ footer a:hover{color:#fff}
 <span class="was">Rp6.000.000</span><span class="now">Rp3.800.000</span></a></div></div>
 <button type="button" class="kat-card" data-cat="charme-signature-blend" aria-expanded="false">
 <img src="../img/sampul-signature.jpg" alt="Sampul kategori Charme Signature Blend dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>Charme Signature Blend</b><span>7 treatment, mulai Rp3.449.000</span></button>
+<b>Charme Signature Blend</b><i>Racikan Khas Charme</i><span>7 treatment, mulai Rp3.449.000</span></button>
 <div class="kat-detail" data-cat="charme-signature-blend"><h3>Charme Signature Blend</h3>
 <div class="pricelist">
 <a class="row" data-name="procleo (profhilo + nucleofil)" href="../reservasi/?treatment=procleo-profhilo-nucleofil"><div><h3>Procleo (Profhilo + Nucleofil)</h3></div>
@@ -567,7 +568,7 @@ footer a:hover{color:#fff}
 <span class="was">Rp6.000.000</span><span class="now">Rp3.449.000</span></a></div></div>
 <button type="button" class="kat-card" data-cat="botox" aria-expanded="false">
 <img src="../img/sampul-botox.jpg" alt="Sampul kategori Botox dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>Botox</b><span>16 treatment, mulai Rp20.000</span></button>
+<b>Botox</b><i>Penghalus Kerutan</i><span>16 treatment, mulai Rp20.000</span></button>
 <div class="kat-detail" data-cat="botox"><h3>Botox</h3>
 <div class="pricelist">
 <a class="row" data-name="botox korea i per unit" href="../reservasi/?treatment=botox-korea-i-per-unit"><div><h3>Botox Korea I per unit</h3></div>
@@ -604,7 +605,7 @@ footer a:hover{color:#fff}
 <span class="was">Rp6.000.000</span><span class="now">Rp4.900.000</span></a></div></div>
 <button type="button" class="kat-card" data-cat="i2pl" aria-expanded="false">
 <img src="../img/sampul-i2pl.jpg" alt="Sampul kategori I2PL dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>I2PL</b><span>5 treatment, mulai Rp190.000</span></button>
+<b>I2PL</b><i>Laser Cahaya Kulit</i><span>5 treatment, mulai Rp190.000</span></button>
 <div class="kat-detail" data-cat="i2pl"><h3>I2PL</h3>
 <div class="pricelist">
 <a class="row" data-name="i2pl under arm" href="../reservasi/?treatment=i2pl-under-arm"><div><h3>I2PL Under Arm</h3></div>
@@ -619,7 +620,7 @@ footer a:hover{color:#fff}
 <span class="was">Rp499.999</span><span class="now">Rp299.000</span></a></div></div>
 <button type="button" class="kat-card" data-cat="ellisys" aria-expanded="false">
 <img src="../img/sampul-ellisys.jpg" alt="Sampul kategori Ellisys dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>Ellisys</b><span>8 treatment, mulai Rp1.550.000</span></button>
+<b>Ellisys</b><i>Teknologi Peremajaan</i><span>8 treatment, mulai Rp1.550.000</span></button>
 <div class="kat-detail" data-cat="ellisys"><h3>Ellisys</h3>
 <div class="pricelist">
 <a class="row" data-name="ellisys face dan neck" href="../reservasi/?treatment=ellisys-face-dan-neck"><div><h3>Ellisys Face dan Neck</h3></div>
@@ -640,7 +641,7 @@ footer a:hover{color:#fff}
 <span class="was">Rp6.000.000</span><span class="now">Rp3.800.000</span></a></div></div>
 <button type="button" class="kat-card" data-cat="epn-dan-microneedling" aria-expanded="false">
 <img src="../img/sampul-epn.jpg" alt="Sampul kategori EPN dan Microneedling dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>EPN dan Microneedling</b><span>7 treatment, mulai Rp499.000</span></button>
+<b>EPN dan Microneedling</b><i>Jarum Mikro Peremajaan</i><span>7 treatment, mulai Rp499.000</span></button>
 <div class="kat-detail" data-cat="epn-dan-microneedling"><h3>EPN dan Microneedling</h3>
 <div class="pricelist">
 <a class="row" data-name="epn face" href="../reservasi/?treatment=epn-face"><div><h3>EPN Face</h3></div>
@@ -659,7 +660,7 @@ footer a:hover{color:#fff}
 <span class="was">Rp1.500.000</span><span class="now">Rp699.000</span></a></div></div>
 <button type="button" class="kat-card" data-cat="ultraformer-mpt" aria-expanded="false">
 <img src="../img/sampul-ultraformer.jpg" alt="Sampul kategori Ultraformer MPT dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>Ultraformer MPT</b><span>5 treatment, mulai Rp1.400.000</span></button>
+<b>Ultraformer MPT</b><i>Pengencangan Wajah</i><span>5 treatment, mulai Rp1.400.000</span></button>
 <div class="kat-detail" data-cat="ultraformer-mpt"><h3>Ultraformer MPT</h3>
 <div class="pricelist">
 <a class="row" data-name="hifu mpt 100 shoot" href="../reservasi/?treatment=hifu-mpt-100-shoot"><div><h3>HIFU MPT 100 Shoot</h3></div>
@@ -674,7 +675,7 @@ footer a:hover{color:#fff}
 <span class="was">Rp8.500.000</span><span class="now">Rp7.000.000</span></a></div></div>
 <button type="button" class="kat-card" data-cat="peeling" aria-expanded="false">
 <img src="../img/sampul-peeling.jpg" alt="Sampul kategori Peeling dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>Peeling</b><span>11 treatment, mulai Rp149.000</span></button>
+<b>Peeling</b><i>Pengelupasan Kulit</i><span>11 treatment, mulai Rp149.000</span></button>
 <div class="kat-detail" data-cat="peeling"><h3>Peeling</h3>
 <div class="pricelist">
 <a class="row" data-name="lhala peel" href="../reservasi/?treatment=lhala-peel"><div><h3>Lhala Peel</h3></div>
@@ -701,7 +702,7 @@ footer a:hover{color:#fff}
 <span class="was">Rp1.500.000</span><span class="now">Rp599.000</span></a></div></div>
 <button type="button" class="kat-card" data-cat="mesolipo-dan-inject" aria-expanded="false">
 <img src="../img/sampul-mesolipo.jpg" alt="Sampul kategori Mesolipo dan Inject dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>Mesolipo dan Inject</b><span>8 treatment, mulai Rp30.000</span></button>
+<b>Mesolipo dan Inject</b><i>Suntik Lemak</i><span>8 treatment, mulai Rp30.000</span></button>
 <div class="kat-detail" data-cat="mesolipo-dan-inject"><h3>Mesolipo dan Inject</h3>
 <div class="pricelist">
 <a class="row" data-name="mesolipo 4cc (cheek, paha, perut)" href="../reservasi/?treatment=mesolipo-4cc-cheek-paha-perut"><div><h3>Mesolipo 4cc (Cheek, Paha, Perut)</h3></div>
@@ -722,7 +723,7 @@ footer a:hover{color:#fff}
 <span class="was"></span><span class="now">Rp400.000</span></a></div></div>
 <button type="button" class="kat-card" data-cat="akupunktur" aria-expanded="false">
 <img src="../img/sampul-akupunktur.jpg" alt="Sampul kategori Akupunktur dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>Akupunktur</b><span>4 treatment, mulai Rp199.000</span></button>
+<b>Akupunktur</b><i>Akupunktur</i><span>4 treatment, mulai Rp199.000</span></button>
 <div class="kat-detail" data-cat="akupunktur"><h3>Akupunktur</h3>
 <div class="pricelist">
 <a class="row" data-name="acupuncture for aesthetic" href="../reservasi/?treatment=acupuncture-for-aesthetic"><div><h3>Acupuncture for Aesthetic</h3></div>
@@ -735,7 +736,7 @@ footer a:hover{color:#fff}
 <span class="was">Rp350.000</span><span class="now">Rp250.000</span></a></div></div>
 <button type="button" class="kat-card" data-cat="wellness-dan-immunity" aria-expanded="false">
 <img src="../img/sampul-wellness.jpg" alt="Sampul kategori Wellness dan Immunity dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>Wellness dan Immunity</b><span>14 treatment, mulai Rp350.000</span></button>
+<b>Wellness dan Immunity</b><i>Kesehatan dan Imunitas</i><span>14 treatment, mulai Rp350.000</span></button>
 <div class="kat-detail" data-cat="wellness-dan-immunity"><h3>Wellness dan Immunity</h3>
 <div class="pricelist">
 <a class="row" data-name="vaksin influenza tetra" href="../reservasi/?treatment=vaksin-influenza-tetra"><div><h3>Vaksin Influenza Tetra</h3></div>
@@ -768,7 +769,7 @@ footer a:hover{color:#fff}
 <span class="was">Rp4.200.000</span><span class="now">Rp1.800.000</span></a></div></div>
 <button type="button" class="kat-card" data-cat="slimming-ritual" aria-expanded="false">
 <img src="../img/sampul-slimming.jpg" alt="Sampul kategori Slimming Ritual dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>Slimming Ritual</b><span>4 treatment, mulai Rp900.000</span></button>
+<b>Slimming Ritual</b><i>Perawatan Pelangsingan</i><span>4 treatment, mulai Rp900.000</span></button>
 <div class="kat-detail" data-cat="slimming-ritual"><h3>Slimming Ritual</h3>
 <div class="pricelist">
 <a class="row" data-name="mounjaro 4x + acupuncture 4x, konsultasi dokter" href="../reservasi/?treatment=mounjaro-4x-acupuncture-4x-konsultasi-dokter"><div><h3>Mounjaro 4x + Acupuncture 4x, konsultasi dokter</h3></div>
@@ -781,7 +782,7 @@ footer a:hover{color:#fff}
 <span class="was">Rp1.200.000</span><span class="now">Rp900.000</span></a></div></div>
 <button type="button" class="kat-card" data-cat="contouring" aria-expanded="false">
 <img src="../img/sampul-contouring.jpg" alt="Sampul kategori Contouring dari buku pricelist resmi Charme Clinic" loading="lazy">
-<b>Contouring</b><span>11 treatment, mulai Rp800.000</span></button>
+<b>Contouring</b><i>Pembentukan Kontur</i><span>11 treatment, mulai Rp800.000</span></button>
 <div class="kat-detail" data-cat="contouring"><h3>Contouring</h3>
 <div class="pricelist">
 <a class="row" data-name="filler korea (dagu, bibir, smile line)" href="../reservasi/?treatment=filler-korea-dagu-bibir-smile-line"><div><h3>Filler Korea (Dagu, Bibir, Smile Line)</h3></div>

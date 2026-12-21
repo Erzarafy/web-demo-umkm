@@ -140,6 +140,29 @@ header.scrolled nav .btn{color:#fff}
 .sticky-cta{display:none}
 @media(max-width:900px){.sticky-cta{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:104px;z-index:67;background:var(--ink);color:#fff;text-decoration:none;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:15px 28px;border-radius:999px;white-space:nowrap;box-shadow:0 16px 38px rgba(43,27,18,.30)}}
 .dark-sec h2 em,.dark-sec h1 em{color:var(--gold2)}
+
+.stage{position:relative;overflow:hidden;padding:0 0 30px;background:radial-gradient(900px 520px at 50% 38%,rgba(200,166,120,.30),transparent 65%),linear-gradient(#2b1b12,#241610)}
+.stage:before{content:"CHARME";position:absolute;top:22px;right:30px;font-family:var(--serif);font-size:14px;letter-spacing:.55em;color:rgba(232,207,159,.55);z-index:3}
+.stage .main{position:relative;height:540px;overflow:hidden;touch-action:pan-y}
+.stage .main img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .6s ease,transform 6s ease}
+.stage .cap{position:absolute;left:0;right:0;bottom:0;padding:90px 36px 28px;background:linear-gradient(transparent,rgba(43,27,18,.78));color:#faf6ef;display:flex;justify-content:space-between;align-items:end}
+.stage .cap small{letter-spacing:.22em;font-size:11px;text-transform:uppercase;color:#e8cf9f}
+.stage .cap b{display:block;font-family:var(--serif);font-weight:400;font-size:38px;margin-top:6px}
+.stage .cap .num{font-family:var(--serif);font-size:22px}
+.stage .prog{height:2px;background:rgba(250,246,239,.25);margin:20px 32px 16px}
+.stage .prog i{display:block;height:100%;width:16.6%;background:#c8a678;transition:width .6s ease}
+.stage .strip{display:flex;gap:14px;padding:0 32px;overflow-x:auto;scrollbar-width:none}
+.stage .strip::-webkit-scrollbar{display:none}
+.stage .strip figure{flex:1;margin:0;opacity:.55;cursor:pointer;min-width:0}
+.stage .strip figure.sel{opacity:1;outline:2px solid #c8a678;outline-offset:3px}
+.stage .strip img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.stage .strip figcaption{color:#e8cf9f;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+.sticky-res{display:none}@media(max-width:700px){.sticky-res{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:64px;z-index:60;background:#2b1b12;color:#faf6ef;padding:13px 28px;border-radius:999px;font-size:14px;letter-spacing:.08em;box-shadow:0 14px 34px rgba(43,27,18,.35)}}
+.wave{display:block;width:100%;height:150px}
+@keyframes ombak{from{transform:translateY(0)}to{transform:translateY(14px)}}
+.wave path{animation:ombak 7s ease-in-out infinite alternate}
+@media(max-width:700px){.stage .main{height:460px}.stage .cap{padding:70px 20px 20px}.stage .cap b{font-size:26px}
+.stage .prog{margin-left:16px;margin-right:16px}.stage .strip{padding:0 16px}.stage .strip figure{flex:0 0 30%}.stage .strip figcaption{display:none}.wave{height:100px}}
 .amb-head{max-width:640px}
 .amb-head .lead{margin-top:16px}
 .ambience{display:grid;grid-template-columns:7fr 5fr;gap:28px;margin-top:48px;align-items:start}
@@ -182,6 +205,37 @@ a.row:hover{background:#f6efe3}
 .filters button.on{background:var(--brown);color:#fff;border-color:var(--brown)}
 .search{margin-top:30px;max-width:520px}
 .search input{width:100%;border:1.5px solid var(--line);border-radius:2px;padding:14px 18px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+
+
+.pilih-bar{display:none;align-items:center;gap:14px;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+.pilih-bar.show{display:flex}.pilih-bar b{font-family:Georgia,serif;font-weight:400;font-size:19px}
+.pilih-bar span{color:var(--gold);font-size:13.5px}.pilih-bar button{margin-left:auto;background:none;border:1px solid #d9c8ab;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.hasil-cari{background:#fffdf8;border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden;display:none}
+.hasil-cari.show{display:block}
+.hasil-cari button{display:flex;justify-content:space-between;gap:16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 20px;font:inherit;cursor:pointer;color:var(--ink)}
+.hasil-cari button:last-child{border:0}.hasil-cari small{color:var(--gold)}
+.kat-detail .row{cursor:pointer}.kat-detail .row.sel{background:#faf1df;border-radius:10px;padding-left:14px;padding-right:14px}
+
+@keyframes goyang{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.goyang{animation:goyang .45s ease}
+.pesan-tolak{display:none;background:#f7e8e4;border:1px solid #d9a08f;color:#7a3524;border-radius:12px;padding:13px 18px;margin-top:14px;font-size:14.5px}
+.pesan-tolak.show{display:block}
+.lanjut-bar{display:none}
+@media(max-width:700px){.lanjut-bar{display:flex;position:fixed;left:14px;right:14px;bottom:64px;z-index:60;background:var(--espresso,#2b1b12);color:#faf6ef;border-radius:999px;padding:14px 20px;align-items:center;gap:12px;box-shadow:0 18px 38px rgba(43,27,18,.35);cursor:pointer;border:0;font:inherit;text-align:left}
+.lanjut-bar b{font-size:14px}.lanjut-bar span{margin-left:auto;font-size:13px;color:#e8cf9f;white-space:nowrap}}
+.hot{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 30px}
+.hot a,.hot button{border:1px solid #d9c8ab;cursor:pointer;font:inherit;border-radius:999px;padding:9px 15px;font-size:13.5px;background:#fffdf8;color:var(--ink);text-decoration:none}
+.hot a b,.hot button b{color:var(--brown)} .hot button.sel{background:#2b1b12;color:#faf6ef;border-color:#2b1b12} .hot button.sel b{color:#e8cf9f}
+.galeri-kat{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.kat-card{cursor:pointer;background:none;border:0;text-align:left;font:inherit;padding:0;color:var(--ink)}
+.kat-card img{width:100%;display:block;border-radius:10px;box-shadow:0 18px 38px rgba(43,27,18,.16)}
+.kat-card.sel img{outline:3px solid var(--gold);outline-offset:4px}
+.kat-card b{display:block;margin-top:12px;font-family:Georgia,serif;font-weight:400;font-size:21px}.kat-card i{display:block;font-style:normal;color:#6b5546;font-size:14px;margin-top:2px}
+.kat-card span{color:var(--gold);font-size:13px}
+.kat-detail{grid-column:1/-1;background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:26px 30px;display:none}
+.kat-detail.open{display:block}
+.kat-detail h3{font-size:30px;margin-bottom:6px}
+@media(max-width:700px){.galeri-kat{grid-template-columns:1fr 1fr;gap:16px}.kat-detail{padding:20px}.kat-card b{font-size:17px}}
 .cat-block{margin-top:56px}
 .cat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
 .cat-head img{width:300px;height:190px;object-fit:cover;object-position:center 22%;border-radius:4px}
@@ -229,7 +283,7 @@ footer a:hover{color:#fff}
 .summary h3{color:#fff}
 .summary .row{display:flex;justify-content:space-between;gap:14px;border-top:1px solid rgba(255,255,255,.16);padding:11px 0;font-size:14.5px}
 .summary .row span{color:#c8b394}
-.summary .btn{width:100%;justify-content:center;margin-top:18px}
+.summary .btn{width:100%;justify-content:center;margin-top:18px;background:#c8a678;color:#2b1b12;border-color:#c8a678;border-radius:999px;padding:17px 24px}
 .summary small{display:block;color:#c8b394;margin-top:12px;font-size:12.5px;line-height:1.55}
 [data-reveal]{will-change:transform,opacity}
 .editorial{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:20px}
@@ -322,7 +376,7 @@ footer a:hover{color:#fff}
 <p class="lead" style="margin-top:18px;max-width:680px">Panduan treatment dari Charme Clinic Aesthetic &amp; Wellness, Laweyan, Solo. Setiap artikel menjawab harga dan pilihan treatment secara terbuka, tanpa harus meminta pricelist lewat DM.</p>
 </div></section>
 <section style="padding-top:20px"><div class="wrap">
-<div class="cards3" data-reveal-group><a class="card" href="../facial-solo/" data-reveal style="text-decoration:none;color:inherit"><div class="ph"><img src="../img/treatment-facial-v2.jpg" alt="Facial di Solo, harga mulai Rp129.000" loading="lazy"></div><h3>Facial di Solo, harga mulai Rp129.000</h3><p>Basic Facial sampai Signature Facial, seluruh pilihan dan harganya tampil terbuka.</p></a><a class="card" href="../skin-booster-solo/" data-reveal style="text-decoration:none;color:inherit"><div class="ph"><img src="../img/amb-rak-produk.jpg" alt="Skin booster di Solo, harga mulai Rp499.000" loading="lazy"></div><h3>Skin booster di Solo, harga mulai Rp499.000</h3><p>Pilihan skin booster Charme, banyak yang berlabel free facial di pricelist resmi.</p></a><a class="card" href="../akupunktur-solo/" data-reveal style="text-decoration:none;color:inherit"><div class="ph"><img src="../img/treatment-akupunktur.jpg" alt="Akupunktur di Solo bersama dr. Adela" loading="lazy"></div><h3>Akupunktur di Solo bersama dr. Adela</h3><p>Akupunktur wellness dan slimming ditangani langsung founder Charme, mulai Rp250.000.</p></a></div>
+<div class="cards3" data-reveal-group><a class="card" href="../facial-solo/" data-reveal style="text-decoration:none;color:inherit"><div class="ph"><img src="../img/treatment-facial-v2.jpg" alt="Facial di Solo, harga mulai Rp129.000" loading="lazy"></div><h3>Facial di Solo, harga mulai Rp129.000</h3><p>Basic Facial sampai Signature Facial, seluruh pilihan dan harganya tampil terbuka.</p></a><a class="card" href="../skin-booster-solo/" data-reveal style="text-decoration:none;color:inherit"><div class="ph"><img src="../img/amb-rak-produk.jpg" alt="Skin booster di Solo, harga mulai Rp499.000" loading="lazy"></div><h3>Skin booster di Solo, harga mulai Rp499.000</h3><p>Pilihan skin booster Charme, banyak yang berlabel free facial di pricelist resmi.</p></a><a class="card" href="../akupunktur-solo/" data-reveal style="text-decoration:none;color:inherit"><div class="ph"><img src="../img/treatment-akupunktur-v2.jpg" alt="Akupunktur di Solo bersama dr. Adela" loading="lazy"></div><h3>Akupunktur di Solo bersama dr. Adela</h3><p>Akupunktur wellness dan slimming ditangani langsung founder Charme, mulai Rp250.000.</p></a></div>
 <div class="note" data-reveal>Artikel baru ditambahkan berkala dan ditinjau dokter Charme. Untuk harga lengkap 148 treatment, lihat halaman Treatment &amp; Pricelist.</div>
 </div></section>
 </main>
@@ -378,6 +432,29 @@ footer a:hover{color:#fff}
     function sync(){ if(t) t.textContent=d.open?'Tutup':'Lihat jawaban'; }
     d.addEventListener('toggle',sync); sync();
   });
+
+  var stageFigs=document.querySelectorAll('#stage-strip figure');
+  if(stageFigs.length){
+    var sImg=document.getElementById('stage-img'),sCap=document.getElementById('stage-cap'),
+        sNum=document.getElementById('stage-num'),sProg=document.getElementById('stage-prog'),cur=0;
+    function show(i){
+      cur=(i+stageFigs.length)%stageFigs.length;
+      stageFigs.forEach(function(f,j){f.classList.toggle('sel',j===cur);});
+      sImg.style.opacity='0';
+      setTimeout(function(){
+        sImg.src=stageFigs[cur].dataset.src; sCap.textContent=stageFigs[cur].dataset.cap;
+        sNum.textContent=('0'+(cur+1))+' / 06'; sProg.style.width=((cur+1)/6*100)+'%';
+        sImg.style.opacity='1';
+      },220);
+    }
+    stageFigs.forEach(function(f,i){f.addEventListener('click',function(){show(i);});});
+    var sx=null,main=document.getElementById('stage-main');
+    main.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+    main.addEventListener('touchend',function(e){
+      if(sx===null)return; var dx=e.changedTouches[0].clientX-sx;
+      if(Math.abs(dx)>40)show(cur+(dx<0?1:-1)); sx=null;
+    },{passive:true});
+  }
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce || typeof gsap==='undefined') return;
   document.documentElement.classList.add('js-motion');

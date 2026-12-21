@@ -157,6 +157,7 @@ header.scrolled nav .btn{color:#fff}
 .stage .strip figure.sel{opacity:1;outline:2px solid #c8a678;outline-offset:3px}
 .stage .strip img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .stage .strip figcaption{color:#e8cf9f;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+.sticky-res{display:none}@media(max-width:700px){.sticky-res{display:block;position:fixed;left:50%;transform:translateX(-50%);bottom:64px;z-index:60;background:#2b1b12;color:#faf6ef;padding:13px 28px;border-radius:999px;font-size:14px;letter-spacing:.08em;box-shadow:0 14px 34px rgba(43,27,18,.35)}}
 .wave{display:block;width:100%;height:150px}
 @keyframes ombak{from{transform:translateY(0)}to{transform:translateY(14px)}}
 .wave path{animation:ombak 7s ease-in-out infinite alternate}
@@ -229,7 +230,7 @@ a.row:hover{background:#f6efe3}
 .kat-card{cursor:pointer;background:none;border:0;text-align:left;font:inherit;padding:0;color:var(--ink)}
 .kat-card img{width:100%;display:block;border-radius:10px;box-shadow:0 18px 38px rgba(43,27,18,.16)}
 .kat-card.sel img{outline:3px solid var(--gold);outline-offset:4px}
-.kat-card b{display:block;margin-top:10px;font-family:Georgia,serif;font-weight:400;font-size:20px}
+.kat-card b{display:block;margin-top:12px;font-family:Georgia,serif;font-weight:400;font-size:21px}.kat-card i{display:block;font-style:normal;color:#6b5546;font-size:14px;margin-top:2px}
 .kat-card span{color:var(--gold);font-size:13px}
 .kat-detail{grid-column:1/-1;background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:26px 30px;display:none}
 .kat-detail.open{display:block}
@@ -470,10 +471,10 @@ footer a:hover{color:#fff}
 <div class="prog"><i id="stage-prog"></i></div>
 <div class="strip" id="stage-strip">
 <figure class="sel" data-src="img/amb-cover.jpg" data-cap="Resepsionis dan lounge"><img src="img/amb-cover.jpg" alt="Resepsionis dan lounge Charme" loading="lazy"><figcaption>Lounge</figcaption></figure>
-<figure data-src="img/amb-resepsionis-v4.jpg" data-cap="Meja resepsionis Charme"><img src="img/amb-resepsionis-v4.jpg" alt="Meja resepsionis Charme" loading="lazy"><figcaption>Resepsionis</figcaption></figure>
+<figure data-src="img/amb-resepsionis-v4-ringan.jpg" data-cap="Meja resepsionis Charme"><img src="img/amb-resepsionis-v4-ringan.jpg" alt="Meja resepsionis Charme" loading="lazy"><figcaption>Resepsionis</figcaption></figure>
 <figure data-src="img/amb-ruang.jpg" data-cap="Ruang perawatan privat"><img src="img/amb-ruang.jpg" alt="Ruang perawatan Charme" loading="lazy"><figcaption>Ruang perawatan</figcaption></figure>
-<figure data-src="img/amb-treatment-v2.jpg" data-cap="Detail treatment Charme"><img src="img/amb-treatment-v2.jpg" alt="Detail treatment Charme" loading="lazy"><figcaption>Detail treatment</figcaption></figure>
-<figure data-src="img/amb-detail-sofa-v2.jpg" data-cap="Sofa lengkung lounge"><img src="img/amb-detail-sofa-v2.jpg" alt="Sofa lengkung Charme" loading="lazy"><figcaption>Sofa lengkung</figcaption></figure>
+<figure data-src="img/amb-treatment-v2-ringan.jpg" data-cap="Detail treatment Charme"><img src="img/amb-treatment-v2-ringan.jpg" alt="Detail treatment Charme" loading="lazy"><figcaption>Detail treatment</figcaption></figure>
+<figure data-src="img/amb-detail-sofa-v2-ringan.jpg" data-cap="Sofa lengkung lounge"><img src="img/amb-detail-sofa-v2-ringan.jpg" alt="Sofa lengkung Charme" loading="lazy"><figcaption>Sofa lengkung</figcaption></figure>
 <figure data-src="img/amb-rak-produk.jpg" data-cap="Rak produk perawatan"><img src="img/amb-rak-produk.jpg" alt="Rak produk Charme" loading="lazy"><figcaption>Rak produk</figcaption></figure>
 </div></div>
 <svg class="wave" viewBox="0 0 1440 190" preserveAspectRatio="none" style="background:#faf6ef" aria-hidden="true">
@@ -505,7 +506,7 @@ footer a:hover{color:#fff}
 <h2>Hal yang sering <em>ditanyakan</em></h2></div>
 <div class="faq" data-reveal-group><details><summary><span>Di mana lokasi Charme Clinic?</span><span class="toggle">Lihat jawaban</span></summary><p>Charme Clinic Aesthetic & Wellness berada di Jl. K.H. Samanhudi No.15, Purwosari, Laweyan, Surakarta 57149.</p></details><details><summary><span>Jam berapa klinik buka?</span><span class="toggle">Lihat jawaban</span></summary><p>Klinik buka setiap hari pukul 09.00 sampai 19.00 WIB. Jadwal dokter dapat berbeda, jadi jam kedatangan sebaiknya dikonfirmasi dulu lewat WhatsApp.</p></details><details><summary><span>Apakah harga promo di halaman ini masih berlaku?</span><span class="toggle">Lihat jawaban</span></summary><p>Harga bundling Desember dan Big Deals diumumkan Charme berlaku sampai 31 Desember 2026. Harga promo dapat berubah dan perlu konfirmasi ke admin sebelum reservasi.</p></details><details><summary><span>Bagaimana cara reservasi treatment?</span><span class="toggle">Lihat jawaban</span></summary><p>Pilih treatment, tanggal, dan jam contoh di halaman Reservasi, lalu kirim ringkasannya ke WhatsApp Charme di 0813-3099-993. Admin akan mengonfirmasi ketersediaan jadwal.</p></details><details><summary><span>Apakah harus konsultasi dokter dulu?</span><span class="toggle">Lihat jawaban</span></summary><p>Untuk treatment tertentu, konsultasi dengan dokter membantu menentukan perawatan yang sesuai kondisi kulit Anda. Sampaikan kebutuhan Anda saat reservasi, tim Charme akan membantu mengarahkan.</p></details><details><summary><span>Apakah website ini situs resmi Charme Clinic?</span><span class="toggle">Lihat jawaban</span></summary><p>Bukan. Website ini contoh tampilan demo buatan WebGampang untuk Charme Clinic dan bukan situs resmi mereka. Informasi treatment dan harga diambil dari kanal publik Charme dan tetap perlu konfirmasi.</p></details></div>
 </div></section>
-</main>
+<a class="sticky-res" href="reservasi/">Reservasi Treatment</a></main>
 <footer><div class="wrap cols">
 <div><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="Kembali ke atas"><img src="img/logo-putih.png" alt="Logo Charme Aesthetic and Wellness"></a>
 <p>Charme Clinic Aesthetic &amp; Wellness, klinik kecantikan di Laweyan, Solo. Treatment dan harga promo terbuka, reservasi terstruktur ke WhatsApp.</p></div>
