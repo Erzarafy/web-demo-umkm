@@ -182,6 +182,20 @@ a.row:hover{background:#f6efe3}
 .filters button.on{background:var(--brown);color:#fff;border-color:var(--brown)}
 .search{margin-top:30px;max-width:520px}
 .search input{width:100%;border:1.5px solid var(--line);border-radius:2px;padding:14px 18px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+
+.hot{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 30px}
+.hot a{border:1px solid #d9c8ab;border-radius:999px;padding:9px 15px;font-size:13.5px;background:#fffdf8;color:var(--ink);text-decoration:none}
+.hot a b{color:var(--brown)}
+.galeri-kat{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.kat-card{cursor:pointer;background:none;border:0;text-align:left;font:inherit;padding:0;color:var(--ink)}
+.kat-card img{width:100%;display:block;border-radius:10px;box-shadow:0 18px 38px rgba(43,27,18,.16)}
+.kat-card.sel img{outline:3px solid var(--gold);outline-offset:4px}
+.kat-card b{display:block;margin-top:10px;font-family:Georgia,serif;font-weight:400;font-size:20px}
+.kat-card span{color:var(--gold);font-size:13px}
+.kat-detail{grid-column:1/-1;background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:26px 30px;display:none}
+.kat-detail.open{display:block}
+.kat-detail h3{font-size:30px;margin-bottom:6px}
+@media(max-width:700px){.galeri-kat{grid-template-columns:1fr 1fr;gap:16px}.kat-detail{padding:20px}.kat-card b{font-size:17px}}
 .cat-block{margin-top:56px}
 .cat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
 .cat-head img{width:300px;height:190px;object-fit:cover;object-position:center 22%;border-radius:4px}
@@ -368,12 +382,19 @@ footer a:hover{color:#fff}
 <section><div class="wrap">
 <div data-reveal><span class="label">Pricelist lengkap</span>
 <h2>148 treatment, <em>16 kategori</em></h2>
-<p class="lead" style="margin-top:16px">Seluruh daftar ini diambil dari pricelist resmi Charme. Harga coret adalah harga sebelum penawaran pricelist, dan banyak treatment skinbooster di pricelist mereka berlabel free facial. Gunakan pencarian atau saring per kategori, lalu reservasi treatment pilihan Anda.</p></div>
+<p class="lead" style="margin-top:16px">Seluruh daftar ini diambil dari pricelist resmi Charme. Harga coret adalah harga sebelum penawaran pricelist, dan banyak treatment skinbooster di pricelist mereka berlabel free facial. Pilih kategori dari sampul buku pricelist resmi Charme, daftar harganya terbuka tepat di bawahnya, lalu reservasi treatment pilihan Anda.</p></div>
 <div class="search" data-reveal><input id="cari" type="search" placeholder="Cari treatment, contoh: facial, rejuran, botox" aria-label="Cari treatment"></div>
-<div class="search" style="margin-top:16px" data-reveal><select id="kategori" aria-label="Saring kategori treatment" style="width:100%;border:1.5px solid var(--line);border-radius:2px;padding:14px 18px;font:inherit;font-size:15px;background:#fff;color:var(--ink)"><option value="semua">Semua kategori</option><option value="facial-ritual">Facial Ritual</option><option value="skinbooster">Skinbooster</option><option value="skinbooster-series">Skinbooster Series</option><option value="collagen-stimulator">Collagen Stimulator</option><option value="charme-signature-blend">Charme Signature Blend</option><option value="botox">Botox</option><option value="i2pl">I2PL</option><option value="ellisys">Ellisys</option><option value="epn-dan-microneedling">EPN dan Microneedling</option><option value="ultraformer-mpt">Ultraformer MPT</option><option value="peeling">Peeling</option><option value="mesolipo-dan-inject">Mesolipo dan Inject</option><option value="akupunktur">Akupunktur</option><option value="wellness-dan-immunity">Wellness dan Immunity</option><option value="slimming-ritual">Slimming Ritual</option><option value="contouring">Contouring</option></select></div>
-<div id="katalog">
-<div class="cat-block" data-cat="facial-ritual">
-<h3>Facial Ritual</h3>
+<div class="hot" data-reveal>
+<a href="../reservasi/?treatment=basic-facial-60-90-menit">Basic Facial <b>Rp129.000</b></a>
+<a href="../reservasi/?treatment=acne-facial-60-90-menit">Acne Facial <b>Rp149.000</b></a>
+<a href="../reservasi/?treatment=signature-facial-120-menit">Signature Facial <b>Rp449.000</b></a>
+<a href="../reservasi/?treatment=i2pl-under-arm">I2PL Under Arm <b>Rp190.000</b></a>
+</div>
+<div class="galeri-kat" id="katalog">
+<button type="button" class="kat-card sel" data-cat="facial-ritual" aria-expanded="true">
+<img src="../img/sampul-facial.jpg" alt="Sampul kategori Facial Ritual dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>Facial Ritual</b><span>8 treatment, mulai Rp50.000</span></button>
+<div class="kat-detail open" data-cat="facial-ritual"><h3>Facial Ritual</h3>
 <div class="pricelist">
 <a class="row" data-name="basic facial 60-90 menit" href="../reservasi/?treatment=basic-facial-60-90-menit"><div><h3>Basic Facial 60-90 menit</h3></div>
 <span class="was">Rp180.000</span><span class="now">Rp129.000</span></a>
@@ -390,10 +411,11 @@ footer a:hover{color:#fff}
 <a class="row" data-name="detox wajah 10 menit" href="../reservasi/?treatment=detox-wajah-10-menit"><div><h3>Detox Wajah 10 menit</h3></div>
 <span class="was"></span><span class="now">Rp50.000</span></a>
 <a class="row" data-name="bubble facial lhala peel 60-90 menit" href="../reservasi/?treatment=bubble-facial-lhala-peel-60-90-menit"><div><h3>Bubble Facial Lhala Peel 60-90 menit</h3></div>
-<span class="was">Rp650.000</span><span class="now">Rp499.000</span></a></div>
-</div>
-<div class="cat-block" data-cat="skinbooster">
-<h3>Skinbooster</h3>
+<span class="was">Rp650.000</span><span class="now">Rp499.000</span></a></div></div>
+<button type="button" class="kat-card" data-cat="skinbooster" aria-expanded="false">
+<img src="../img/sampul-skinbooster.jpg" alt="Sampul kategori Skinbooster dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>Skinbooster</b><span>29 treatment, mulai Rp1.499.000</span></button>
+<div class="kat-detail" data-cat="skinbooster"><h3>Skinbooster</h3>
 <div class="pricelist">
 <a class="row" data-name="rejuran i" href="../reservasi/?treatment=rejuran-i"><div><h3>Rejuran I</h3></div>
 <span class="was">Rp3.500.000</span><span class="now">Rp2.700.000</span></a>
@@ -452,10 +474,11 @@ footer a:hover{color:#fff}
 <a class="row" data-name="collost" href="../reservasi/?treatment=collost"><div><h3>Collost</h3></div>
 <span class="was">Rp10.000.000</span><span class="now">Rp6.700.000</span></a>
 <a class="row" data-name="profhilo structura" href="../reservasi/?treatment=profhilo-structura"><div><h3>Profhilo Structura</h3></div>
-<span class="was">Rp9.500.000</span><span class="now">Rp8.700.000</span></a></div>
-</div>
-<div class="cat-block" data-cat="skinbooster-series">
-<h3>Skinbooster Series</h3>
+<span class="was">Rp9.500.000</span><span class="now">Rp8.700.000</span></a></div></div>
+<button type="button" class="kat-card" data-cat="skinbooster-series" aria-expanded="false">
+<img src="../img/sampul-skinbooster-series.jpg" alt="Sampul kategori Skinbooster Series dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>Skinbooster Series</b><span>6 treatment, mulai Rp499.000</span></button>
+<div class="kat-detail" data-cat="skinbooster-series"><h3>Skinbooster Series</h3>
 <div class="pricelist">
 <a class="row" data-name="exo glow" href="../reservasi/?treatment=exo-glow"><div><h3>Exo Glow</h3></div>
 <span class="was">Rp3.000.000</span><span class="now">Rp1.990.000</span></a>
@@ -468,10 +491,11 @@ footer a:hover{color:#fff}
 <a class="row" data-name="eye booster" href="../reservasi/?treatment=eye-booster"><div><h3>Eye Booster</h3></div>
 <span class="was">Rp1.990.000</span><span class="now">Rp800.000</span></a>
 <a class="row" data-name="acne clear booster" href="../reservasi/?treatment=acne-clear-booster"><div><h3>Acne Clear Booster</h3></div>
-<span class="was">Rp2.000.000</span><span class="now">Rp1.599.000</span></a></div>
-</div>
-<div class="cat-block" data-cat="collagen-stimulator">
-<h3>Collagen Stimulator</h3>
+<span class="was">Rp2.000.000</span><span class="now">Rp1.599.000</span></a></div></div>
+<button type="button" class="kat-card" data-cat="collagen-stimulator" aria-expanded="false">
+<img src="../img/sampul-collagen.jpg" alt="Sampul kategori Collagen Stimulator dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>Collagen Stimulator</b><span>5 treatment, mulai Rp3.800.000</span></button>
+<div class="kat-detail" data-cat="collagen-stimulator"><h3>Collagen Stimulator</h3>
 <div class="pricelist">
 <a class="row" data-name="radiesse" href="../reservasi/?treatment=radiesse"><div><h3>Radiesse</h3></div>
 <span class="was">Rp9.600.000</span><span class="now">Rp6.700.000</span></a>
@@ -482,10 +506,11 @@ footer a:hover{color:#fff}
 <a class="row" data-name="ellanse" href="../reservasi/?treatment=ellanse"><div><h3>Ellanse</h3></div>
 <span class="was">Rp12.000.000</span><span class="now">Rp9.500.000</span></a>
 <a class="row" data-name="juvelook" href="../reservasi/?treatment=juvelook"><div><h3>Juvelook</h3></div>
-<span class="was">Rp6.000.000</span><span class="now">Rp3.800.000</span></a></div>
-</div>
-<div class="cat-block" data-cat="charme-signature-blend">
-<h3>Charme Signature Blend</h3>
+<span class="was">Rp6.000.000</span><span class="now">Rp3.800.000</span></a></div></div>
+<button type="button" class="kat-card" data-cat="charme-signature-blend" aria-expanded="false">
+<img src="../img/sampul-signature.jpg" alt="Sampul kategori Charme Signature Blend dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>Charme Signature Blend</b><span>7 treatment, mulai Rp3.449.000</span></button>
+<div class="kat-detail" data-cat="charme-signature-blend"><h3>Charme Signature Blend</h3>
 <div class="pricelist">
 <a class="row" data-name="procleo (profhilo + nucleofil)" href="../reservasi/?treatment=procleo-profhilo-nucleofil"><div><h3>Procleo (Profhilo + Nucleofil)</h3></div>
 <span class="was">Rp13.000.000</span><span class="now">Rp8.700.000</span></a>
@@ -500,10 +525,11 @@ footer a:hover{color:#fff}
 <a class="row" data-name="ultracol 100 + ellisys" href="../reservasi/?treatment=ultracol-100-ellisys"><div><h3>Ultracol 100 + Ellisys</h3></div>
 <span class="was">Rp7.500.000</span><span class="now">Rp4.349.000</span></a>
 <a class="row" data-name="sekretom + ellisys" href="../reservasi/?treatment=sekretom-ellisys"><div><h3>Sekretom + Ellisys</h3></div>
-<span class="was">Rp6.000.000</span><span class="now">Rp3.449.000</span></a></div>
-</div>
-<div class="cat-block" data-cat="botox">
-<h3>Botox</h3>
+<span class="was">Rp6.000.000</span><span class="now">Rp3.449.000</span></a></div></div>
+<button type="button" class="kat-card" data-cat="botox" aria-expanded="false">
+<img src="../img/sampul-botox.jpg" alt="Sampul kategori Botox dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>Botox</b><span>16 treatment, mulai Rp20.000</span></button>
+<div class="kat-detail" data-cat="botox"><h3>Botox</h3>
 <div class="pricelist">
 <a class="row" data-name="botox korea i per unit" href="../reservasi/?treatment=botox-korea-i-per-unit"><div><h3>Botox Korea I per unit</h3></div>
 <span class="was"></span><span class="now">Rp25.000</span></a>
@@ -536,10 +562,11 @@ footer a:hover{color:#fff}
 <a class="row" data-name="botox lanzox 60 unit" href="../reservasi/?treatment=botox-lanzox-60-unit"><div><h3>Botox Lanzox 60 unit</h3></div>
 <span class="was">Rp3.600.000</span><span class="now">Rp3.120.000</span></a>
 <a class="row" data-name="botox lanzox 100 unit" href="../reservasi/?treatment=botox-lanzox-100-unit"><div><h3>Botox Lanzox 100 unit</h3></div>
-<span class="was">Rp6.000.000</span><span class="now">Rp4.900.000</span></a></div>
-</div>
-<div class="cat-block" data-cat="i2pl">
-<h3>I2PL</h3>
+<span class="was">Rp6.000.000</span><span class="now">Rp4.900.000</span></a></div></div>
+<button type="button" class="kat-card" data-cat="i2pl" aria-expanded="false">
+<img src="../img/sampul-i2pl.jpg" alt="Sampul kategori I2PL dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>I2PL</b><span>5 treatment, mulai Rp190.000</span></button>
+<div class="kat-detail" data-cat="i2pl"><h3>I2PL</h3>
 <div class="pricelist">
 <a class="row" data-name="i2pl under arm" href="../reservasi/?treatment=i2pl-under-arm"><div><h3>I2PL Under Arm</h3></div>
 <span class="was">Rp299.999</span><span class="now">Rp190.000</span></a>
@@ -550,10 +577,11 @@ footer a:hover{color:#fff}
 <a class="row" data-name="i2pl kumis dan jenggot" href="../reservasi/?treatment=i2pl-kumis-dan-jenggot"><div><h3>I2PL Kumis dan Jenggot</h3></div>
 <span class="was">Rp499.999</span><span class="now">Rp249.000</span></a>
 <a class="row" data-name="i2pl acne dan bright" href="../reservasi/?treatment=i2pl-acne-dan-bright"><div><h3>I2PL Acne dan Bright</h3></div>
-<span class="was">Rp499.999</span><span class="now">Rp299.000</span></a></div>
-</div>
-<div class="cat-block" data-cat="ellisys">
-<h3>Ellisys</h3>
+<span class="was">Rp499.999</span><span class="now">Rp299.000</span></a></div></div>
+<button type="button" class="kat-card" data-cat="ellisys" aria-expanded="false">
+<img src="../img/sampul-ellisys.jpg" alt="Sampul kategori Ellisys dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>Ellisys</b><span>8 treatment, mulai Rp1.550.000</span></button>
+<div class="kat-detail" data-cat="ellisys"><h3>Ellisys</h3>
 <div class="pricelist">
 <a class="row" data-name="ellisys face dan neck" href="../reservasi/?treatment=ellisys-face-dan-neck"><div><h3>Ellisys Face dan Neck</h3></div>
 <span class="was">Rp3.500.000</span><span class="now">Rp1.550.000</span></a>
@@ -570,10 +598,11 @@ footer a:hover{color:#fff}
 <a class="row" data-name="ellisys face with exosome" href="../reservasi/?treatment=ellisys-face-with-exosome"><div><h3>Ellisys Face with Exosome</h3></div>
 <span class="was">Rp8.000.000</span><span class="now">Rp5.490.000</span></a>
 <a class="row" data-name="ellisys face with secretome" href="../reservasi/?treatment=ellisys-face-with-secretome"><div><h3>Ellisys Face with Secretome</h3></div>
-<span class="was">Rp6.000.000</span><span class="now">Rp3.800.000</span></a></div>
-</div>
-<div class="cat-block" data-cat="epn-dan-microneedling">
-<h3>EPN dan Microneedling</h3>
+<span class="was">Rp6.000.000</span><span class="now">Rp3.800.000</span></a></div></div>
+<button type="button" class="kat-card" data-cat="epn-dan-microneedling" aria-expanded="false">
+<img src="../img/sampul-epn.jpg" alt="Sampul kategori EPN dan Microneedling dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>EPN dan Microneedling</b><span>7 treatment, mulai Rp499.000</span></button>
+<div class="kat-detail" data-cat="epn-dan-microneedling"><h3>EPN dan Microneedling</h3>
 <div class="pricelist">
 <a class="row" data-name="epn face" href="../reservasi/?treatment=epn-face"><div><h3>EPN Face</h3></div>
 <span class="was">Rp1.400.000</span><span class="now">Rp799.000</span></a>
@@ -588,10 +617,11 @@ footer a:hover{color:#fff}
 <a class="row" data-name="microneedling hair growth" href="../reservasi/?treatment=microneedling-hair-growth"><div><h3>Microneedling Hair Growth</h3></div>
 <span class="was">Rp1.200.000</span><span class="now">Rp699.000</span></a>
 <a class="row" data-name="microneedling scar + subsisi" href="../reservasi/?treatment=microneedling-scar-subsisi"><div><h3>Microneedling Scar + Subsisi</h3></div>
-<span class="was">Rp1.500.000</span><span class="now">Rp699.000</span></a></div>
-</div>
-<div class="cat-block" data-cat="ultraformer-mpt">
-<h3>Ultraformer MPT</h3>
+<span class="was">Rp1.500.000</span><span class="now">Rp699.000</span></a></div></div>
+<button type="button" class="kat-card" data-cat="ultraformer-mpt" aria-expanded="false">
+<img src="../img/sampul-ultraformer.jpg" alt="Sampul kategori Ultraformer MPT dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>Ultraformer MPT</b><span>5 treatment, mulai Rp1.400.000</span></button>
+<div class="kat-detail" data-cat="ultraformer-mpt"><h3>Ultraformer MPT</h3>
 <div class="pricelist">
 <a class="row" data-name="hifu mpt 100 shoot" href="../reservasi/?treatment=hifu-mpt-100-shoot"><div><h3>HIFU MPT 100 Shoot</h3></div>
 <span class="was">Rp2.200.000</span><span class="now">Rp1.400.000</span></a>
@@ -602,10 +632,11 @@ footer a:hover{color:#fff}
 <a class="row" data-name="hifu mpt 700 shoot" href="../reservasi/?treatment=hifu-mpt-700-shoot"><div><h3>HIFU MPT 700 Shoot</h3></div>
 <span class="was">Rp7.000.000</span><span class="now">Rp5.600.000</span></a>
 <a class="row" data-name="hifu mpt 1000 shoot" href="../reservasi/?treatment=hifu-mpt-1000-shoot"><div><h3>HIFU MPT 1000 Shoot</h3></div>
-<span class="was">Rp8.500.000</span><span class="now">Rp7.000.000</span></a></div>
-</div>
-<div class="cat-block" data-cat="peeling">
-<h3>Peeling</h3>
+<span class="was">Rp8.500.000</span><span class="now">Rp7.000.000</span></a></div></div>
+<button type="button" class="kat-card" data-cat="peeling" aria-expanded="false">
+<img src="../img/sampul-peeling.jpg" alt="Sampul kategori Peeling dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>Peeling</b><span>11 treatment, mulai Rp149.000</span></button>
+<div class="kat-detail" data-cat="peeling"><h3>Peeling</h3>
 <div class="pricelist">
 <a class="row" data-name="lhala peel" href="../reservasi/?treatment=lhala-peel"><div><h3>Lhala Peel</h3></div>
 <span class="was">Rp500.000</span><span class="now">Rp349.000</span></a>
@@ -628,10 +659,11 @@ footer a:hover{color:#fff}
 <a class="row" data-name="underarm peeling" href="../reservasi/?treatment=underarm-peeling"><div><h3>Underarm Peeling</h3></div>
 <span class="was"></span><span class="now">Rp149.000</span></a>
 <a class="row" data-name="full body peeling" href="../reservasi/?treatment=full-body-peeling"><div><h3>Full Body Peeling</h3></div>
-<span class="was">Rp1.500.000</span><span class="now">Rp599.000</span></a></div>
-</div>
-<div class="cat-block" data-cat="mesolipo-dan-inject">
-<h3>Mesolipo dan Inject</h3>
+<span class="was">Rp1.500.000</span><span class="now">Rp599.000</span></a></div></div>
+<button type="button" class="kat-card" data-cat="mesolipo-dan-inject" aria-expanded="false">
+<img src="../img/sampul-mesolipo.jpg" alt="Sampul kategori Mesolipo dan Inject dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>Mesolipo dan Inject</b><span>8 treatment, mulai Rp30.000</span></button>
+<div class="kat-detail" data-cat="mesolipo-dan-inject"><h3>Mesolipo dan Inject</h3>
 <div class="pricelist">
 <a class="row" data-name="mesolipo 4cc (cheek, paha, perut)" href="../reservasi/?treatment=mesolipo-4cc-cheek-paha-perut"><div><h3>Mesolipo 4cc (Cheek, Paha, Perut)</h3></div>
 <span class="was">Rp700.000</span><span class="now">Rp489.000</span></a>
@@ -648,10 +680,11 @@ footer a:hover{color:#fff}
 <a class="row" data-name="inject keloid kondisi 1" href="../reservasi/?treatment=inject-keloid-kondisi-1"><div><h3>Inject Keloid Kondisi 1</h3></div>
 <span class="was"></span><span class="now">Rp200.000</span></a>
 <a class="row" data-name="inject keloid kondisi 2" href="../reservasi/?treatment=inject-keloid-kondisi-2"><div><h3>Inject Keloid Kondisi 2</h3></div>
-<span class="was"></span><span class="now">Rp400.000</span></a></div>
-</div>
-<div class="cat-block" data-cat="akupunktur">
-<h3>Akupunktur</h3>
+<span class="was"></span><span class="now">Rp400.000</span></a></div></div>
+<button type="button" class="kat-card" data-cat="akupunktur" aria-expanded="false">
+<img src="../img/sampul-akupunktur.jpg" alt="Sampul kategori Akupunktur dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>Akupunktur</b><span>4 treatment, mulai Rp199.000</span></button>
+<div class="kat-detail" data-cat="akupunktur"><h3>Akupunktur</h3>
 <div class="pricelist">
 <a class="row" data-name="acupuncture for aesthetic" href="../reservasi/?treatment=acupuncture-for-aesthetic"><div><h3>Acupuncture for Aesthetic</h3></div>
 <span class="was">Rp250.000</span><span class="now">Rp199.000</span></a>
@@ -660,10 +693,11 @@ footer a:hover{color:#fff}
 <a class="row" data-name="acupuncture for wellness" href="../reservasi/?treatment=acupuncture-for-wellness"><div><h3>Acupuncture for Wellness</h3></div>
 <span class="was">Rp250.000</span><span class="now">Rp250.000</span></a>
 <a class="row" data-name="acupuncture fertility dan reproduction" href="../reservasi/?treatment=acupuncture-fertility-dan-reproduction"><div><h3>Acupuncture Fertility dan Reproduction</h3></div>
-<span class="was">Rp350.000</span><span class="now">Rp250.000</span></a></div>
-</div>
-<div class="cat-block" data-cat="wellness-dan-immunity">
-<h3>Wellness dan Immunity</h3>
+<span class="was">Rp350.000</span><span class="now">Rp250.000</span></a></div></div>
+<button type="button" class="kat-card" data-cat="wellness-dan-immunity" aria-expanded="false">
+<img src="../img/sampul-wellness.jpg" alt="Sampul kategori Wellness dan Immunity dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>Wellness dan Immunity</b><span>14 treatment, mulai Rp350.000</span></button>
+<div class="kat-detail" data-cat="wellness-dan-immunity"><h3>Wellness dan Immunity</h3>
 <div class="pricelist">
 <a class="row" data-name="vaksin influenza tetra" href="../reservasi/?treatment=vaksin-influenza-tetra"><div><h3>Vaksin Influenza Tetra</h3></div>
 <span class="was"></span><span class="now">Rp350.000</span></a>
@@ -692,10 +726,11 @@ footer a:hover{color:#fff}
 <a class="row" data-name="infus recharge dan detox 3x" href="../reservasi/?treatment=infus-recharge-dan-detox-3x"><div><h3>Infus Recharge dan Detox 3x</h3></div>
 <span class="was">Rp2.100.000</span><span class="now">Rp975.000</span></a>
 <a class="row" data-name="infus recharge dan detox 6x" href="../reservasi/?treatment=infus-recharge-dan-detox-6x"><div><h3>Infus Recharge dan Detox 6x</h3></div>
-<span class="was">Rp4.200.000</span><span class="now">Rp1.800.000</span></a></div>
-</div>
-<div class="cat-block" data-cat="slimming-ritual">
-<h3>Slimming Ritual</h3>
+<span class="was">Rp4.200.000</span><span class="now">Rp1.800.000</span></a></div></div>
+<button type="button" class="kat-card" data-cat="slimming-ritual" aria-expanded="false">
+<img src="../img/sampul-slimming.jpg" alt="Sampul kategori Slimming Ritual dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>Slimming Ritual</b><span>4 treatment, mulai Rp900.000</span></button>
+<div class="kat-detail" data-cat="slimming-ritual"><h3>Slimming Ritual</h3>
 <div class="pricelist">
 <a class="row" data-name="mounjaro 4x + acupuncture 4x, konsultasi dokter" href="../reservasi/?treatment=mounjaro-4x-acupuncture-4x-konsultasi-dokter"><div><h3>Mounjaro 4x + Acupuncture 4x, konsultasi dokter</h3></div>
 <span class="was"></span><span class="now">Rp4.099.000</span></a>
@@ -704,10 +739,11 @@ footer a:hover{color:#fff}
 <a class="row" data-name="metabolic support ii" href="../reservasi/?treatment=metabolic-support-ii"><div><h3>Metabolic Support II</h3></div>
 <span class="was"></span><span class="now">Rp2.599.000</span></a>
 <a class="row" data-name="one shoot slimming" href="../reservasi/?treatment=one-shoot-slimming"><div><h3>One Shoot Slimming</h3></div>
-<span class="was">Rp1.200.000</span><span class="now">Rp900.000</span></a></div>
-</div>
-<div class="cat-block" data-cat="contouring">
-<h3>Contouring</h3>
+<span class="was">Rp1.200.000</span><span class="now">Rp900.000</span></a></div></div>
+<button type="button" class="kat-card" data-cat="contouring" aria-expanded="false">
+<img src="../img/sampul-contouring.jpg" alt="Sampul kategori Contouring dari buku pricelist resmi Charme Clinic" loading="lazy">
+<b>Contouring</b><span>11 treatment, mulai Rp800.000</span></button>
+<div class="kat-detail" data-cat="contouring"><h3>Contouring</h3>
 <div class="pricelist">
 <a class="row" data-name="filler korea (dagu, bibir, smile line)" href="../reservasi/?treatment=filler-korea-dagu-bibir-smile-line"><div><h3>Filler Korea (Dagu, Bibir, Smile Line)</h3></div>
 <span class="was">Rp1.500.000</span><span class="now">Rp888.000</span></a>
@@ -730,8 +766,7 @@ footer a:hover{color:#fff}
 <a class="row" data-name="thread lift pipi 6 benang" href="../reservasi/?treatment=thread-lift-pipi-6-benang"><div><h3>Thread Lift Pipi 6 benang</h3></div>
 <span class="was">Rp6.000.000</span><span class="now">Rp3.900.000</span></a>
 <a class="row" data-name="thread lift pipi 8 benang" href="../reservasi/?treatment=thread-lift-pipi-8-benang"><div><h3>Thread Lift Pipi 8 benang</h3></div>
-<span class="was">Rp7.200.000</span><span class="now">Rp4.800.000</span></a></div>
-</div></div>
+<span class="was">Rp7.200.000</span><span class="now">Rp4.800.000</span></a></div></div></div>
 <div class="note" id="kosong" style="display:none">Treatment yang Anda cari tidak ditemukan. Coba kata lain, atau pilih Konsultasi Dokter di halaman reservasi dan sampaikan kebutuhan Anda.</div>
 <div class="note" data-reveal>Harga mengikuti pricelist resmi Charme yang dibaca dari tautan publik mereka dan dapat berubah. Treatment tertentu, termasuk program slimming dan vaksin, memerlukan konsultasi dokter terlebih dahulu. Harga akhir dikonfirmasi admin saat reservasi.</div>
 <p style="text-align:center;margin-top:36px" data-reveal><a class="btn dark" href="../reservasi/">Lanjut ke reservasi</a></p>
@@ -739,27 +774,40 @@ footer a:hover{color:#fff}
 <script>
 (function(){
   var cari=document.getElementById('cari');
-  var kategori=document.getElementById('kategori');
-  var blocks=document.querySelectorAll('.cat-block');
+  var katalog=document.getElementById('katalog');
+  var cards=[].slice.call(katalog.querySelectorAll('.kat-card'));
+  var details={};
+  katalog.querySelectorAll('.kat-detail').forEach(function(d){details[d.dataset.cat]=d;});
   var kosong=document.getElementById('kosong');
-  var aktif='semua';
-  function saring(){
+  function buka(card){
+    cards.forEach(function(c){c.classList.remove('sel');c.setAttribute('aria-expanded','false');});
+    Object.keys(details).forEach(function(k){details[k].classList.remove('open');});
+    card.classList.add('sel');card.setAttribute('aria-expanded','true');
+    var d=details[card.dataset.cat];
+    var top=card.offsetTop,last=card;
+    cards.forEach(function(c){if(c.offsetTop===top)last=c;});
+    katalog.insertBefore(d,last.nextSibling);
+    d.classList.add('open');
+  }
+  cards.forEach(function(c){c.addEventListener('click',function(){buka(c);});});
+  window.addEventListener('load',function(){buka(cards[0]);});
+  cari.addEventListener('input',function(){
     var q=(cari.value||'').toLowerCase().trim();
-    var terlihat=0;
-    blocks.forEach(function(block){
-      var cocokKat=(aktif==='semua'||block.dataset.cat===aktif);
-      var ada=false;
-      block.querySelectorAll('.row').forEach(function(row){
-        var cocok=cocokKat&&(!q||row.dataset.name.indexOf(q)>-1);
-        row.style.display=cocok?'':'none';
-        if(cocok){ada=true;terlihat++;}
+    if(!q){cards.forEach(function(c){c.style.display='';});kosong.style.display='none';buka(cards[0]);return;}
+    var terlihat=0,pertama=null;
+    cards.forEach(function(c){
+      var d=details[c.dataset.cat],ada=false;
+      d.querySelectorAll('.row').forEach(function(r){
+        var cocok=r.dataset.name.indexOf(q)>-1;
+        r.style.display=cocok?'':'none';
+        if(cocok)ada=true;
       });
-      block.style.display=ada?'':'none';
+      c.style.display=ada?'':'none';
+      if(ada){terlihat++;if(!pertama)pertama=c;}
     });
     kosong.style.display=terlihat?'none':'block';
-  }
-  kategori.addEventListener('change',function(){ aktif=kategori.value; saring(); });
-  cari.addEventListener('input',saring);
+    if(pertama)buka(pertama);
+  });
 })();
 </script>
 
