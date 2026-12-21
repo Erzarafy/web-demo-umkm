@@ -143,7 +143,7 @@ header.scrolled nav .btn{color:#fff}
 
 .stage{position:relative;overflow:hidden;padding:0 0 30px;background:radial-gradient(900px 520px at 50% 38%,rgba(200,166,120,.30),transparent 65%),linear-gradient(#2b1b12,#241610)}
 .stage:before{content:"CHARME";position:absolute;top:22px;right:30px;font-family:var(--serif);font-size:14px;letter-spacing:.55em;color:rgba(232,207,159,.55);z-index:3}
-.stage .main{position:relative;height:600px;overflow:hidden;touch-action:pan-y}
+.stage .main{position:relative;height:540px;overflow:hidden;touch-action:pan-y}
 .stage .main img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .6s ease,transform 6s ease}
 .stage .cap{position:absolute;left:0;right:0;bottom:0;padding:90px 36px 28px;background:linear-gradient(transparent,rgba(43,27,18,.78));color:#faf6ef;display:flex;justify-content:space-between;align-items:end}
 .stage .cap small{letter-spacing:.22em;font-size:11px;text-transform:uppercase;color:#e8cf9f}
@@ -158,7 +158,7 @@ header.scrolled nav .btn{color:#fff}
 .stage .strip img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .stage .strip figcaption{color:#e8cf9f;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
 .wave{display:block;width:100%;height:150px}
-@keyframes ombak{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+@keyframes ombak{from{transform:translateY(0)}to{transform:translateY(14px)}}
 .wave path{animation:ombak 7s ease-in-out infinite alternate}
 @media(max-width:700px){.stage .main{height:460px}.stage .cap{padding:70px 20px 20px}.stage .cap b{font-size:26px}
 .stage .prog{margin-left:16px;margin-right:16px}.stage .strip{padding:0 16px}.stage .strip figure{flex:0 0 30%}.stage .strip figcaption{display:none}.wave{height:100px}}
@@ -466,14 +466,14 @@ footer a:hover{color:#fff}
 </svg>
 <div class="stage" id="stage">
 <div class="main" id="stage-main"><img id="stage-img" src="img/amb-cover.jpg" alt="Resepsionis dan lounge Charme Clinic Solo">
-<div class="cap"><div><small>Ambience Charme</small><b id="stage-cap">Resepsionis dan lounge</b></div><span class="num" id="stage-num">01 / 06</span></div></div>
+<div class="cap"><div><small>Ambience Charme</small><b id="stage-cap" style="display:none"></b></div><span class="num" id="stage-num">01 / 06</span></div></div>
 <div class="prog"><i id="stage-prog"></i></div>
 <div class="strip" id="stage-strip">
 <figure class="sel" data-src="img/amb-cover.jpg" data-cap="Resepsionis dan lounge"><img src="img/amb-cover.jpg" alt="Resepsionis dan lounge Charme" loading="lazy"><figcaption>Lounge</figcaption></figure>
-<figure data-src="img/amb-resepsionis.jpg" data-cap="Meja resepsionis Charme"><img src="img/amb-resepsionis.jpg" alt="Meja resepsionis Charme" loading="lazy"><figcaption>Resepsionis</figcaption></figure>
+<figure data-src="img/amb-resepsionis-v2.jpg" data-cap="Meja resepsionis Charme"><img src="img/amb-resepsionis-v2.jpg" alt="Meja resepsionis Charme" loading="lazy"><figcaption>Resepsionis</figcaption></figure>
 <figure data-src="img/amb-ruang.jpg" data-cap="Ruang perawatan privat"><img src="img/amb-ruang.jpg" alt="Ruang perawatan Charme" loading="lazy"><figcaption>Ruang perawatan</figcaption></figure>
-<figure data-src="img/amb-treatment.jpg" data-cap="Detail treatment Charme"><img src="img/amb-treatment.jpg" alt="Detail treatment Charme" loading="lazy"><figcaption>Detail treatment</figcaption></figure>
-<figure data-src="img/amb-detail-sofa.jpg" data-cap="Sofa lengkung lounge"><img src="img/amb-detail-sofa.jpg" alt="Sofa lengkung Charme" loading="lazy"><figcaption>Sofa lengkung</figcaption></figure>
+<figure data-src="img/amb-treatment-v2.jpg" data-cap="Detail treatment Charme"><img src="img/amb-treatment-v2.jpg" alt="Detail treatment Charme" loading="lazy"><figcaption>Detail treatment</figcaption></figure>
+<figure data-src="img/amb-detail-sofa-v2.jpg" data-cap="Sofa lengkung lounge"><img src="img/amb-detail-sofa-v2.jpg" alt="Sofa lengkung Charme" loading="lazy"><figcaption>Sofa lengkung</figcaption></figure>
 <figure data-src="img/amb-rak-produk.jpg" data-cap="Rak produk perawatan"><img src="img/amb-rak-produk.jpg" alt="Rak produk Charme" loading="lazy"><figcaption>Rak produk</figcaption></figure>
 </div></div>
 <svg class="wave" viewBox="0 0 1440 190" preserveAspectRatio="none" style="background:#faf6ef" aria-hidden="true">
