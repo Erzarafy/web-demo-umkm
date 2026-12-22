@@ -127,7 +127,7 @@ function Concerns(){
 
 function Sophie(){
  return html`<section id="sophie" style=${{paddingTop:"10px"}}><div class="wrap split">
-  <figure data-reveal="1"><img src="img/sophie-clinic.jpg?v=4" width="580" height="680" alt="Sophie inside the Norco Aesthetics treatment room in Bristol" loading="lazy" data-parallax="7"/></figure>
+  <figure data-reveal="1"><img src="img/sophie-studio.jpg?v=1" width="880" height="1100" alt="Sophie, founder of Norco Aesthetics in Bristol" loading="lazy" data-parallax="7"/></figure>
   <div>
    <p class="kicker" data-reveal="1">Meet Sophie</p>
    <h2 data-reveal="1">Meet Sophie at the Bristol clinic</h2>
