@@ -156,7 +156,7 @@ function Prices(){
   <h2 data-reveal="1">Norco Aesthetics treatment prices</h2>
   <p class="section-lead" data-reveal="1">Prices and appointment lengths below are the public Booksy listings checked for this demo. The full live menu and availability stay on Booksy.</p>
   <div class="price-tools">
-   <input class="search" type="search" placeholder="Search treatments, for example lip, PRP or skin booster" aria-label="Search treatments" value=${query} onInput=${function(e){setQuery(e.target.value);}}/>
+   <input class="search" type="search" placeholder="Search treatments, for example lip or PRP" aria-label="Search treatments" value=${query} onInput=${function(e){setQuery(e.target.value);}}/>
    <div class="tabs" role="group" aria-label="Filter by category">
     ${tabs.map(function(t){return html`<button key=${t.id} type="button" class="tab" aria-pressed=${tab===t.id} onClick=${function(){setTab(t.id);}}>${t.name}</button>`;})}
    </div>
@@ -258,9 +258,6 @@ function initMotion(){
   });
   gsap.utils.toArray("[data-parallax]").forEach(function(img){
    gsap.fromTo(img,{yPercent:-4},{yPercent:4,ease:"none",scrollTrigger:{trigger:img.parentElement,start:"top bottom",end:"bottom top",scrub:true}});
-  });
-  gsap.utils.toArray(".price-item").forEach(function(el,i){
-   gsap.from(el,{y:18,opacity:0,duration:.7,ease:"expo.out",delay:(i%4)*.05,scrollTrigger:{trigger:el,start:"top 94%",once:true}});
   });
  }
  var panel=document.querySelector("[data-panel]");
