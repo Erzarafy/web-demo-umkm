@@ -94,7 +94,7 @@ function Hero(){
   <div class="wrap hero-grid">
    <div class="hero-copy">
     <h1 data-hero="2">See the result, then <span class="gold">book the treatment</span> in Bristol</h1>
-    <p class="lead" data-hero="3">See real client results first, then check the price and book through Booksy. Drag the handle on the photo to compare before and after.</p>
+    <p class="lead" data-hero="3">See real client results first, then check the price and book through Booksy.</p>
     <div class="hero-actions" data-hero="4">
      <a class="btn" href="#prices">See treatment prices</a>
      <a class="btn ghost" href="#concerns">Start with your concern</a>
