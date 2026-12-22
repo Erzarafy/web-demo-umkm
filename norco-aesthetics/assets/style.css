@@ -279,3 +279,8 @@ footer{padding:38px 0 96px;color:var(--muted);font-size:14px;border-top:1px soli
  .ir2{right:16%;top:44vh}
  .intro-portrait{width:min(400px,30vw);height:58vh}
 }
+
+/* Gallery uniform frames */
+.gallery{gap:22px}
+.gallery .frame,.gallery figure:first-child .frame{border-radius:4px;aspect-ratio:4/5}
+.gallery figcaption{padding:16px 2px 0;border-top:1px solid var(--line);margin-top:16px}
