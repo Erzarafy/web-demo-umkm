@@ -271,3 +271,11 @@ footer{padding:38px 0 96px;color:var(--muted);font-size:14px;border-top:1px soli
  .hero-grid{padding-top:120px}
 }
 @media(min-width:901px){.ir3{left:23%;bottom:37vh}}
+@media(min-width:901px){
+ .i1{left:7%;top:15vh;width:112px;height:142px}
+ .i5{right:7%;top:15vh;width:112px;height:142px}
+ .i7{left:10%;bottom:27vh;width:96px;height:122px}
+ .i8{right:10%;bottom:27vh;width:104px;height:126px}
+ .ir2{right:16%;top:44vh}
+ .intro-portrait{width:min(400px,30vw);height:58vh}
+}

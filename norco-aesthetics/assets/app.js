@@ -254,13 +254,11 @@ function Faq(){
 
 function Intro(props){
  var fly=[
-  ["img/gallery-lips.jpg","i1"],["img/gallery-profile.jpg","i2"],["img/gallery-nose.jpg","i3"],
-  ["img/gallery-lower-face.jpg","i4"],["img/lips-detail.jpg","i5"],["img/gallery-lips.jpg","i6"],
-  ["img/gallery-profile.jpg","i7"],["img/gallery-nose.jpg","i8"]
+  ["img/gallery-lips.jpg","i1"],["img/gallery-profile.jpg","i5"],
+  ["img/gallery-nose.jpg","i7"],["img/lips-detail.jpg","i8"]
  ];
  var reviews=[
-  ["★★★★★","5.0 rating on Booksy","ir1"],["★★★★★","172 client reviews","ir2"],
-  ["★★★★★","Rated 5.0 in Bristol BS13","ir3"]
+  ["★★★★★","5.0, 172 reviews on Booksy","ir2"]
  ];
  return html`<div class="intro" data-intro="1">
   <div class="intro-giant" aria-hidden="true">${"NORCO".split("").map(function(c,i){return html`<span key=${i} data-intro-letter="1">${c}</span>`;})}</div>
