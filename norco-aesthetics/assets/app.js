@@ -108,8 +108,8 @@ function Hero(){
    </div>
    <div class="hero-visual">
     <div class="ba-slider" data-hero-img="1" onPointerDown=${move} onPointerMove=${function(e){if(e.buttons)move(e);}} role="slider" aria-label="Before and after comparison" aria-valuenow=${Math.round(pos)}>
-     <img class="ba-before" src="img/ba-before.jpg?v=1" alt="Client before treatment at Norco Aesthetics"/>
-     <img class="ba-after" src="img/ba-after.jpg?v=1" alt="Client after treatment at Norco Aesthetics" style=${{clipPath:"inset(0 0 0 "+pos+"%)"}}/>
+     <img class="ba-before" src="img/ba-before-hd.jpg?v=1" alt="Client before treatment at Norco Aesthetics"/>
+     <img class="ba-after" src="img/ba-after-hd.jpg?v=1" alt="Client after treatment at Norco Aesthetics" style=${{clipPath:"inset(0 0 0 "+pos+"%)"}}/>
      <span class="ba-lab left">Before</span><span class="ba-lab right">After</span>
      <span class="ba-line" style=${{left:pos+"%"}}></span>
      <span class="ba-knob" style=${{left:pos+"%"}}>‹ ›</span>
