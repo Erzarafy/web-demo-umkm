@@ -284,3 +284,31 @@ footer{padding:38px 0 96px;color:var(--muted);font-size:14px;border-top:1px soli
 .gallery{gap:22px}
 .gallery .frame,.gallery figure:first-child .frame{border-radius:4px;aspect-ratio:4/5}
 .gallery figcaption{padding:16px 2px 0;border-top:1px solid var(--line);margin-top:16px}
+
+/* Quick treatments and sticky bar */
+.quick{background:#fffaf1}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.quick-card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.quick-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.quick-card>div{padding:20px;display:flex;flex-direction:column;flex:1}
+.quick-card h3{font-size:23px;margin-bottom:8px}
+.quick-card p{color:var(--muted);font-size:15px;flex:1}
+.quick-meta{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0;padding-top:14px;border-top:1px solid var(--line)}
+.quick-meta strong{font-family:Georgia,serif;font-size:22px;font-weight:400}
+.quick-meta span{color:var(--muted);font-size:13px}
+.quick-actions{display:flex;gap:10px;align-items:center}
+.quick-book{background:var(--dark);color:#fff7e8;text-decoration:none;border-radius:999px;padding:11px 16px;font-size:14px;font-weight:650}
+.quick-ask{color:var(--ink);font-size:14px;font-weight:650;text-underline-offset:4px}
+.sticky-bar{display:none}
+.intro-actions{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap}
+.intro-skip{background:none;border:0;color:#fff7e8;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:5px;cursor:pointer;padding:14px 6px}
+@media(max-width:1000px){.quick-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+ .quick-grid{grid-template-columns:1fr}
+ .sticky-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:120;align-items:center;gap:12px;background:rgba(23,16,9,.96);color:#fff7e8;border-radius:999px;padding:10px 12px 10px 18px;box-shadow:0 20px 44px rgba(0,0,0,.35);font-size:13px}
+ .sticky-bar span{flex:1;font-weight:650}
+ .sticky-bar a{color:#fff7e8;font-weight:650;text-decoration:none}
+ .sticky-bar .sticky-book{background:#c9a45c;color:#241a10;border-radius:999px;padding:11px 16px}
+ body{padding-bottom:76px}
+}
+@media(max-width:640px){.watermark{bottom:86px}}

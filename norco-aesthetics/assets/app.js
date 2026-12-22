@@ -129,6 +129,29 @@ function Hero(){
  </div>`;
 }
 
+function Quick(){
+ var items=[
+  ["Lip filler","From £145","1 hour","Natural shape and volume, assessed first.","img/gallery-lips.jpg"],
+  ["Jawline slimming","£250","30 minutes","Masseter treatment, no booking note needed.","img/gallery-profile.jpg"],
+  ["Skin boosters","From £150","30 to 45 minutes","Hydration and skin quality, course prices listed.","img/gallery-nose.jpg"],
+  ["PRP treatments","From £150","1 hour","Regeneration options with prices before booking.","img/gallery-lower-face.jpg"]
+ ];
+ return html`<section class="quick" id="popular"><div class="wrap">
+  <p class="kicker" data-reveal="1">Most booked</p>
+  <h2 data-reveal="1">Popular treatments, prices first</h2>
+  <p class="section-lead" data-reveal="1">Sophie assesses your face first and aims for a natural result. If a treatment is not suitable, she will say so before you book.</p>
+  <div class="quick-grid">
+   ${items.map(function(it){return html`<article class="quick-card" key=${it[0]} data-reveal="1">
+    <img src=${it[4]} alt=${it[0]+" result at Norco Aesthetics Bristol"} loading="lazy"/>
+    <div><h3>${it[0]}</h3><p>${it[3]}</p>
+    <div class="quick-meta"><strong>${it[1]}</strong><span>${it[2]}</span></div>
+    <div class="quick-actions"><a class="quick-book" href=${BOOKSY} target="_blank" rel="noopener" onClick=${trackBooksy}>Book this treatment</a>
+    <a class="quick-ask" href="mailto:norcoaesthetics@gmail.com?subject=Treatment%20question%20for%20Norco%20Aesthetics">Ask first</a></div>
+    </div></article>`;})}
+  </div>
+ </div></section>`;
+}
+
 function Marquee(){
  var words=["LIP FILLER","PROFILE BALANCING","SKIN BOOSTERS","PRP","HYDRAFACIAL","JAWLINE SLIMMING","POLYNUCLEOTIDES","BRISTOL BS13"];
  var row=words.concat(words);
@@ -274,7 +297,8 @@ function Intro(props){
    <div class="intro-info">
     <span>Lip filler from £145</span><span>Masseter £250</span><span>Skin boosters from £150</span><span>5.0, 172 reviews</span>
    </div>
-   <button class="btn intro-cta" onClick=${props.onEnter}>See treatment prices</button>
+   <div class="intro-actions"><button class="btn intro-cta" onClick=${props.onEnter}>Enter the clinic</button>
+   <button class="intro-skip" onClick=${props.onPrices}>See treatment prices</button></div>
   </div>
  </div>`;
 }
@@ -289,9 +313,9 @@ function App(){
   else{document.body.style.overflow="";}
   return function(){document.body.style.overflow="";};
  },[entered]);
- function enter(){
+ function enter(target){
   var el=document.querySelector("[data-intro]");
-  function done(){setEntered(true);window.scrollTo(0,0);}
+  function done(){setEntered(true);setTimeout(function(){if(target){var t=document.querySelector(target);if(t)t.scrollIntoView({behavior:"smooth"});}else window.scrollTo(0,0);},60);}
   if(el&&window.gsap&&!qa){
    window.gsap.timeline({onComplete:done})
     .to("[data-intro-copy]",{y:-40,opacity:0,duration:.55,ease:"expo.in"})
@@ -301,11 +325,12 @@ function App(){
   }else done();
  }
  return html`<div>
-  ${desktop&&!entered&&!qa?html`<${Intro} onEnter=${enter}/>`:null}
+  ${desktop&&!entered&&!qa?html`<${Intro} onEnter=${function(){enter(null);}} onPrices=${function(){enter("#prices");}}/>`:null}
   <${Header}/>
   <main>
-   <${Hero}/><${Marquee}/><${Concerns}/><${Sophie}/><${Prices}/><${Gallery}/><${Visit}/><${Faq}/>
+   <${Hero}/><${Marquee}/><${Quick}/><${Concerns}/><${Sophie}/><${Prices}/><${Gallery}/><${Visit}/><${Faq}/>
   </main>
+  <div class="sticky-bar"><span>Lip filler from £145</span><a href="#prices">Prices</a><a class="sticky-book" href=${BOOKSY} target="_blank" rel="noopener" onClick=${trackBooksy}>Book on Booksy</a></div>
   <footer><div class="wrap">Norco Aesthetics, Lockemor Road, Bristol BS13 0RB. Email norcoaesthetics@gmail.com. Booking through Booksy.</div></footer>
   <a class="watermark" href="https://webgampang.com/" target="_blank" rel="noopener"><b>Website demo created by WebGampang.</b> This demo may not be used for official purposes. Official use requires WebGampang services, otherwise copyright sanctions apply.</a>
  </div>`;
