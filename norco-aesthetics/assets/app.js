@@ -73,13 +73,34 @@ function Header(){
 }
 
 function Hero(){
+ var state=useState(50),pos=state[0],setPos=state[1];
+ function move(e){
+  var r=e.currentTarget.getBoundingClientRect();
+  var x=(e.touches?e.touches[0].clientX:e.clientX);
+  setPos(Math.max(4,Math.min(96,((x-r.left)/r.width)*100)));
+ }
+ var fly=[
+  ["img/gallery-lips.jpg","f1"],["img/gallery-profile.jpg","f2"],["img/gallery-nose.jpg","f3"],
+  ["img/gallery-lower-face.jpg","f4"],["img/lips-detail.jpg","f5"],["img/hero.jpg","f6"],
+  ["img/gallery-lips.jpg","f7"],["img/gallery-profile.jpg","f8"],["img/gallery-nose.jpg","f9"],
+  ["img/gallery-lower-face.jpg","f10"]
+ ];
+ var reviews=[
+  ["★★★★★","5.0 rating on Booksy","r1"],["★★★★★","172 client reviews","r2"],
+  ["★★★★★","Rated 5.0 in Bristol BS13","r3"],["★★★★★","172 reviews and counting","r4"]
+ ];
  return html`<div class="hero" id="top">
   <div class="hero-word" data-hero-word="true" aria-hidden="true">NORCO NORCO</div>
+  <div class="hero-giant" aria-hidden="true">${"NORCO".split("").map(function(c,i){return html`<span key=${i} data-giant="1">${c}</span>`;})}</div>
+  <div class="hero-fly" aria-hidden="true">
+   ${fly.map(function(f,i){return html`<img key=${i} class=${"fly-photo "+f[1]} data-fly="1" src=${f[0]} alt="" loading="lazy"/>`;})}
+   ${reviews.map(function(r,i){return html`<div key=${"r"+i} class=${"fly-review "+r[2]} data-review="1"><b>${r[0]}</b><span>${r[1]}</span></div>`;})}
+  </div>
   <div class="wrap hero-grid">
    <div class="hero-copy">
     <span class="eyebrow" data-hero="1"><i></i>Bristol BS13, led by Sophie, GDC Registered Dental Nurse</span>
     <h1 data-hero="2">Lip filler, profile balancing and <span class="gold">skin treatments</span> in Bristol</h1>
-    <p class="lead" data-hero="3">Norco Aesthetics offers bespoke facial treatments with prices listed before you book. Choose a treatment by concern, check the price and appointment length, then book through Booksy.</p>
+    <p class="lead" data-hero="3">See real client results first, then check the price and book through Booksy. Drag the handle on the photo to compare before and after.</p>
     <div class="hero-actions" data-hero="4">
      <a class="btn" href="#prices">See treatment prices</a>
      <a class="btn ghost" href="#concerns">Start with your concern</a>
@@ -91,6 +112,14 @@ function Hero(){
     </div>
    </div>
    <div class="hero-visual">
+    <div class="ba-slider" data-hero-img="1" onPointerDown=${move} onPointerMove=${function(e){if(e.buttons)move(e);}} role="slider" aria-label="Before and after comparison" aria-valuenow=${Math.round(pos)}>
+     <img class="ba-before" src="img/ba-before.jpg?v=1" alt="Client before treatment at Norco Aesthetics"/>
+     <img class="ba-after" src="img/ba-after.jpg?v=1" alt="Client after treatment at Norco Aesthetics" style=${{clipPath:"inset(0 0 0 "+pos+"%)"}}/>
+     <span class="ba-lab left">Before</span><span class="ba-lab right">After</span>
+     <span class="ba-line" style=${{left:pos+"%"}}></span>
+     <span class="ba-knob" style=${{left:pos+"%"}}>‹ ›</span>
+    </div>
+    <div class="ba-hint">Drag to compare</div>
     <div class="hero-arch-line" aria-hidden="true"></div>
     <figure class="hero-main" data-hero-img="1"><img src="img/hero.jpg?v=1" width="540" height="1180" alt="Client profile after a Norco Aesthetics facial treatment in Bristol" fetchpriority="high" data-parallax="8"/></figure>
     <figure class="hero-card" data-hero-img="2"><img src="img/lips-detail.jpg?v=1" width="640" height="427" alt="Lip filler result at Norco Aesthetics" loading="lazy"/><figcaption>Lip filler result</figcaption></figure>
@@ -257,6 +286,17 @@ function initMotion(){
    .from("[data-hero-img='2']",{y:46,opacity:0,rotate:-3,duration:.95},"-=0.7")
    .from("[data-hero-img='3']",{y:26,opacity:0,duration:.8},"-=0.65")
    .from("[data-hero-word]",{xPercent:-4,opacity:0,duration:1.4},"-=1.1");
+ if(window.innerWidth>900){
+  gsap.from("[data-giant]",{yPercent:60,opacity:0,rotate:4,duration:1.3,stagger:.09,ease:"expo.out",delay:.15});
+  gsap.from("[data-fly]",{scale:0,opacity:0,duration:.9,stagger:.07,ease:"back.out(1.7)",delay:.55,clearProps:"scale"});
+  gsap.utils.toArray("[data-fly]").forEach(function(el,i){
+   gsap.to(el,{y:(i%2?18:-18),x:(i%3-1)*12,rotate:(i%2?4:-4),duration:2.6+(i%4)*.5,yoyo:true,repeat:-1,ease:"sine.inOut",delay:i*.14});
+  });
+  gsap.from("[data-review]",{y:26,opacity:0,scale:.85,duration:.8,stagger:.35,ease:"back.out(1.8)",delay:1});
+  gsap.utils.toArray("[data-review]").forEach(function(el,i){
+   gsap.to(el,{y:-12,duration:2.2+i*.4,yoyo:true,repeat:-1,ease:"sine.inOut",delay:1.8+i*.3});
+  });
+ }
  if(window.ScrollTrigger){
   gsap.to("[data-hero-word]",{xPercent:-9,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
   gsap.utils.toArray("[data-reveal]").forEach(function(el){
