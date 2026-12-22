@@ -76,7 +76,7 @@ function Hero(){
  return html`<div class="hero" id="top">
   <div class="hero-word" data-hero-word="true" aria-hidden="true">NORCO NORCO</div>
   <div class="wrap hero-grid">
-   <div>
+   <div class="hero-copy">
     <span class="eyebrow" data-hero="1"><i></i>Bristol BS13, led by Sophie, GDC Registered Dental Nurse</span>
     <h1 data-hero="2">Lip filler, profile balancing and <span class="gold">skin treatments</span> in Bristol</h1>
     <p class="lead" data-hero="3">Norco Aesthetics offers bespoke facial treatments with prices listed before you book. Choose a treatment by concern, check the price and appointment length, then book through Booksy.</p>
@@ -91,9 +91,15 @@ function Hero(){
     </div>
    </div>
    <div class="hero-visual">
+    <div class="hero-arch-line" aria-hidden="true"></div>
     <figure class="hero-main" data-hero-img="1"><img src="img/hero.jpg?v=1" width="540" height="1180" alt="Client profile after a Norco Aesthetics facial treatment in Bristol" fetchpriority="high" data-parallax="8"/></figure>
-    <figure class="hero-card" data-hero-img="2"><img src="img/lips-detail.jpg?v=1" width="640" height="427" alt="Lip filler result at Norco Aesthetics" loading="lazy"/></figure>
-    <div class="hero-chip" data-hero-img="3"><strong>Masseter £250</strong><span>Jawline slimming, 30 minutes</span></div>
+    <figure class="hero-card" data-hero-img="2"><img src="img/lips-detail.jpg?v=1" width="640" height="427" alt="Lip filler result at Norco Aesthetics" loading="lazy"/><figcaption>Lip filler result</figcaption></figure>
+    <div class="hero-badge" data-hero-img="3" aria-hidden="true">
+     <svg viewBox="0 0 120 120"><defs><path id="badge-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#badge-circle">NORCO AESTHETICS • BRISTOL BS13 • </textPath></text></svg>
+     <strong>5.0</strong><span>172 reviews</span>
+    </div>
+    <div class="hero-chip" data-hero-img="3"><span class="chip-label">Jawline slimming</span><strong>Masseter £250</strong><span>30 minutes, book on Booksy</span></div>
+    <div class="hero-side" aria-hidden="true">Profile balancing, Bristol</div>
    </div>
   </div>
  </div>`;
