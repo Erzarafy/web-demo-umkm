@@ -93,7 +93,6 @@ function Hero(){
   <div class="hero-word" data-hero-word="true" aria-hidden="true">NORCO NORCO</div>
   <div class="wrap hero-grid">
    <div class="hero-copy">
-    <span class="eyebrow" data-hero="1"><i></i>Bristol BS13, led by Sophie, GDC Registered Dental Nurse</span>
     <h1 data-hero="2">See the result, then <span class="gold">book the treatment</span> in Bristol</h1>
     <p class="lead" data-hero="3">See real client results first, then check the price and book through Booksy. Drag the handle on the photo to compare before and after.</p>
     <div class="hero-actions" data-hero="4">
