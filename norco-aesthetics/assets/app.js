@@ -116,7 +116,7 @@ function Concerns(){
  var current=CONCERNS.filter(function(c){return c.id===active;})[0];
  return html`<section id="concerns"><div class="wrap">
   <p class="kicker" data-reveal="1">Treatments by concern</p>
-  <h2 data-reveal="1">Start with the concern you want assessed</h2>
+  <h2 data-reveal="1">Facial treatments in Bristol, start with your concern</h2>
   <p class="section-lead" data-reveal="1">Pick a concern and the matching treatment route is shown here, so the reason for your consultation is clear before you reach the booking page.</p>
   <div class="concern-grid">
    <div class="concern-list" role="group" aria-label="Choose a concern">
@@ -222,7 +222,7 @@ function Visit(){
 function Faq(){
  return html`<section id="faq"><div class="wrap">
   <p class="kicker" data-reveal="1">Questions</p>
-  <h2 data-reveal="1">Questions before booking</h2>
+  <h2 data-reveal="1">Norco Aesthetics questions before booking</h2>
   <p class="section-lead" data-reveal="1">Direct answers from the clinic public listings.</p>
   ${FAQS.map(function(f){return html`<details key=${f.q}><summary><span>${f.q}</span><span class="toggle"><span class="open">View answer</span><span class="close">Close</span></span></summary><p class="answer">${f.a}</p></details>`;})}
  </div></section>`;
