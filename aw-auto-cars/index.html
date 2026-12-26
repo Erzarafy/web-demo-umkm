@@ -162,6 +162,64 @@ footer{max-width:1240px;margin:0 auto;padding:30px 28px 10px;border-top:1px soli
 }
 
 .bagian{scroll-margin-top:70px}
+/* Showcase panggung showroom */
+.showcase{position:relative;overflow:hidden;background:radial-gradient(1100px 520px at 50% 30%,#232a35 0%,#12161d 46%,#07090c 100%);border-bottom:1px solid #262c35;min-height:calc(100svh - 66px);display:flex;flex-direction:column}
+.plafon{position:absolute;left:-12%;right:-12%;top:-6%;height:320px;transform:perspective(560px) rotateX(58deg);transform-origin:top center;opacity:.85;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='62' viewBox='0 0 72 62'%3E%3Cg fill='none' stroke='%23e8c987' stroke-opacity='.5' stroke-width='1.6'%3E%3Cpath d='M18 3h36l18 28-18 28H18L0 31z'/%3E%3C/g%3E%3C/svg%3E");background-size:72px 62px;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 96%);mask-image:linear-gradient(to bottom,#000 30%,transparent 96%)}
+.lantai{position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none;background:linear-gradient(to bottom,transparent,#0a0d11 38%),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 120px);border-top:1px solid #ffffff14}
+.sorot{position:absolute;left:50%;top:16%;width:min(980px,92vw);height:430px;transform:translateX(-50%);background:radial-gradient(closest-side,#f5e3b833,transparent 72%);pointer-events:none}
+.panggung{position:relative;flex:1;width:100%;max-width:1360px;margin:0 auto;padding:26px 28px 0;display:flex;flex-direction:column}
+.sc-atas{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:#a8a294;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;position:relative;z-index:3}
+.sc-atas strong{color:#e8c987;font-family:Archivo,sans-serif;letter-spacing:.08em}
+.sc-tengah{position:relative;flex:1;display:grid;grid-template-columns:1fr 330px;align-items:center;gap:10px;min-height:480px}
+.sc-nama{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;pointer-events:none;z-index:0;padding-top:2px}
+.sc-merek{font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(17px,2.2vw,27px);letter-spacing:.42em;color:#c8a45d;text-indent:.42em}
+.sc-model{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(84px,13.5vw,196px);line-height:.95;letter-spacing:.01em;color:#2b333f;background:linear-gradient(180deg,#4a5464 0%,#232a35 55%,#141920 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:2px #a8894f;white-space:nowrap}
+.sc-mobil-wrap{position:relative;z-index:2;margin-top:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:pan-y;cursor:grab}
+.sc-mobil-wrap:active{cursor:grabbing}
+.sc-mobil{width:auto;max-width:min(880px,100%);height:min(50svh,500px);object-fit:contain;filter:drop-shadow(0 34px 34px rgba(0,0,0,.65));will-change:transform,opacity;user-select:none;-webkit-user-drag:none}
+.sc-pantul-wrap{width:min(880px,100%);height:96px;overflow:hidden;margin-top:-4px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 85%);mask-image:linear-gradient(to bottom,#000,transparent 85%);pointer-events:none}
+.sc-pantul{width:100%;height:auto;display:block;transform:scaleY(-1);opacity:.18;user-select:none}
+.sc-panel{position:relative;z-index:3;background:rgba(13,16,21,.86);border:1px solid #333b47;border-radius:18px;padding:22px;backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.sc-panel h2{font-size:25px;font-weight:800}
+.sc-panel h2 span{color:#c8a45d}
+.sc-spek{color:#a8a294;font-size:13.5px;margin:6px 0 16px}
+.sc-harga-label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#c8a45d;font-weight:600}
+.sc-harga{font-family:Archivo,sans-serif;font-size:31px;font-weight:800;line-height:1.12;margin:3px 0 10px}
+.sc-baris{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #262c35;padding:9px 0;font-size:14px;color:#cfc9ba}
+.sc-baris strong{color:#fff;text-align:right}
+.sc-cash{color:#a8a294;font-size:13px;margin:11px 0 17px}
+.sc-cta{display:flex;flex-direction:column;gap:10px}
+.sc-cta .btn-utama,.sc-cta .btn-garis{justify-content:center;width:100%}
+.sc-bawah{position:relative;z-index:3;display:flex;align-items:center;gap:16px;padding:8px 0 24px}
+.sc-nav{background:rgba(13,16,21,.8);border:1px solid #333b47;color:#e8c987;font:600 13.5px Inter,sans-serif;padding:12px 16px;border-radius:11px;cursor:pointer;min-height:48px;white-space:nowrap}
+.sc-nav:hover{border-color:#c8a45d;color:#fff}
+.sc-thumbs{display:flex;gap:12px;overflow-x:auto;padding:4px 2px;flex:1;justify-content:center;scrollbar-width:none}
+.sc-thumbs::-webkit-scrollbar{display:none}
+.sc-thumb{flex:0 0 auto;background:rgba(18,22,29,.85);border:1.5px solid #2c333f;border-radius:14px;padding:9px 14px 7px;cursor:pointer;color:#cfc9ba;font:600 13px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:76px;transition:border-color .2s,background .2s}
+.sc-thumb img{width:104px;height:42px;object-fit:contain;pointer-events:none}
+.sc-thumb:hover{border-color:#8a744a}
+.sc-thumb.aktif{border-color:#c8a45d;background:#221d13;color:#fff}
+.sc-geser{color:#8f968f;font-size:12.5px;text-align:center;margin:0 0 14px;position:relative;z-index:3}
+@media(max-width:1000px){
+ .sc-tengah{grid-template-columns:1fr;min-height:0;padding-top:8px}
+ .sc-nama{position:relative;inset:auto;padding:14px 0 0}
+ .sc-model{font-size:clamp(64px,17vw,120px)}
+ .sc-mobil-wrap{margin-top:0}.sc-mobil{max-width:96vw;height:min(36svh,320px);margin-top:-26px}
+ .sc-pantul-wrap{width:min(640px,96vw);height:56px}
+ .sc-panel{width:min(560px,100%);margin:2px auto 14px}
+ .sc-bawah{flex-wrap:wrap;justify-content:center}
+ .sc-thumbs{order:3;flex-basis:100%;justify-content:flex-start}
+ .showcase{min-height:0}
+ .panggung{padding:20px 16px 0}
+}
+@media(max-width:560px){
+ .sc-atas{font-size:11.5px}
+ .sc-model{font-size:clamp(56px,18vw,92px);-webkit-text-stroke-width:1.4px}
+ .sc-harga{font-size:26px}
+ .sc-panel{padding:18px}
+ .sc-nav{padding:11px 13px}
+}
+
 </style>
 </head>
 <body>
@@ -171,7 +229,46 @@ footer{max-width:1240px;margin:0 auto;padding:30px 28px 10px;border-top:1px soli
   <a class="btn-wa" href="https://wa.me/6287759327740?text=Halo%20AW%20Auto%20Cars%2C%20saya%20mau%20tanya%20stok%20mobil%20di%20lantai%203A." target="_blank" rel="noopener">Chat admin</a>
 </header>
 <main id="atas">
-<section class="hero">
+<section class="showcase" aria-label="Showcase unit unggulan AW Auto Cars">
+  <div class="plafon" aria-hidden="true"></div>
+  <div class="sorot" aria-hidden="true"></div>
+  <div class="lantai" aria-hidden="true"></div>
+  <div class="panggung">
+    <div class="sc-atas"><span><strong>AW Auto Cars</strong> · Lantai 3A WTC Mangga Dua</span><span>Unit unggulan showroom</span></div>
+    <div class="sc-tengah">
+      <div class="sc-nama" aria-hidden="true"><span class="sc-merek" id="sc-merek">LEXUS</span><span class="sc-model" id="sc-model">LX600</span></div>
+      <div class="sc-mobil-wrap" id="sc-wrap">
+        <img class="sc-mobil" id="sc-mobil" src="img/lx600-cut.webp" alt="Lexus LX600 7 Seater 2024 warna hitam metalik di AW Auto Cars" fetchpriority="high">
+        <div class="sc-pantul-wrap" aria-hidden="true"><img class="sc-pantul" id="sc-pantul" src="img/lx600-cut.webp" alt=""></div>
+      </div>
+      <aside class="sc-panel" aria-live="polite">
+        <h2 id="sc-panel-nama">Lexus LX600 7 Seater <span>2024</span></h2>
+        <p class="sc-spek" id="sc-panel-spek">6.000 km · Automatic 10 percepatan · Bensin · Hitam metalik</p>
+        <span class="sc-harga-label" id="sc-panel-label">Harga paket kredit</span>
+        <div class="sc-harga" id="sc-panel-harga">Rp2,785 miliar</div>
+        <div id="sc-panel-baris"><div class="sc-baris"><span>TDP mulai, Proline Finance</span><strong>Rp330 juta</strong></div><div class="sc-baris"><span>Angsuran</span><strong>Rp80.920.000 x 60 bulan</strong></div></div>
+        <p class="sc-cash" id="sc-panel-cash">Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.</p>
+        <div class="sc-cta">
+          <a class="btn-utama" id="sc-booking" href="https://wa.me/6287759327740?text=Halo%20AW%20Auto%20Cars%2C%20saya%20mau%20booking%20lihat%20unit%20Lexus%20LX600%207%20Seater%202024%20di%20lantai%203A." target="_blank" rel="noopener">Booking lihat unit ini</a>
+          <button class="btn-garis" id="sc-detail" type="button" data-unit="Lexus LX600 7 Seater">Lihat detail unit</button>
+        </div>
+      </aside>
+    </div>
+    <div class="sc-bawah">
+      <button class="sc-nav" id="sc-prev" type="button">Unit sebelumnya</button>
+      <div class="sc-thumbs" role="group" aria-label="Pilih unit unggulan">
+        <button class="sc-thumb aktif" type="button" aria-pressed="true"><img src="img/lx600-cut.webp" alt="" loading="lazy">LX600</button>
+        <button class="sc-thumb" type="button" aria-pressed="false"><img src="img/bmw735-cut.webp" alt="" loading="lazy">BMW 735i</button>
+        <button class="sc-thumb" type="button" aria-pressed="false"><img src="img/alphard-cut.webp" alt="" loading="lazy">Alphard</button>
+        <button class="sc-thumb" type="button" aria-pressed="false"><img src="img/evoque-cut.webp" alt="" loading="lazy">Evoque</button>
+        <button class="sc-thumb" type="button" aria-pressed="false"><img src="img/bmwx5-cut.webp" alt="" loading="lazy">BMW X5</button>
+      </div>
+      <button class="sc-nav" id="sc-next" type="button">Unit berikutnya</button>
+    </div>
+    <p class="sc-geser">Geser mobilnya atau ketuk unit di atas untuk melihat unit unggulan lain di panggung lantai 3A.</p>
+  </div>
+</section>
+<section class="hero" id="denah">
   <div class="hero-teks">
     <h1>AW Auto Cars, showroom mobil bekas premium di WTC Mangga Dua, Jakarta</h1>
     <p>Jual beli mobil bekas cash, kredit, dan tukar tambah di lantai 3A. Di katalog ini TDP dan angsuran tertulis terpisah dari harga cash, jadi tidak ada lagi yang mengira uang muka sebagai harga total mobil.</p>
@@ -270,6 +367,99 @@ document.querySelectorAll("details.faq").forEach(function(d){
     d.querySelector(".faq-tombol").textContent=d.open?"Tutup":"Lihat jawaban";
   });
 });
+</script>
+<script>
+(function(){
+var UNITS=[
+ {id:"lx600",merek:"LEXUS",model:"LX600",nama:"Lexus LX600 7 Seater",tahun:2024,spek:"6.000 km · Automatic 10 percepatan · Bensin · Hitam metalik",label:"Harga paket kredit",harga:"Rp2,785 miliar",baris:[["TDP mulai, Proline Finance","Rp330 juta"],["Angsuran","Rp80.920.000 x 60 bulan"]],cash:"Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.",img:"img/lx600-cut.webp",alt:"Lexus LX600 7 Seater 2024 warna hitam metalik di AW Auto Cars"},
+ {id:"bmw735",merek:"BMW",model:"735i",nama:"BMW 735i M Sport",tahun:2024,spek:"4.000 km · Automatic 8 percepatan · Bensin · Hitam metalik",label:"Harga paket kredit",harga:"Rp1,621 miliar",baris:[["TDP mulai, Proline Finance","Rp269 juta"],["Angsuran","Rp44.680.000 x 60 bulan"]],cash:"Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.",img:"img/bmw735-cut.webp",alt:"BMW 735i M Sport 2024 warna hitam metalik di AW Auto Cars"},
+ {id:"alphard",merek:"TOYOTA",model:"ALPHARD",nama:"Toyota Alphard G Hybrid",tahun:2025,spek:"3.000 km · Automatic CVT · Hybrid · Putih metalik",label:"Harga paket kredit",harga:"Rp1,335 miliar",baris:[["TDP mulai, Proline Finance","Rp213 juta"],["Angsuran","Rp37.110.000 x 60 bulan"]],cash:"Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.",img:"img/alphard-cut.webp",alt:"Toyota Alphard G Hybrid 2025 warna putih metalik di AW Auto Cars"},
+ {id:"evoque",merek:"RANGE ROVER",model:"EVOQUE",nama:"Land Rover Evoque 2.0",tahun:2025,spek:"4.516 km · Automatic · Bensin · Putih · Lulus inspeksi Otospector",label:"Harga publik Otos.id",harga:"Rp1,287 miliar",baris:[["Cicilan tertulis","Rp26,9 juta per bulan"],["TDP dan tenor","Tanya admin"]],cash:"Harga cash tidak tercantum di listing publik. Angka pastinya dari admin, bukan tebakan.",img:"img/evoque-cut.webp",alt:"Land Rover Evoque 2.0 2025 warna putih di AW Auto Cars"},
+ {id:"bmwx5",merek:"BMW",model:"X5",nama:"BMW X5 xDrive40i xLine",tahun:2023,spek:"16.181 km · Automatic · Bensin · Putih · Lulus inspeksi Otospector",label:"Harga publik Otos.id",harga:"Rp975 juta",baris:[["Cicilan tertulis","Rp20,3 juta per bulan"],["TDP dan tenor","Tanya admin"]],cash:"Harga cash tidak tercantum di listing publik. Angka pastinya dari admin, bukan tebakan.",img:"img/bmwx5-cut.webp",alt:"BMW X5 xDrive40i xLine 2023 warna putih di AW Auto Cars"}
+];
+var idx=0,arah=1,raf=null;
+var el=function(id){return document.getElementById(id)};
+var mobil=el("sc-mobil"),pantul=el("sc-pantul"),merek=el("sc-merek"),model=el("sc-model"),
+ panelNama=el("sc-panel-nama"),panelSpek=el("sc-panel-spek"),panelLabel=el("sc-panel-label"),
+ panelHarga=el("sc-panel-harga"),panelBaris=el("sc-panel-baris"),panelCash=el("sc-panel-cash"),
+ btnBooking=el("sc-booking"),btnDetail=el("sc-detail"),thumbs=document.querySelectorAll(".sc-thumb");
+var kurangGerak=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function isi(u){
+ merek.textContent=u.merek;model.textContent=u.model;
+ mobil.src=u.img;mobil.alt=u.alt;pantul.src=u.img;
+ panelNama.innerHTML=u.nama+" <span>"+u.tahun+"</span>";
+ panelSpek.textContent=u.spek;panelLabel.textContent=u.label;panelHarga.textContent=u.harga;
+ panelBaris.innerHTML=u.baris.map(function(b){return '<div class="sc-baris"><span>'+b[0]+"</span><strong>"+b[1]+"</strong></div>"}).join("");
+ panelCash.textContent=u.cash;
+ btnBooking.href="https://wa.me/6287759327740?text="+encodeURIComponent("Halo AW Auto Cars, saya mau booking lihat unit "+u.nama+" "+u.tahun+" di lantai 3A. Harga paket kreditnya "+u.harga+", harga cashnya berapa?");
+ btnDetail.dataset.unit=u.nama;
+ thumbs.forEach(function(t,i){t.classList.toggle("aktif",i===idx);t.setAttribute("aria-pressed",i===idx?"true":"false")});
+}
+/* Spring choreograph: mobil meluncur masuk panggung dengan overshoot halus */
+function springMasuk(){
+ if(kurangGerak){mobil.style.transform="";mobil.style.opacity="1";return}
+ if(raf)cancelAnimationFrame(raf);
+ clearTimeout(springMasuk._t);
+ springMasuk._t=setTimeout(function(){mobil.style.transform="";mobil.style.opacity="1";pantul.style.transform="scaleY(-1)";pantul.style.opacity=".18"},1700);
+ var x=arah*340,v=0,target=0,skala=0.94,vs=0,mulai=null,sebelum=null;
+ function langkah(t){
+   if(mulai===null){mulai=t;sebelum=t}
+   var dt=Math.min(3,Math.max(0.2,(t-sebelum)/16.7));sebelum=t;
+   v+=(target-x)*0.085*dt;v*=Math.pow(0.76,dt);x+=v*dt;
+   vs+=(1-skala)*0.07*dt;vs*=Math.pow(0.80,dt);skala+=vs*dt;
+   var op=Math.min(1,(t-mulai)/260);
+   mobil.style.transform="translateX("+x.toFixed(1)+"px) scale("+skala.toFixed(4)+")";
+   mobil.style.opacity=op.toFixed(3);
+   pantul.style.transform="translateX("+x.toFixed(1)+"px) scaleY(-1)";
+   pantul.style.opacity=(0.18*op).toFixed(3);
+   if((Math.abs(x-target)>0.6||Math.abs(v)>0.6)&&t-mulai<1500){raf=requestAnimationFrame(langkah)}
+   else{mobil.style.transform="";mobil.style.opacity="1";pantul.style.transform="scaleY(-1)";pantul.style.opacity=".18"}
+ }
+ raf=requestAnimationFrame(langkah);
+}
+function tampil(i,dir){
+ arah=dir||1;idx=(i+UNITS.length)%UNITS.length;
+ var u=UNITS[idx],pre=new Image();
+ pre.onload=function(){isi(u);springMasuk()};
+ pre.onerror=function(){isi(u);springMasuk()};
+ pre.src=u.img;
+}
+el("sc-next").addEventListener("click",function(){tampil(idx+1,1)});
+el("sc-prev").addEventListener("click",function(){tampil(idx-1,-1)});
+thumbs.forEach(function(t,i){t.addEventListener("click",function(){if(i!==idx)tampil(i,i>idx?1:-1)})});
+document.addEventListener("keydown",function(e){
+ var r=document.querySelector(".showcase").getBoundingClientRect();
+ if(r.bottom<0||r.top>innerHeight)return;
+ if(e.key==="ArrowRight")tampil(idx+1,1);
+ if(e.key==="ArrowLeft")tampil(idx-1,-1);
+});
+/* Geser atau seret di panggung */
+var wrap=el("sc-wrap"),awalX=null;
+wrap.addEventListener("pointerdown",function(e){awalX=e.clientX});
+wrap.addEventListener("pointerup",function(e){
+ if(awalX===null)return;var dx=e.clientX-awalX;awalX=null;
+ if(dx<-48)tampil(idx+1,1);else if(dx>48)tampil(idx-1,-1);
+});
+wrap.addEventListener("pointercancel",function(){awalX=null});
+/* Lihat detail: gulir ke katalog lalu buka kartu unit yang sama */
+btnDetail.addEventListener("click",function(){
+ var nama=btnDetail.dataset.unit;
+ document.getElementById("stok").scrollIntoView({behavior:kurangGerak?"auto":"smooth"});
+ setTimeout(function(){
+   var kartu=document.querySelectorAll(".kartu");
+   for(var i=0;i<kartu.length;i++){
+     var h=kartu[i].querySelector("h3");
+     if(h&&h.textContent.indexOf(nama)>-1){var f=kartu[i].querySelector(".foto");if(f){f.click();return}}
+   }
+ },kurangGerak?60:650);
+});
+/* Muat awal: unit pertama sudah statis di HTML, spring sekali saat terlihat */
+isi(UNITS[0]);
+if("IntersectionObserver" in window&&!kurangGerak&&location.search.indexOf("diam")<0){
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){springMasuk();io.disconnect()}})},{threshold:.25});
+ io.observe(wrap);
+}
+})();
 </script>
 </body>
 </html>
