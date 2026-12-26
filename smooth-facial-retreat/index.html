@@ -121,34 +121,74 @@ footer a{color:var(--gold2)}
 .reveal{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}html{scroll-behavior:auto}}
 @media(max-width:900px){
+ /* mobile redesign 2026-12-26: one breathing column.
+    Key fix: .sec must keep side padding, it used to override .wrap
+    and glue every section to the screen edges. */
+ body{padding-bottom:58px}
  .wrap{padding:0 22px}
+ section[id]{scroll-margin-top:64px}
  nav{display:none}
- .brand{font-size:17px}
- .bar .btn.small{white-space:nowrap;font-size:13.5px;padding:10px 14px}
- .bar{padding:10px 22px}
- .hero{padding:16px 0 44px}
- /* mobile hero order: title, face, price, buttons, then the full text.
-    The face must read on the first screen, not after five lines of copy. */
- .hero-grid{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+ .brand{font-size:16.5px}
+ .bar{padding:10px 22px;gap:12px}
+ .bar .btn.small{white-space:nowrap;font-size:13px;padding:9px 15px;width:auto}
+ /* hero: title, face as the star, one clear CTA, then copy and panel */
+ .hero{padding:24px 0 52px}
+ .hero-grid{display:flex;flex-direction:column;gap:18px;align-items:stretch}
  .hero-text{display:contents}
- h1{order:1;font-size:33px;margin:0}h1 .sub{font-size:19px;margin-top:8px;line-height:1.25}
- .face-col{order:2;align-self:center;width:min(100%,306px);max-width:none}
- .face-col input[type=range]{margin-top:8px}
- .drag-hint{margin-top:10px;font-size:13.5px}
- .price-line{order:3;margin:2px 0 0;font-size:20px;line-height:1.3}
- .hero-cta{order:4;flex-wrap:nowrap;gap:10px}
- .hero-cta .btn{flex:1;padding:13px 8px;font-size:15px;white-space:nowrap}
- .fact{order:5;font-size:16px;line-height:1.6;margin-top:6px}
- .hint{order:6;margin-top:0}
- .hero-panel{order:7}
- .panel{max-width:none;padding:24px}
- .sec{padding:56px 0}.sec h2{font-size:33px}
- .menu-item{grid-template-columns:1fr}.menu-item .amount{text-align:left}
- .steps{grid-template-columns:1fr;gap:26px}
- .two{grid-template-columns:1fr;gap:40px}
- form{grid-template-columns:1fr}
- .btn{width:100%;text-align:center}
- .bar .btn{width:auto}
+ h1{order:1;font-size:31px;line-height:1.12;margin:0}
+ h1 .sub{font-size:17.5px;margin-top:9px;line-height:1.35}
+ .face-col{order:2;align-self:center;width:min(100%,318px);max-width:none}
+ .viewport{border-radius:28px}
+ .pin{width:21px;height:21px;border-width:2.5px}
+ .tag{font-size:11.5px;padding:4px 9px;transform:translate(-50%,-175%)}
+ .face-col input[type=range]{margin-top:10px;height:22px}
+ .drag-hint{margin-top:6px;font-size:13px;color:#aebfa6}
+ .price-line{order:3;margin:4px 0 0;font-size:20px;line-height:1.35;text-align:center}
+ .hero-cta{order:4;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+ .hero-cta .btn:first-child{width:100%;padding:16px;font-size:16.5px;text-align:center}
+ .hero-cta .btn:last-child{background:transparent!important;border:0!important;color:var(--gold2)!important;width:auto;padding:8px;font-size:15.5px;text-align:center;text-decoration:underline;text-underline-offset:4px}
+ .fact{order:5;font-size:16px;line-height:1.65;margin-top:8px}
+ .hint{order:6;display:none}
+ .hero-panel{order:7;margin-top:6px}
+ .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:0}
+ .chip{padding:11px 2px;font-size:13.5px;text-align:center;white-space:nowrap}
+ .panel{max-width:none;padding:24px 22px;margin-top:14px;border-radius:22px}
+ .panel .zone-name{font-size:26px}
+ .panel .row{flex-direction:column;gap:3px;padding:12px 0}
+ .panel .row b{font-size:17px;line-height:1.35}
+ /* sections */
+ .sec{padding:54px 22px}
+ .sec h2{font-size:30px;line-height:1.15;margin-bottom:14px}
+ .sec .lead{font-size:16px;line-height:1.65}
+ .menu-list{margin-top:30px}
+ .menu-item{grid-template-columns:1fr;gap:6px;padding:24px 0}
+ .menu-item h3{font-size:22.5px;line-height:1.25}
+ .menu-item p{font-size:15px;line-height:1.6}
+ .menu-item .amount{text-align:left;font-size:23px;margin-top:4px}
+ .menu-item .amount small{display:inline;margin:0 0 0 10px;font-size:13.5px}
+ .steps{grid-template-columns:1fr;gap:30px;margin-top:34px}
+ .step{padding-top:18px}
+ .step h3{font-size:22px}
+ .two{grid-template-columns:1fr;gap:44px}
+ .big-link{font-size:25px;line-height:1.3}
+ .hours td{font-size:15.5px;padding:12px 0}
+ form{grid-template-columns:1fr;gap:18px;margin-top:28px}
+ form .btn{width:100%;text-align:center;padding:16px;font-size:16.5px}
+ .faq-item{padding:22px 0}
+ .faq-item h3{font-size:20.5px;line-height:1.3}
+ .faq-item p{font-size:15.5px;margin-top:6px}
+ .faq-toggle{padding:8px 0;font-size:15px}
+ footer{padding:52px 0 84px}
+ footer .brand{font-size:24px}
+ .watermark{font-size:11.5px;line-height:1.35;padding:8px 12px}
+}
+@media(max-width:380px){
+ .wrap{padding:0 19px}
+ .bar{padding:10px 19px}
+ .sec{padding:50px 19px}
+ h1{font-size:29px}
+ .face-col{width:min(100%,312px)}
+ .chip{font-size:12.5px}
 }
 </style>
 </head>
