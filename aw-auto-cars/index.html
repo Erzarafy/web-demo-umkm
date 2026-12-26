@@ -241,6 +241,12 @@ footer{max-width:1240px;margin:0 auto;padding:30px 28px 10px;border-top:1px soli
 .vw-tombol-sudut{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:0 0 18px}
 .vw-tombol-sudut button{background:rgba(18,22,29,.9);border:1.5px solid #2c333f;color:#cfc9ba;border-radius:11px;padding:11px 15px;font:600 13.5px Inter,sans-serif;cursor:pointer;min-height:48px}
 .vw-tombol-sudut button.aktif{border-color:#c8a45d;color:#fff;background:#221d13}
+.vw-3d{position:absolute;inset:0;width:100%;height:100%;display:none}
+.vw-3d model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
+.vw.mode3d .vw-lapis{display:none}
+.vw.mode3d .vw-3d{display:block}
+.vw-kredit{text-align:center;color:#8f968f;font-size:12px;margin:-8px 0 16px}
+.vw-kredit a{color:#c8a45d}
 @media(max-width:700px){.vw{padding:10px}.vw-kotak{padding:16px}.vw-panggung{height:38svh}.vw-bawah{grid-template-columns:1fr}.vw-bawah .btn-utama{justify-content:center;width:100%}}
 </style>
 </head>
@@ -389,15 +395,18 @@ footer{max-width:1240px;margin:0 auto;padding:30px 28px 10px;border-top:1px soli
     <img class="vw-lapis" id="vw-side" src="img/lx600-side.webp" alt="Ilustrasi model tampak samping">
     <img class="vw-lapis" id="vw-cut" src="img/lx600-cut.webp" alt="Foto unit asli tiga perempat depan" style="opacity:0">
     <img class="vw-lapis vw-asli" id="vw-asli" src="img/lx600.webp" alt="Foto unit asli di showroom" style="opacity:0">
+    <div class="vw-3d" id="vw-3d"></div>
   </div>
   <div class="vw-lantai" aria-hidden="true"></div>
   <p class="vw-sudut" id="vw-sudut">Tampak samping</p>
-  <p class="vw-petunjuk">Seret ke kiri atau kanan untuk memutar tampilan unit. Tampak samping adalah ilustrasi model, sudut lain adalah foto unit aslinya.</p>
+  <p class="vw-petunjuk" id="vw-petunjuk">Seret ke kiri atau kanan untuk memutar tampilan unit. Tampak samping adalah ilustrasi model, sudut lain adalah foto unit aslinya.</p>
   <div class="vw-tombol-sudut" role="group" aria-label="Pilih sudut tampilan">
+    <button type="button" id="vw-btn3d" data-mode="3d">Model 3D, putar 360 derajat</button>
     <button type="button" data-sudut="-70">Foto unit asli</button>
     <button type="button" data-sudut="0" class="aktif">Tampak samping</button>
     <button type="button" data-sudut="70">Tiga perempat depan</button>
   </div>
+  <p class="vw-kredit" id="vw-kredit" hidden></p>
   <div class="vw-bawah">
     <div class="vw-info"><h2 id="vw-judul">Lexus LX600 7 Seater <span>2024</span></h2><p class="sc-spek" id="vw-spek">6.000 km · Automatic 10 percepatan · Bensin · Hitam metalik</p><span class="sc-harga-label" id="vw-label">Harga paket kredit</span><div class="sc-harga" id="vw-harga">Rp2,785 miliar</div><p class="sc-cash" id="vw-cash">Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.</p></div>
     <a class="btn-utama" id="vw-booking" href="#" target="_blank" rel="noopener">Booking lihat unit ini</a>
@@ -417,11 +426,11 @@ document.querySelectorAll("details.faq").forEach(function(d){
 <script>
 (function(){
 var UNITS=[
- {id:"lx600",merek:"LEXUS",model:"LX600",nama:"Lexus LX600 7 Seater",tahun:2024,spek:"6.000 km · Automatic 10 percepatan · Bensin · Hitam metalik",label:"Harga paket kredit",harga:"Rp2,785 miliar",baris:[["TDP mulai, Proline Finance","Rp330 juta"],["Angsuran","Rp80.920.000 x 60 bulan"]],cash:"Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.",img:"img/lx600-side.webp",cut:"img/lx600-cut.webp",asli:"img/lx600.webp",alt:"Ilustrasi Lexus LX600 7 Seater 2024 warna hitam metalik tampak samping"},
+ {id:"lx600",merek:"LEXUS",model:"LX600",nama:"Lexus LX600 7 Seater",tahun:2024,spek:"6.000 km · Automatic 10 percepatan · Bensin · Hitam metalik",label:"Harga paket kredit",harga:"Rp2,785 miliar",baris:[["TDP mulai, Proline Finance","Rp330 juta"],["Angsuran","Rp80.920.000 x 60 bulan"]],cash:"Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.",img:"img/lx600-side.webp",cut:"img/lx600-cut.webp",glb:"model/lx600.glb",kredit:'Model 3D "LEXUS LX 600" oleh <a href="https://sketchfab.com/KINGSLEY_king" target="_blank" rel="noopener">Es-star kings</a>, lisensi <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, sumber <a href="https://sketchfab.com/3d-models/lexus-lx-600-3780684a306b4549af6a258036d7ab27" target="_blank" rel="noopener">Sketchfab</a>. Warna dan trim model ilustrasi, foto unit asli ada di tombol Foto unit asli.',asli:"img/lx600.webp",alt:"Ilustrasi Lexus LX600 7 Seater 2024 warna hitam metalik tampak samping"},
  {id:"bmw735",merek:"BMW",model:"735i",nama:"BMW 735i M Sport",tahun:2024,spek:"4.000 km · Automatic 8 percepatan · Bensin · Hitam metalik",label:"Harga paket kredit",harga:"Rp1,621 miliar",baris:[["TDP mulai, Proline Finance","Rp269 juta"],["Angsuran","Rp44.680.000 x 60 bulan"]],cash:"Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.",img:"img/bmw735-side.webp",cut:"img/bmw735-cut.webp",asli:"img/bmw735.webp",alt:"Ilustrasi BMW 735i M Sport 2024 warna hitam metalik tampak samping"},
  {id:"alphard",merek:"TOYOTA",model:"ALPHARD",nama:"Toyota Alphard G Hybrid",tahun:2025,spek:"3.000 km · Automatic CVT · Hybrid · Putih metalik",label:"Harga paket kredit",harga:"Rp1,335 miliar",baris:[["TDP mulai, Proline Finance","Rp213 juta"],["Angsuran","Rp37.110.000 x 60 bulan"]],cash:"Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.",img:"img/alphard-side.webp",cut:"img/alphard-cut.webp",asli:"img/alphard.webp",alt:"Ilustrasi Toyota Alphard G Hybrid 2025 warna putih metalik tampak samping"},
- {id:"evoque",merek:"RANGE ROVER",model:"EVOQUE",nama:"Land Rover Evoque 2.0",tahun:2025,spek:"4.516 km · Automatic · Bensin · Putih · Lulus inspeksi Otospector",label:"Harga publik Otos.id",harga:"Rp1,287 miliar",baris:[["Cicilan tertulis","Rp26,9 juta per bulan"],["TDP dan tenor","Tanya admin"]],cash:"Harga cash tidak tercantum di listing publik. Angka pastinya dari admin, bukan tebakan.",img:"img/evoque-side.webp",cut:"img/evoque-cut.webp",asli:"img/evoque.webp",alt:"Ilustrasi Land Rover Evoque 2.0 2025 warna putih tampak samping"},
- {id:"bmwx5",merek:"BMW",model:"X5",nama:"BMW X5 xDrive40i xLine",tahun:2023,spek:"16.181 km · Automatic · Bensin · Putih · Lulus inspeksi Otospector",label:"Harga publik Otos.id",harga:"Rp975 juta",baris:[["Cicilan tertulis","Rp20,3 juta per bulan"],["TDP dan tenor","Tanya admin"]],cash:"Harga cash tidak tercantum di listing publik. Angka pastinya dari admin, bukan tebakan.",img:"img/bmwx5-side.webp",cut:"img/bmwx5-cut.webp",asli:"img/bmwx5.webp",alt:"Ilustrasi BMW X5 xDrive40i xLine 2023 warna putih tampak samping"}
+ {id:"evoque",merek:"RANGE ROVER",model:"EVOQUE",nama:"Land Rover Evoque 2.0",tahun:2025,spek:"4.516 km · Automatic · Bensin · Putih · Lulus inspeksi Otospector",label:"Harga publik Otos.id",harga:"Rp1,287 miliar",baris:[["Cicilan tertulis","Rp26,9 juta per bulan"],["TDP dan tenor","Tanya admin"]],cash:"Harga cash tidak tercantum di listing publik. Angka pastinya dari admin, bukan tebakan.",img:"img/evoque-side.webp",cut:"img/evoque-cut.webp",glb:"model/evoque.glb",kredit:'Model 3D "2023 Land Rover Range Rover Evoque" oleh <a href="https://sketchfab.com/twr422" target="_blank" rel="noopener">twr422</a>, lisensi <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, sumber <a href="https://sketchfab.com/3d-models/2023-land-rover-range-rover-evoque-f9997207d55d4f5eb9d02240986bd07f" target="_blank" rel="noopener">Sketchfab</a>. Warna dan trim model ilustrasi, foto unit asli ada di tombol Foto unit asli.',asli:"img/evoque.webp",alt:"Ilustrasi Land Rover Evoque 2.0 2025 warna putih tampak samping"},
+ {id:"bmwx5",merek:"BMW",model:"X5",nama:"BMW X5 xDrive40i xLine",tahun:2023,spek:"16.181 km · Automatic · Bensin · Putih · Lulus inspeksi Otospector",label:"Harga publik Otos.id",harga:"Rp975 juta",baris:[["Cicilan tertulis","Rp20,3 juta per bulan"],["TDP dan tenor","Tanya admin"]],cash:"Harga cash tidak tercantum di listing publik. Angka pastinya dari admin, bukan tebakan.",img:"img/bmwx5-side.webp",cut:"img/bmwx5-cut.webp",glb:"model/bmwx5.glb",kredit:'Model 3D "2019 BMW X5 X Drive30d" oleh <a href="https://sketchfab.com/tangwang920" target="_blank" rel="noopener">007</a>, lisensi <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, sumber <a href="https://sketchfab.com/3d-models/2019-bmw-x5-x-drive30d-421e392e1ad649c088aee958408c3cd7" target="_blank" rel="noopener">Sketchfab</a>. Warna dan trim model ilustrasi, foto unit asli ada di tombol Foto unit asli.',asli:"img/bmwx5.webp",alt:"Ilustrasi BMW X5 xDrive40i xLine 2023 warna putih tampak samping"}
 ];
 var idx=0,arah=1,raf=null;
 var el=function(id){return document.getElementById(id)};
@@ -498,10 +507,11 @@ function gambarSudut(){
  var putar="rotateY("+(sudut*0.32).toFixed(2)+"deg) scale("+(1-abs*0.04).toFixed(3)+")";
  vwSide.style.transform=putar;vwCut.style.transform=putar;vwAsli.style.transform=putar;
  vwSudutTeks.textContent=sudut<-34?"Foto unit asli di showroom":(sudut>34?"Tiga perempat depan, foto unit asli":"Tampak samping, ilustrasi model");
- document.querySelectorAll(".vw-tombol-sudut button").forEach(function(b){
+ document.querySelectorAll(".vw-tombol-sudut button[data-sudut]").forEach(function(b){
    var t=parseFloat(b.dataset.sudut);
-   b.classList.toggle("aktif",Math.abs(sudutTarget-t)<1);
+   b.classList.toggle("aktif",!mode3d&&Math.abs(sudutTarget-t)<1);
  });
+ el("vw-btn3d").classList.toggle("aktif",mode3d);
 }
 function gerakSudut(){
  if(vwRaf)cancelAnimationFrame(vwRaf);
@@ -512,6 +522,56 @@ function gerakSudut(){
  }
  langkah();
 }
+/* Model 3D asli, pustaka dan berkas glb dimuat malas saat detail dibuka */
+var mode3d=false,mvEl=null,mvJanji=null;
+function muatModelViewer(){
+ if(mvJanji)return mvJanji;
+ mvJanji=import("./assets/model-viewer.min.js").then(function(mod){
+   if(mod.ModelViewerElement)mod.ModelViewerElement.meshoptDecoderLocation=new URL("assets/meshopt_decoder.mjs",location.href).href;
+   mvEl=document.createElement("model-viewer");
+   mvEl.setAttribute("camera-controls","");
+   mvEl.setAttribute("auto-rotate","");
+   mvEl.setAttribute("auto-rotate-delay","2500");
+   mvEl.setAttribute("rotation-per-second","18deg");
+   mvEl.setAttribute("exposure","1.15");
+   mvEl.setAttribute("shadow-intensity","1");
+   mvEl.setAttribute("camera-orbit","-32deg 79deg 58%");
+   mvEl.setAttribute("field-of-view","28deg");
+   mvEl.setAttribute("min-camera-orbit","auto 55deg 40%");
+   mvEl.setAttribute("max-camera-orbit","auto 92deg 170%");
+   mvEl.setAttribute("interaction-prompt","none");
+   mvEl.setAttribute("loading","eager");
+   el("vw-3d").appendChild(mvEl);
+   return mvEl;
+ });
+ return mvJanji;
+}
+function setMode3d(nyala){
+ var u=UNITS[idx];
+ mode3d=!!(nyala&&u.glb);
+ vw.classList.toggle("mode3d",mode3d);
+ el("vw-kredit").hidden=!mode3d;
+ if(mode3d){
+   el("vw-sudut").textContent="Model 3D, seret untuk memutar 360 derajat";
+   el("vw-petunjuk").textContent="Seret mobilnya untuk memutar, cubit atau gulir untuk memperbesar. Model 3D adalah ilustrasi modelnya, foto unit asli ada di tombol Foto unit asli.";
+   muatModelViewer().then(function(mv){
+     if(!mode3d)return;
+     mv.setAttribute("poster",u.img);
+     mv.setAttribute("alt","Model 3D "+u.nama+" "+u.tahun+", seret untuk memutar");
+     if(mv.getAttribute("src")!==u.glb)mv.setAttribute("src",u.glb);
+   }).catch(function(){
+     el("vw-sudut").textContent="Model 3D gagal dimuat, menampilkan foto unit";
+     setMode3d(false);
+   });
+ }else{
+   el("vw-petunjuk").textContent=u.glb?"Seret ke kiri atau kanan untuk memutar tampilan unit. Tampak samping adalah ilustrasi model, sudut lain adalah foto unit aslinya.":"Model 3D belum tersedia untuk unit ini, tampilannya penampil foto. Seret ke kiri atau kanan untuk memutar tampilan unit.";
+   gambarSudut();
+ }
+ document.querySelectorAll(".vw-tombol-sudut button[data-sudut]").forEach(function(b){
+   b.classList.toggle("aktif",!mode3d&&Math.abs(sudutTarget-parseFloat(b.dataset.sudut))<1);
+ });
+ el("vw-btn3d").classList.toggle("aktif",mode3d);
+}
 function bukaViewer(){
  var u=UNITS[idx];
  el("vw-merek").textContent=u.merek;el("vw-model").textContent=u.model;
@@ -520,7 +580,10 @@ function bukaViewer(){
  el("vw-spek").textContent=u.spek;el("vw-label").textContent=u.label;
  el("vw-harga").textContent=u.harga;el("vw-cash").textContent=u.cash;
  el("vw-booking").href=btnBooking.href;
- sudut=0;sudutTarget=0;gambarSudut();
+ sudut=0;sudutTarget=0;
+ el("vw-btn3d").style.display=u.glb?"":"none";
+ el("vw-kredit").innerHTML=u.kredit||"";
+ setMode3d(!!u.glb);
  vw.classList.add("buka");document.body.style.overflow="hidden";
  el("vw-tutup").focus();
 }
@@ -529,11 +592,12 @@ btnDetail.addEventListener("click",bukaViewer);
 el("vw-tutup").addEventListener("click",tutupViewer);
 vw.addEventListener("click",function(e){if(e.target===vw)tutupViewer()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&vw.classList.contains("buka"))tutupViewer()});
-document.querySelectorAll(".vw-tombol-sudut button").forEach(function(b){
- b.addEventListener("click",function(){sudutTarget=parseFloat(b.dataset.sudut);gerakSudut()});
+document.querySelectorAll(".vw-tombol-sudut button[data-sudut]").forEach(function(b){
+ b.addEventListener("click",function(){setMode3d(false);sudutTarget=parseFloat(b.dataset.sudut);gerakSudut()});
 });
+el("vw-btn3d").addEventListener("click",function(){setMode3d(true)});
 var vwAwalX=null,vwAwalSudut=0;
-vwPanggung.addEventListener("pointerdown",function(e){vwAwalX=e.clientX;vwAwalSudut=sudutTarget;vwPanggung.setPointerCapture(e.pointerId)});
+vwPanggung.addEventListener("pointerdown",function(e){if(mode3d)return;vwAwalX=e.clientX;vwAwalSudut=sudutTarget;vwPanggung.setPointerCapture(e.pointerId)});
 vwPanggung.addEventListener("pointermove",function(e){
  if(vwAwalX===null)return;
  sudutTarget=Math.max(-70,Math.min(70,vwAwalSudut+(e.clientX-vwAwalX)*0.45));
