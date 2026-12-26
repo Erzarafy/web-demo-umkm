@@ -220,6 +220,28 @@ footer{max-width:1240px;margin:0 auto;padding:30px 28px 10px;border-top:1px soli
  .sc-nav{padding:11px 13px}
 }
 
+
+/* Penampil putar detail unit unggulan */
+.vw{position:fixed;inset:0;z-index:80;background:rgba(4,6,9,.94);display:none;overflow-y:auto;padding:18px}
+.vw.buka{display:block}
+.vw-kotak{max-width:1180px;margin:0 auto;background:radial-gradient(900px 460px at 50% 26%,#242c38 0%,#12161d 52%,#080a0e 100%);border:1px solid #333b47;border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.vw-tutup{position:absolute;top:16px;right:16px;z-index:5;background:rgba(13,16,21,.85);border:1px solid #3a434f;color:#fff;border-radius:11px;padding:11px 16px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:48px}
+.vw-nama{text-align:center;pointer-events:none}
+.vw-nama .sc-merek{display:block}
+.vw-nama .sc-model{font-size:clamp(58px,10vw,150px)}
+.vw-panggung{position:relative;height:min(44svh,410px);display:flex;align-items:center;justify-content:center;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none}
+.vw-panggung:active{cursor:grabbing}
+.vw-lapis{position:absolute;max-width:min(920px,94%);max-height:100%;object-fit:contain;filter:drop-shadow(0 36px 36px rgba(0,0,0,.7));will-change:transform,opacity;-webkit-user-drag:none}
+.vw-asli{border-radius:16px;border:1px solid #333b47;max-height:92%}
+.vw-lantai{height:70px;margin:-34px auto 0;width:min(920px,94%);background:radial-gradient(closest-side,#e8c98726,transparent 72%);border-top:1px solid #ffffff14}
+.vw-sudut{text-align:center;color:#e8c987;font:600 14px Inter,sans-serif;letter-spacing:.04em;margin:8px 0 4px}
+.vw-petunjuk{text-align:center;color:#a8a294;font-size:13.5px;margin:0 0 16px}
+.vw-bawah{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.vw-info h2{font-size:25px;font-weight:800}.vw-info h2 span{color:#c8a45d}
+.vw-tombol-sudut{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:0 0 18px}
+.vw-tombol-sudut button{background:rgba(18,22,29,.9);border:1.5px solid #2c333f;color:#cfc9ba;border-radius:11px;padding:11px 15px;font:600 13.5px Inter,sans-serif;cursor:pointer;min-height:48px}
+.vw-tombol-sudut button.aktif{border-color:#c8a45d;color:#fff;background:#221d13}
+@media(max-width:700px){.vw{padding:10px}.vw-kotak{padding:16px}.vw-panggung{height:38svh}.vw-bawah{grid-template-columns:1fr}.vw-bawah .btn-utama{justify-content:center;width:100%}}
 </style>
 </head>
 <body>
@@ -238,8 +260,8 @@ footer{max-width:1240px;margin:0 auto;padding:30px 28px 10px;border-top:1px soli
     <div class="sc-tengah">
       <div class="sc-nama" aria-hidden="true"><span class="sc-merek" id="sc-merek">LEXUS</span><span class="sc-model" id="sc-model">LX600</span></div>
       <div class="sc-mobil-wrap" id="sc-wrap">
-        <img class="sc-mobil" id="sc-mobil" src="img/lx600-cut.webp" alt="Lexus LX600 7 Seater 2024 warna hitam metalik di AW Auto Cars" fetchpriority="high">
-        <div class="sc-pantul-wrap" aria-hidden="true"><img class="sc-pantul" id="sc-pantul" src="img/lx600-cut.webp" alt=""></div>
+        <img class="sc-mobil" id="sc-mobil" src="img/lx600-side.webp" alt="Ilustrasi Lexus LX600 tampak samping warna hitam" fetchpriority="high">
+        <div class="sc-pantul-wrap" aria-hidden="true"><img class="sc-pantul" id="sc-pantul" src="img/lx600-side.webp" alt=""></div>
       </div>
       <aside class="sc-panel" aria-live="polite">
         <h2 id="sc-panel-nama">Lexus LX600 7 Seater <span>2024</span></h2>
@@ -257,15 +279,15 @@ footer{max-width:1240px;margin:0 auto;padding:30px 28px 10px;border-top:1px soli
     <div class="sc-bawah">
       <button class="sc-nav" id="sc-prev" type="button">Unit sebelumnya</button>
       <div class="sc-thumbs" role="group" aria-label="Pilih unit unggulan">
-        <button class="sc-thumb aktif" type="button" aria-pressed="true"><img src="img/lx600-cut.webp" alt="" loading="lazy">LX600</button>
-        <button class="sc-thumb" type="button" aria-pressed="false"><img src="img/bmw735-cut.webp" alt="" loading="lazy">BMW 735i</button>
-        <button class="sc-thumb" type="button" aria-pressed="false"><img src="img/alphard-cut.webp" alt="" loading="lazy">Alphard</button>
-        <button class="sc-thumb" type="button" aria-pressed="false"><img src="img/evoque-cut.webp" alt="" loading="lazy">Evoque</button>
-        <button class="sc-thumb" type="button" aria-pressed="false"><img src="img/bmwx5-cut.webp" alt="" loading="lazy">BMW X5</button>
+        <button class="sc-thumb aktif" type="button" aria-pressed="true"><img src="img/lx600-side.webp" alt="" loading="lazy">LX600</button>
+        <button class="sc-thumb" type="button" aria-pressed="false"><img src="img/bmw735-side.webp" alt="" loading="lazy">BMW 735i</button>
+        <button class="sc-thumb" type="button" aria-pressed="false"><img src="img/alphard-side.webp" alt="" loading="lazy">Alphard</button>
+        <button class="sc-thumb" type="button" aria-pressed="false"><img src="img/evoque-side.webp" alt="" loading="lazy">Evoque</button>
+        <button class="sc-thumb" type="button" aria-pressed="false"><img src="img/bmwx5-side.webp" alt="" loading="lazy">BMW X5</button>
       </div>
       <button class="sc-nav" id="sc-next" type="button">Unit berikutnya</button>
     </div>
-    <p class="sc-geser">Geser mobilnya atau ketuk unit di atas untuk melihat unit unggulan lain di panggung lantai 3A.</p>
+    <p class="sc-geser">Geser mobilnya atau ketuk unit di atas untuk melihat unit unggulan lain di panggung lantai 3A. Gambar unit unggulan adalah ilustrasi model tampak samping, foto unit aslinya ada di katalog dan detail unit.</p>
   </div>
 </section>
 <section class="hero" id="denah">
@@ -358,6 +380,30 @@ footer{max-width:1240px;margin:0 auto;padding:30px 28px 10px;border-top:1px soli
   <p><strong>AW Auto Cars</strong>, showroom mobil bekas premium di WTC Mangga Dua lantai 3A, Jakarta. Cash, kredit, tukar tambah. Buka setiap hari 10.00 sampai 19.00 WIB.</p>
   <p class="redup">Data unit dan harga contoh katalog ini diambil dari listing publik AW Auto Cars dan dicek 26 Desember 2026. Ketersediaan dan harga akhir dikonfirmasi admin.</p>
 </footer>
+
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Detail unit unggulan, seret untuk memutar tampilan">
+ <div class="vw-kotak">
+  <button class="vw-tutup" id="vw-tutup" type="button">Tutup</button>
+  <div class="vw-nama" aria-hidden="true"><span class="sc-merek" id="vw-merek">LEXUS</span><span class="sc-model" id="vw-model">LX600</span></div>
+  <div class="vw-panggung" id="vw-panggung">
+    <img class="vw-lapis" id="vw-side" src="img/lx600-side.webp" alt="Ilustrasi model tampak samping">
+    <img class="vw-lapis" id="vw-cut" src="img/lx600-cut.webp" alt="Foto unit asli tiga perempat depan" style="opacity:0">
+    <img class="vw-lapis vw-asli" id="vw-asli" src="img/lx600.webp" alt="Foto unit asli di showroom" style="opacity:0">
+  </div>
+  <div class="vw-lantai" aria-hidden="true"></div>
+  <p class="vw-sudut" id="vw-sudut">Tampak samping</p>
+  <p class="vw-petunjuk">Seret ke kiri atau kanan untuk memutar tampilan unit. Tampak samping adalah ilustrasi model, sudut lain adalah foto unit aslinya.</p>
+  <div class="vw-tombol-sudut" role="group" aria-label="Pilih sudut tampilan">
+    <button type="button" data-sudut="-70">Foto unit asli</button>
+    <button type="button" data-sudut="0" class="aktif">Tampak samping</button>
+    <button type="button" data-sudut="70">Tiga perempat depan</button>
+  </div>
+  <div class="vw-bawah">
+    <div class="vw-info"><h2 id="vw-judul">Lexus LX600 7 Seater <span>2024</span></h2><p class="sc-spek" id="vw-spek">6.000 km · Automatic 10 percepatan · Bensin · Hitam metalik</p><span class="sc-harga-label" id="vw-label">Harga paket kredit</span><div class="sc-harga" id="vw-harga">Rp2,785 miliar</div><p class="sc-cash" id="vw-cash">Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.</p></div>
+    <a class="btn-utama" id="vw-booking" href="#" target="_blank" rel="noopener">Booking lihat unit ini</a>
+  </div>
+ </div>
+</div>
 <a class="watermark" href="https://webgampang.com" target="_blank" rel="noopener"><strong>Demo buatan WebGampang.</strong> Website ini hanya contoh tampilan untuk AW Auto Cars dan bukan situs resmi AW Auto Cars. Pemakaian resmi wajib melalui layanan WebGampang.</a>
 <script>window.__STOK__=[{"id": "alphard", "nama": "Toyota Alphard G Hybrid", "tahun": 2025, "merek": "Toyota", "jenis": "MPV", "kelompok": "mpv", "img": "alphard.webp", "km": "3.000 km", "trans": "Automatic CVT", "bb": "Hybrid", "warna": "Putih metalik", "harga": 1335000000, "label": "Harga paket kredit", "insp": null, "src": "Carmudi, diperbarui 18 Desember 2026", "paket": [{"lembaga": "Proline Finance", "otr": 1335000000, "tdp": 213000000, "ang": [[37110000, 60], [41810000, 48], [50080000, 36]]}, {"lembaga": "BCA Finance", "otr": 1391000000, "tdp": 215000000, "ang": [[30648000, 59], [35804000, 47], [44778000, 35]]}]}, {"id": "lx600", "nama": "Lexus LX600 7 Seater", "tahun": 2024, "merek": "Lexus", "jenis": "SUV", "kelompok": "suv", "img": "lx600.webp", "km": "6.000 km", "trans": "Automatic 10 percepatan", "bb": "Bensin", "warna": "Hitam metalik", "harga": 2785000000, "label": "Harga paket kredit", "insp": null, "src": "Carmudi, diperbarui 6 Desember 2026", "catatan": "NIK 2024, pemakaian 2025", "paket": [{"lembaga": "Proline Finance", "otr": 2785000000, "tdp": 330000000, "ang": [[80920000, 60], [91170000, 48], [109190000, 36]]}, {"lembaga": "BCA Finance", "otr": 2923000000, "tdp": 470000000, "ang": [[63516000, 59], [74201000, 47], [92801000, 35]]}]}, {"id": "bmw735", "nama": "BMW 735i M Sport", "tahun": 2024, "merek": "BMW", "jenis": "Sedan", "kelompok": "sedan", "img": "bmw735.webp", "km": "4.000 km", "trans": "Automatic 8 percepatan", "bb": "Bensin", "warna": "Hitam metalik", "harga": 1621000000, "label": "Harga paket kredit", "insp": null, "src": "Carmudi, diperbarui 18 Desember 2026", "catatan": "Odometer tertulis 2 ribu miles atau 4 ribu km", "paket": [{"lembaga": "Proline Finance", "otr": 1621000000, "tdp": 269000000, "ang": [[44680000, 60], [50340000, 48], [60290000, 36]]}, {"lembaga": "CIMB Niaga Auto Finance", "otr": 1729000000, "tdp": 58000000, "ang": [[43313000, 59], [51188000, 47], [62738000, 35]]}]}, {"id": "evoque", "nama": "Land Rover Evoque 2.0", "tahun": 2025, "merek": "Land Rover", "jenis": "SUV", "kelompok": "suv", "img": "evoque.webp", "km": "4.516 km", "trans": "Automatic", "bb": "Bensin", "warna": "Putih", "harga": 1287000000, "label": "Harga publik Otos.id", "insp": "Lulus 150+ titik inspeksi Otospector", "src": "Otos.id, dicek 26 Desember 2026", "cicilan": 26900000, "paket": []}, {"id": "bmwx5", "nama": "BMW X5 xDrive40i xLine", "tahun": 2023, "merek": "BMW", "jenis": "SUV", "kelompok": "suv", "img": "bmwx5.webp", "km": "16.181 km", "trans": "Automatic", "bb": "Bensin", "warna": "Putih", "harga": 975000000, "label": "Harga publik Otos.id", "insp": "Lulus 150+ titik inspeksi Otospector", "src": "Otos.id, dicek 26 Desember 2026", "cicilan": 20300000, "paket": []}, {"id": "ranger", "nama": "Ford Ranger Wildtrak", "tahun": 2024, "merek": "Ford", "jenis": "Double cabin", "kelompok": "dcab", "img": "ranger.webp", "km": "29.000 km", "trans": "Automatic 10 percepatan", "bb": "Diesel", "warna": "Kuning metalik", "harga": 674000000, "label": "Harga paket kredit", "insp": null, "src": "Mobil123, diperbarui 11 November 2026", "paket": [{"lembaga": "CIMB Niaga Auto Finance", "otr": 674000000, "tdp": 108000000, "ang": [[14954000, 59], [17672000, 47], [21660000, 35]]}]}, {"id": "gla200", "nama": "Mercedes Benz GLA200 AMG", "tahun": 2023, "merek": "Mercedes Benz", "jenis": "SUV", "kelompok": "suv", "img": "gla200.webp", "km": "28.000 km", "trans": "Automatic 7G-DCT", "bb": "Bensin", "warna": "Putih", "harga": 503000000, "label": "Harga paket kredit", "insp": null, "src": "Carmudi, diperbarui 6 Desember 2026", "catatan": "Odometer tertulis 17 ribu miles atau 28 ribu km", "paket": [{"lembaga": "Proline Finance", "otr": 503000000, "tdp": 21000000, "ang": [[16130000, 60], [18180000, 48], [21770000, 36]]}, {"lembaga": "BCA Finance", "otr": 535000000, "tdp": 102000000, "ang": [[11476000, 59], [13407000, 47], [16768000, 35]]}]}, {"id": "peugeot5008", "nama": "Peugeot 5008 1.6", "tahun": 2023, "merek": "Peugeot", "jenis": "SUV", "kelompok": "suv", "img": "peugeot5008.webp", "km": "21.437 km", "trans": "Automatic", "bb": "Bensin", "warna": "Hitam", "harga": 372000000, "label": "Harga publik Otos.id", "insp": "Lulus 150+ titik inspeksi Otospector", "src": "Otos.id, dicek 26 Desember 2026", "cicilan": 8000000, "paket": []}, {"id": "forester", "nama": "Subaru Forester 2.0", "tahun": 2024, "merek": "Subaru", "jenis": "SUV", "kelompok": "suv", "img": "forester.webp", "km": "14.006 km", "trans": "Automatic", "bb": "Bensin", "warna": "Hitam", "harga": 366000000, "label": "Harga publik Otos.id", "insp": "Lulus 150+ titik inspeksi Otospector", "src": "Otos.id, dicek 26 Desember 2026", "cicilan": 7800000, "paket": []}, {"id": "crosstrek", "nama": "Subaru Crosstrek 2.0i-S EyeSight", "tahun": 2023, "merek": "Subaru", "jenis": "SUV", "kelompok": "suv", "img": "crosstrek.webp", "km": "18.879 km", "trans": "Automatic", "bb": "Bensin", "warna": "Hitam", "harga": 366000000, "label": "Harga publik Otos.id", "insp": "Lulus 150+ titik inspeksi Otospector", "src": "Otos.id, dicek 26 Desember 2026", "cicilan": 7800000, "paket": []}, {"id": "accord", "nama": "Honda Accord 1.5 TC EL", "tahun": 2020, "merek": "Honda", "jenis": "Sedan", "kelompok": "sedan", "img": "accord.webp", "km": "32.472 km", "trans": "Automatic", "bb": "Bensin", "warna": "Hitam", "harga": 361000000, "label": "Harga publik Otos.id", "insp": "Lulus 150+ titik inspeksi Otospector", "src": "Otos.id, dicek 26 Desember 2026", "cicilan": 7700000, "paket": []}, {"id": "serena", "nama": "Nissan Serena Highway Star", "tahun": 2023, "merek": "Nissan", "jenis": "MPV", "kelompok": "mpv", "img": "serena.webp", "km": "32.000 km", "trans": "Automatic CVT", "bb": "Bensin", "warna": "Putih", "harga": 287000000, "label": "Harga paket kredit", "insp": null, "src": "Mobil123 dan OLX, masih tampil 26 Desember 2026", "paket": [{"lembaga": "Proline Finance", "otr": 287000000, "tdp": 45000000, "ang": [[8030000, 60], [9120000, 48], [11010000, 36]]}, {"lembaga": "BCA Finance", "otr": 304000000, "tdp": 84000000, "ang": [[6169000, 59], [7235000, 47], [8937000, 35]]}]}];</script>
 <script src="assets/app.js?v=1" defer></script>
@@ -371,11 +417,11 @@ document.querySelectorAll("details.faq").forEach(function(d){
 <script>
 (function(){
 var UNITS=[
- {id:"lx600",merek:"LEXUS",model:"LX600",nama:"Lexus LX600 7 Seater",tahun:2024,spek:"6.000 km · Automatic 10 percepatan · Bensin · Hitam metalik",label:"Harga paket kredit",harga:"Rp2,785 miliar",baris:[["TDP mulai, Proline Finance","Rp330 juta"],["Angsuran","Rp80.920.000 x 60 bulan"]],cash:"Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.",img:"img/lx600-cut.webp",alt:"Lexus LX600 7 Seater 2024 warna hitam metalik di AW Auto Cars"},
- {id:"bmw735",merek:"BMW",model:"735i",nama:"BMW 735i M Sport",tahun:2024,spek:"4.000 km · Automatic 8 percepatan · Bensin · Hitam metalik",label:"Harga paket kredit",harga:"Rp1,621 miliar",baris:[["TDP mulai, Proline Finance","Rp269 juta"],["Angsuran","Rp44.680.000 x 60 bulan"]],cash:"Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.",img:"img/bmw735-cut.webp",alt:"BMW 735i M Sport 2024 warna hitam metalik di AW Auto Cars"},
- {id:"alphard",merek:"TOYOTA",model:"ALPHARD",nama:"Toyota Alphard G Hybrid",tahun:2025,spek:"3.000 km · Automatic CVT · Hybrid · Putih metalik",label:"Harga paket kredit",harga:"Rp1,335 miliar",baris:[["TDP mulai, Proline Finance","Rp213 juta"],["Angsuran","Rp37.110.000 x 60 bulan"]],cash:"Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.",img:"img/alphard-cut.webp",alt:"Toyota Alphard G Hybrid 2025 warna putih metalik di AW Auto Cars"},
- {id:"evoque",merek:"RANGE ROVER",model:"EVOQUE",nama:"Land Rover Evoque 2.0",tahun:2025,spek:"4.516 km · Automatic · Bensin · Putih · Lulus inspeksi Otospector",label:"Harga publik Otos.id",harga:"Rp1,287 miliar",baris:[["Cicilan tertulis","Rp26,9 juta per bulan"],["TDP dan tenor","Tanya admin"]],cash:"Harga cash tidak tercantum di listing publik. Angka pastinya dari admin, bukan tebakan.",img:"img/evoque-cut.webp",alt:"Land Rover Evoque 2.0 2025 warna putih di AW Auto Cars"},
- {id:"bmwx5",merek:"BMW",model:"X5",nama:"BMW X5 xDrive40i xLine",tahun:2023,spek:"16.181 km · Automatic · Bensin · Putih · Lulus inspeksi Otospector",label:"Harga publik Otos.id",harga:"Rp975 juta",baris:[["Cicilan tertulis","Rp20,3 juta per bulan"],["TDP dan tenor","Tanya admin"]],cash:"Harga cash tidak tercantum di listing publik. Angka pastinya dari admin, bukan tebakan.",img:"img/bmwx5-cut.webp",alt:"BMW X5 xDrive40i xLine 2023 warna putih di AW Auto Cars"}
+ {id:"lx600",merek:"LEXUS",model:"LX600",nama:"Lexus LX600 7 Seater",tahun:2024,spek:"6.000 km · Automatic 10 percepatan · Bensin · Hitam metalik",label:"Harga paket kredit",harga:"Rp2,785 miliar",baris:[["TDP mulai, Proline Finance","Rp330 juta"],["Angsuran","Rp80.920.000 x 60 bulan"]],cash:"Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.",img:"img/lx600-side.webp",cut:"img/lx600-cut.webp",asli:"img/lx600.webp",alt:"Ilustrasi Lexus LX600 7 Seater 2024 warna hitam metalik tampak samping"},
+ {id:"bmw735",merek:"BMW",model:"735i",nama:"BMW 735i M Sport",tahun:2024,spek:"4.000 km · Automatic 8 percepatan · Bensin · Hitam metalik",label:"Harga paket kredit",harga:"Rp1,621 miliar",baris:[["TDP mulai, Proline Finance","Rp269 juta"],["Angsuran","Rp44.680.000 x 60 bulan"]],cash:"Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.",img:"img/bmw735-side.webp",cut:"img/bmw735-cut.webp",asli:"img/bmw735.webp",alt:"Ilustrasi BMW 735i M Sport 2024 warna hitam metalik tampak samping"},
+ {id:"alphard",merek:"TOYOTA",model:"ALPHARD",nama:"Toyota Alphard G Hybrid",tahun:2025,spek:"3.000 km · Automatic CVT · Hybrid · Putih metalik",label:"Harga paket kredit",harga:"Rp1,335 miliar",baris:[["TDP mulai, Proline Finance","Rp213 juta"],["Angsuran","Rp37.110.000 x 60 bulan"]],cash:"Harga cash beda dari harga kredit. Angka pastinya dari admin, bukan tebakan.",img:"img/alphard-side.webp",cut:"img/alphard-cut.webp",asli:"img/alphard.webp",alt:"Ilustrasi Toyota Alphard G Hybrid 2025 warna putih metalik tampak samping"},
+ {id:"evoque",merek:"RANGE ROVER",model:"EVOQUE",nama:"Land Rover Evoque 2.0",tahun:2025,spek:"4.516 km · Automatic · Bensin · Putih · Lulus inspeksi Otospector",label:"Harga publik Otos.id",harga:"Rp1,287 miliar",baris:[["Cicilan tertulis","Rp26,9 juta per bulan"],["TDP dan tenor","Tanya admin"]],cash:"Harga cash tidak tercantum di listing publik. Angka pastinya dari admin, bukan tebakan.",img:"img/evoque-side.webp",cut:"img/evoque-cut.webp",asli:"img/evoque.webp",alt:"Ilustrasi Land Rover Evoque 2.0 2025 warna putih tampak samping"},
+ {id:"bmwx5",merek:"BMW",model:"X5",nama:"BMW X5 xDrive40i xLine",tahun:2023,spek:"16.181 km · Automatic · Bensin · Putih · Lulus inspeksi Otospector",label:"Harga publik Otos.id",harga:"Rp975 juta",baris:[["Cicilan tertulis","Rp20,3 juta per bulan"],["TDP dan tenor","Tanya admin"]],cash:"Harga cash tidak tercantum di listing publik. Angka pastinya dari admin, bukan tebakan.",img:"img/bmwx5-side.webp",cut:"img/bmwx5-cut.webp",asli:"img/bmwx5.webp",alt:"Ilustrasi BMW X5 xDrive40i xLine 2023 warna putih tampak samping"}
 ];
 var idx=0,arah=1,raf=null;
 var el=function(id){return document.getElementById(id)};
@@ -441,18 +487,63 @@ wrap.addEventListener("pointerup",function(e){
  if(dx<-48)tampil(idx+1,1);else if(dx>48)tampil(idx-1,-1);
 });
 wrap.addEventListener("pointercancel",function(){awalX=null});
-/* Lihat detail: gulir ke katalog lalu buka kartu unit yang sama */
-btnDetail.addEventListener("click",function(){
- var nama=btnDetail.dataset.unit;
- document.getElementById("stok").scrollIntoView({behavior:kurangGerak?"auto":"smooth"});
- setTimeout(function(){
-   var kartu=document.querySelectorAll(".kartu");
-   for(var i=0;i<kartu.length;i++){
-     var h=kartu[i].querySelector("h3");
-     if(h&&h.textContent.indexOf(nama)>-1){var f=kartu[i].querySelector(".foto");if(f){f.click();return}}
-   }
- },kurangGerak?60:650);
+/* Detail unit unggulan: penampil putar sudut, seret untuk memutar */
+var vw=el("vw"),vwPanggung=el("vw-panggung"),vwSide=el("vw-side"),vwCut=el("vw-cut"),vwAsli=el("vw-asli"),vwSudutTeks=el("vw-sudut");
+var sudut=0,sudutTarget=0,vwRaf=null;
+function gambarSudut(){
+ var a=sudut/70,abs=Math.abs(a);
+ vwSide.style.opacity=(1-abs).toFixed(3);
+ vwCut.style.opacity=(a>0?a:0).toFixed(3);
+ vwAsli.style.opacity=(a<0?-a:0).toFixed(3);
+ var putar="rotateY("+(sudut*0.32).toFixed(2)+"deg) scale("+(1-abs*0.04).toFixed(3)+")";
+ vwSide.style.transform=putar;vwCut.style.transform=putar;vwAsli.style.transform=putar;
+ vwSudutTeks.textContent=sudut<-34?"Foto unit asli di showroom":(sudut>34?"Tiga perempat depan, foto unit asli":"Tampak samping, ilustrasi model");
+ document.querySelectorAll(".vw-tombol-sudut button").forEach(function(b){
+   var t=parseFloat(b.dataset.sudut);
+   b.classList.toggle("aktif",Math.abs(sudutTarget-t)<1);
+ });
+}
+function gerakSudut(){
+ if(vwRaf)cancelAnimationFrame(vwRaf);
+ function langkah(){
+   sudut+=(sudutTarget-sudut)*(kurangGerak?1:0.16);
+   if(Math.abs(sudutTarget-sudut)<0.4){sudut=sudutTarget;gambarSudut();return}
+   gambarSudut();vwRaf=requestAnimationFrame(langkah);
+ }
+ langkah();
+}
+function bukaViewer(){
+ var u=UNITS[idx];
+ el("vw-merek").textContent=u.merek;el("vw-model").textContent=u.model;
+ vwSide.src=u.img;vwCut.src=u.cut;vwAsli.src=u.asli;
+ el("vw-judul").innerHTML=u.nama+" <span>"+u.tahun+"</span>";
+ el("vw-spek").textContent=u.spek;el("vw-label").textContent=u.label;
+ el("vw-harga").textContent=u.harga;el("vw-cash").textContent=u.cash;
+ el("vw-booking").href=btnBooking.href;
+ sudut=0;sudutTarget=0;gambarSudut();
+ vw.classList.add("buka");document.body.style.overflow="hidden";
+ el("vw-tutup").focus();
+}
+function tutupViewer(){vw.classList.remove("buka");document.body.style.overflow=""}
+btnDetail.addEventListener("click",bukaViewer);
+el("vw-tutup").addEventListener("click",tutupViewer);
+vw.addEventListener("click",function(e){if(e.target===vw)tutupViewer()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&vw.classList.contains("buka"))tutupViewer()});
+document.querySelectorAll(".vw-tombol-sudut button").forEach(function(b){
+ b.addEventListener("click",function(){sudutTarget=parseFloat(b.dataset.sudut);gerakSudut()});
 });
+var vwAwalX=null,vwAwalSudut=0;
+vwPanggung.addEventListener("pointerdown",function(e){vwAwalX=e.clientX;vwAwalSudut=sudutTarget;vwPanggung.setPointerCapture(e.pointerId)});
+vwPanggung.addEventListener("pointermove",function(e){
+ if(vwAwalX===null)return;
+ sudutTarget=Math.max(-70,Math.min(70,vwAwalSudut+(e.clientX-vwAwalX)*0.45));
+ sudut=sudutTarget;gambarSudut();
+});
+vwPanggung.addEventListener("pointerup",function(){
+ if(vwAwalX===null)return;vwAwalX=null;
+ sudutTarget=sudutTarget<-34?-70:(sudutTarget>34?70:0);gerakSudut();
+});
+vwPanggung.addEventListener("pointercancel",function(){vwAwalX=null});
 /* Muat awal: unit pertama sudah statis di HTML, spring sekali saat terlihat */
 isi(UNITS[0]);
 if("IntersectionObserver" in window&&!kurangGerak&&location.search.indexOf("diam")<0){
