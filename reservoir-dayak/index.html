@@ -20,8 +20,8 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"LocalBusiness","name":"Reservoir Dayak Leather Goods","alternateName":"RSVR DYK","description":"Made to order, handmade and hand stitched custom leather goods and leather workshop classes in Singapore since 2011.","url":"https://webgampang.com/reservoir-dayak/","image":"https://webgampang.com/reservoir-dayak/og.jpg","logo":"https://webgampang.com/reservoir-dayak/img/logo.jpg","founder":{"@type":"Person","name":"Izzat Asyraff Nahrawi"},"foundingDate":"2011","address":{"@type":"PostalAddress","addressLocality":"East Singapore","addressCountry":"SG"},"sameAs":["https://www.instagram.com/reservoir_dayak/"],"priceRange":"SGD35 to SGD265"},
 {"@type":"ItemList","name":"Reservoir Dayak made to order leather goods","itemListElement":[
-{"@type":"Product","name":"Heavyweight Mid Wallet","description":"Hand stitched vegetable tanned leather mid wallet, 14 x 9.5 cm, choice of leather and stitching colours, free name engraving.","offers":{"@type":"Offer","price":"150","priceCurrency":"SGD","availability":"https://schema.org/MadeToOrder"}},
-{"@type":"Product","name":"Lightweight Bifold Wallet","description":"Hand stitched vegetable tanned leather bifold wallet, 11 x 9 cm, free gold foil name engraving.","offers":{"@type":"Offer","price":"110","priceCurrency":"SGD","availability":"https://schema.org/MadeToOrder"}},
+{"@type":"Product","name":"Heavyweight Mid Wallet","description":"Hand stitched vegetable tanned leather mid wallet, 12 x 10 cm folded, card slots, clear window, zipped coin pouch and note slot, choice of leather and stitching colours, free name engraving.","offers":{"@type":"Offer","price":"150","priceCurrency":"SGD","availability":"https://schema.org/MadeToOrder"}},
+{"@type":"Product","name":"Lightweight Bifold Wallet","description":"Hand stitched vegetable tanned leather bifold wallet, 11 x 9 cm, 2 card slots, clear window, zipped coin pouch and note slot, free gold foil name engraving.","offers":{"@type":"Offer","price":"110","priceCurrency":"SGD","availability":"https://schema.org/MadeToOrder"}},
 {"@type":"Product","name":"Snap Mid Wallet","description":"Two tone snap on mid wallet with eyelet, 14 x 9.5 cm, gold foil name engraving.","offers":{"@type":"Offer","price":"155","priceCurrency":"SGD","availability":"https://schema.org/MadeToOrder"}},
 {"@type":"Product","name":"6 Key Plate Key Pouch","description":"Leather key pouch with 6 piece key holder and swivel hook, 11 x 8.5 cm.","offers":{"@type":"Offer","price":"59","priceCurrency":"SGD","availability":"https://schema.org/MadeToOrder"}},
 {"@type":"Product","name":"Transponder Leather Cover","description":"Leather transponder cover with large swivel hook, choice of colours, free name engraving.","offers":{"@type":"Offer","price":"49","priceCurrency":"SGD","availability":"https://schema.org/MadeToOrder"}},
@@ -278,8 +278,8 @@ section{padding:56px 5vw}.grid{gap:14px}.pcard{padding:10px}.pcard h3{font-size:
 var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!reduce){document.documentElement.classList.add("js-motion");}
 var PRODUCTS=[
-{id:"mid",name:"Heavyweight Mid Wallet",detail:"14 x 9.5 cm, card slots, coin pouch, note slot",price:150,img:"img/mid-black.jpg",alt:"Black Reservoir Dayak heavyweight mid wallet held in hand"},
-{id:"bifold",name:"Lightweight Bifold Wallet",detail:"11 x 9 cm, clear slot and coin pouch",price:110,img:"img/bifold-brown.jpg",alt:"Dark brown Reservoir Dayak lightweight bifold wallet held in hand"},
+{id:"mid",name:"Heavyweight Mid Wallet",detail:"12 x 10 cm folded, card slots, clear window, zipped coin pouch, note slot",price:150,img:"img/mid-black.jpg",alt:"Black Reservoir Dayak heavyweight mid wallet held in hand"},
+{id:"bifold",name:"Lightweight Bifold Wallet",detail:"11 x 9 cm, 2 card slots, clear window, zipped coin pouch, note slot",price:110,img:"img/bifold-brown.jpg",alt:"Dark brown Reservoir Dayak lightweight bifold wallet held in hand"},
 {id:"snap",name:"Snap Mid Wallet",detail:"14 x 9.5 cm, snap buttons and eyelet for a leather rein",price:155,img:"img/snap-maroon.jpg",alt:"Open two tone Reservoir Dayak snap mid wallet with maroon interior"},
 {id:"keypouch",name:"6 Key Plate Key Pouch",detail:"11 x 8.5 cm, 6 key holder and swivel hook",price:59,img:"img/key-pouch.jpg",alt:"Black and purple Reservoir Dayak key pouch with swivel hook"},
 {id:"transponder",name:"Transponder Leather Cover",detail:"With large swivel hook for belt loop or keychain",price:49,img:"img/transponder.jpg",alt:"Orange Reservoir Dayak transponder leather cover with swivel hook"},
@@ -477,7 +477,7 @@ async function init(){
   const accent=new THREE.MeshPhysicalMaterial({color:0x5b3a7d,roughness:.55,metalness:0,bumpMap:grain,bumpScale:.6,roughnessMap:grain,clearcoat:.16,clearcoatRoughness:.5,envMapIntensity:.55,sheen:.3,sheenColor:new THREE.Color(0xe3c184)});
   const metal=new THREE.MeshStandardMaterial({color:0x4a4640,roughness:.3,metalness:.95,envMapIntensity:1.25});
   const brass=new THREE.MeshStandardMaterial({color:0xc9a15a,roughness:.24,metalness:1,envMapIntensity:1.35});
-  const clearMat=new THREE.MeshPhysicalMaterial({color:0xe8f0f2,roughness:.08,metalness:0,transparent:true,opacity:.4,clearcoat:1});
+  const clearMat=new THREE.MeshPhysicalMaterial({color:0xdfe9ec,roughness:.05,metalness:0,transparent:true,opacity:.18,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.7,side:THREE.DoubleSide});
   // Real leather grain cropped from Reservoir Dayak product photo, luminance normalised.
   new THREE.TextureLoader().load('img/leather-texture.jpg',tex=>{
    const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
@@ -525,14 +525,26 @@ async function init(){
    s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
    return s;
   }
-  function cardSlot(parent,y,mat,z,w){
-   w=w||2.92;
-   const slot=extrude(slotShape(w,1.02),.07,mat,.03);
+  function cardSlot(parent,y,mat,z,w,h){
+   w=w||2.92;h=h||1.02;
+   const slot=extrude(slotShape(w,h),.07,mat,.03);
    slot.position.set(0,y,z||.10);parent.add(slot);
-   stitchRow(parent,-w/2+.16,y+.30,w/2-.16,y+.30,(z||.10)+.16,.27);
-   stitchRow(parent,-w/2+.10,y-.34,-w/2+.10,y+.34,(z||.10)+.16,.27);
-   stitchRow(parent,w/2-.10,y-.34,w/2-.10,y+.34,(z||.10)+.16,.27);
+   stitchRow(parent,-w/2+.10,y-h/2+.16,-w/2+.10,y+h/2-.16,(z||.10)+.16,.27);
+   stitchRow(parent,w/2-.10,y-h/2+.16,w/2-.10,y+h/2-.16,(z||.10)+.16,.27);
    return slot;
+  }
+  function clearWindow(parent,y,w,h,z){
+   const frame=panel(w,h,.20,.06,leatherDark);frame.position.set(0,y,z);parent.add(frame);
+   const backing=panel(w-.34,h-.34,.16,.03,leatherDark);backing.position.set(0,y,z+.07);parent.add(backing);
+   const glass=extrude(roundedShape(w-.30,h-.30,.18),.025,clearMat,.01);
+   glass.position.set(0,y,z+.12);glass.castShadow=false;parent.add(glass);
+   const shine=new THREE.Mesh(new THREE.PlaneGeometry(w*.20,h*.92),
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.08,depthWrite:false}));
+   shine.position.set(w*.24,y,z+.16);shine.rotation.z=.16;parent.add(shine);
+   const shine2=new THREE.Mesh(new THREE.PlaneGeometry(w*.07,h*.80),
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.13,depthWrite:false}));
+   shine2.position.set(w*.36,y,z+.165);shine2.rotation.z=.16;parent.add(shine2);
+   stitchRect(frame,w,h,.14,.15);
   }
   function stitchPath(parent,pts,z,step){
    let acc=0;
@@ -596,7 +608,17 @@ async function init(){
    stitchRect(inner,w,h,.10,.23);
    stitchRect(inner,w,h,.10,.36);
    const slotW=w-.58, topY=h/2-.88;
-   if(sign<0){
+   if(opt.kind==="heavyweight"||opt.kind==="bifold"){
+    if(sign<0){
+     cardSlot(inner,topY,leather,.08,slotW,.95);
+     cardSlot(inner,topY-.60,leatherDark,.14,slotW,.95);
+     if(opt.kind==="heavyweight")clearWindow(inner,-h/2+1.28,slotW-.18,2.05,.10);
+    }else if(opt.kind==="heavyweight"){
+     for(let i=0;i<4;i++)cardSlot(inner,topY-i*.56,i%2?leatherDark:leather,.08+i*.05,slotW,.92);
+    }else{
+     clearWindow(inner,-.08,slotW-.10,h-1.05,.10);
+    }
+   }else if(sign<0){
     for(let i=0;i<opt.left;i++)cardSlot(inner,topY-i*.90,i%2?leather:leatherDark,.08+i*.06,slotW);
     if(opt.note){
      const note=panel(slotW,.62,.12,.06,leatherDark);note.position.set(0,-h/2+.62,.10);inner.add(note);
@@ -651,6 +673,32 @@ async function init(){
    const spineStitch=new THREE.Group();g.add(spineStitch);
    stitchRow(spineStitch,-.13,-opt.h/2+.2,-.13,opt.h/2-.2,.14,.30);
    stitchRow(spineStitch,.13,-opt.h/2+.2,.13,opt.h/2-.2,.14,.30);
+   if(opt.spineZip){
+    const zipH=opt.h-.55;
+    const tape=new THREE.Mesh(new THREE.BoxGeometry(.20,zipH,.06),edgeMat);
+    tape.position.set(-.16,0,.40);tape.castShadow=true;g.add(tape);
+    const teeth=Math.floor(zipH/.11);
+    for(let i=0;i<teeth;i++){const tooth=new THREE.Mesh(new THREE.BoxGeometry(.075,.085,.07),i%2?brass:metal);
+     tooth.position.set(-.16,-zipH/2+.08+i*.11,.46);tooth.rotation.z=i%2?.12:-.12;tooth.castShadow=true;g.add(tooth);}
+    stitchRow(g,-.01,-zipH/2+.1,-.01,zipH/2-.1,.48,.30);
+    const slider=panel(.24,.34,.07,.11,brass);slider.position.set(-.16,zipH/2-.22,.50);g.add(slider);
+    const bridge=new THREE.Mesh(new THREE.TorusGeometry(.10,.03,14,36),brass);
+    bridge.position.set(-.26,zipH/2-.48,.54);bridge.rotation.z=.5;g.add(bridge);
+    if(opt.kind==="bifold"){
+     const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(.11,.045,72,12),leather);
+     knot.position.set(-.34,zipH/2-.78,.56);knot.scale.set(1,.85,.7);knot.castShadow=true;g.add(knot);
+     g.add(tube([[-.28,zipH/2-.55,.54],[-.34,zipH/2-.72,.56]],.04,leather,16));
+     g.add(tube([[-.38,zipH/2-.88,.56],[-.42,zipH/2-1.55,.54],[-.39,zipH/2-2.05,.52]],.038,leather,32));
+     g.add(tube([[-.29,zipH/2-.88,.56],[-.27,zipH/2-1.50,.54],[-.30,zipH/2-1.95,.52]],.038,leatherDark,32));
+    }else{
+     const pullTab=panel(.17,.95,.07,.05,leatherDark);
+     pullTab.position.set(-.34,zipH/2-1.05,.54);pullTab.rotation.z=.06;g.add(pullTab);
+     const wrap=new THREE.Mesh(new THREE.TorusGeometry(.10,.035,12,32),leather);
+     wrap.position.set(-.34,zipH/2-.62,.56);wrap.rotation.x=Math.PI/2;g.add(wrap);
+    }
+    const rear=panel(opt.w*1.55,opt.h*.72,.24,.06,leatherDark);
+    rear.position.set(0,-.1,-opt.depth-.34);rear.rotation.y=Math.PI;g.add(rear);
+   }
    if(opt.logo){
     const logoRing=new THREE.Mesh(new THREE.TorusGeometry(.40,.032,16,72),stitch);
     logoRing.position.set(-(opt.w/2+.03),-opt.h/2+.72,opt.depth+.29);logoRing.rotation.y=.30;g.add(logoRing);
@@ -758,8 +806,8 @@ async function init(){
    return g;
   }
   const BUILDERS={
-   mid:()=>buildWallet({w:3.5,h:4.6,depth:.26,left:3,right:2,coin:true,coinH:1.62,note:true,logo:true,fit:1}),
-   bifold:()=>buildWallet({w:2.95,h:3.95,depth:.12,left:2,right:2,clear:true,noteRight:true,logo:true,fit:1.08}),
+   mid:()=>buildWallet({w:3.35,h:4.35,depth:.26,kind:"heavyweight",spineZip:true,fit:1.02}),
+   bifold:()=>buildWallet({w:3.0,h:3.9,depth:.12,kind:"bifold",spineZip:true,fit:1.08}),
    snap:()=>buildWallet({w:3.5,h:4.6,depth:.17,left:3,right:2,coin:true,clear:true,snaps:true,eyelet:true,logo:true,fit:1}),
    keypouch:buildKeyPouch,
    transponder:buildTransponder,
