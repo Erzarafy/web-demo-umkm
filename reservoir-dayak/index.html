@@ -155,12 +155,12 @@ section{padding:56px 5vw}.grid{gap:14px}.pcard{padding:10px}.pcard h3{font-size:
 
 <section id="custom">
 <h2 data-reveal>Make it yours</h2>
-<p class="sub" data-reveal>Drag the wallet to turn it, then choose your leather and stitching colours. The preview changes with your choices, and the order summary is ready to copy into an Instagram message.</p>
+<p class="sub" data-reveal>Drag the piece to turn it, then choose your leather and stitching colours. The preview changes with your choices, and the order summary is ready to copy into an Instagram message.</p>
 <div class="order">
 <div class="stage" id="stage" data-reveal>
 <img class="fallback" src="img/snap-maroon.jpg" alt="Open Reservoir Dayak snap mid wallet in maroon leather" width="600" height="447" loading="lazy">
 <span class="honest">Colour preview, not the exact product photo</span>
-<span class="hint">Drag to turn the wallet</span>
+<span class="hint">Drag to turn the piece</span>
 </div>
 <form id="orderForm" data-reveal>
 <div class="field"><label for="product">Piece</label><select id="product" name="product"></select></div>
@@ -273,7 +273,9 @@ function setProduct(id){
  state.product=PRODUCTS.filter(function(p){return p.id===id;})[0]||PRODUCTS[0];
  select.value=state.product.id;
  catalogue.querySelectorAll(".pcard").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.id===id?"true":"false");});
+ var fb=document.querySelector("#stage .fallback");if(fb){fb.src=state.product.img;fb.alt=state.product.alt;}
  updateOrder();
+ if(window.__wallet3d&&window.__wallet3d.setPiece)window.__wallet3d.setPiece(id);
 }
 select.addEventListener("change",function(){setProduct(select.value);});
 var engraving=document.getElementById("engraving");
@@ -371,6 +373,7 @@ async function init(){
   const leatherDark=new THREE.MeshPhysicalMaterial({color:0x571f26,roughness:.66,metalness:0,bumpMap:grain,bumpScale:.6,roughnessMap:grain,clearcoat:.1,clearcoatRoughness:.6});
   const edgeMat=new THREE.MeshStandardMaterial({color:0x3a151b,roughness:.42,metalness:0,bumpMap:grain,bumpScale:.3});
   const stitch=new THREE.MeshStandardMaterial({color:0xe8c93c,roughness:.48,metalness:0});
+  const accent=new THREE.MeshPhysicalMaterial({color:0x5b3a7d,roughness:.55,metalness:0,bumpMap:grain,bumpScale:.6,roughnessMap:grain,clearcoat:.2,clearcoatRoughness:.5,sheen:.3,sheenColor:new THREE.Color(0xe3c184)});
   const metal=new THREE.MeshStandardMaterial({color:0x35322e,roughness:.32,metalness:.9});
   const brass=new THREE.MeshStandardMaterial({color:0xc9a15a,roughness:.26,metalness:.95});
   const clearMat=new THREE.MeshPhysicalMaterial({color:0xe8f0f2,roughness:.08,metalness:0,transparent:true,opacity:.4,clearcoat:1});
@@ -411,13 +414,59 @@ async function init(){
    s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
    return s;
   }
-  function cardSlot(parent,y,mat,z){
-   const slot=extrude(slotShape(2.92,1.02),.07,mat,.03);
+  function cardSlot(parent,y,mat,z,w){
+   w=w||2.92;
+   const slot=extrude(slotShape(w,1.02),.07,mat,.03);
    slot.position.set(0,y,z||.10);parent.add(slot);
-   stitchRow(parent,-1.30,y+.30,1.30,y+.30,(z||.10)+.16,.27);
-   stitchRow(parent,-1.36,y-.34,-1.36,y+.34,(z||.10)+.16,.27);
-   stitchRow(parent,1.36,y-.34,1.36,y+.34,(z||.10)+.16,.27);
+   stitchRow(parent,-w/2+.16,y+.30,w/2-.16,y+.30,(z||.10)+.16,.27);
+   stitchRow(parent,-w/2+.10,y-.34,-w/2+.10,y+.34,(z||.10)+.16,.27);
+   stitchRow(parent,w/2-.10,y-.34,w/2-.10,y+.34,(z||.10)+.16,.27);
    return slot;
+  }
+  function stitchPath(parent,pts,z,step){
+   let acc=0;
+   for(let i=1;i<pts.length;i++){
+    const a=pts[i-1],b=pts[i],len=Math.hypot(b.x-a.x,b.y-a.y);
+    acc+=len;
+    if(acc>=(step||.30)){acc=0;const d=new THREE.Mesh(dashGeo,stitch);
+     d.position.set(b.x,b.y,z);d.rotation.z=Math.atan2(b.y-a.y,b.x-a.x)-Math.PI/2;d.rotation.x=.5;d.castShadow=true;parent.add(d);}
+   }
+  }
+  function stitchShape(parent,shape,z,scale,step,oy){
+   const pts=shape.getPoints(140).map(q=>new THREE.Vector2(q.x*(scale||.9),q.y*(scale||.9)+(oy||0)));
+   pts.push(pts[0].clone());stitchPath(parent,pts,z,step);
+  }
+  function tube(points,radius,mat,seg){
+   const curve=new THREE.CatmullRomCurve3(points.map(q=>new THREE.Vector3(q[0],q[1],q[2]||0)));
+   const m=new THREE.Mesh(new THREE.TubeGeometry(curve,seg||72,radius,14,false),mat);
+   m.castShadow=true;return m;
+  }
+  function swivelHook(scale){
+   const g=new THREE.Group();g.scale.setScalar(scale||1);
+   const ring=new THREE.Mesh(new THREE.TorusGeometry(.30,.055,18,64),metal);ring.castShadow=true;g.add(ring);
+   const stem=new THREE.Mesh(new THREE.CylinderGeometry(.085,.105,.34,28),metal);stem.position.y=.42;stem.castShadow=true;g.add(stem);
+   const collar=new THREE.Mesh(new THREE.TorusGeometry(.13,.04,14,40),brass);collar.rotation.x=Math.PI/2;collar.position.y=.58;g.add(collar);
+   const hook=tube([[0,.60,0],[.02,.92,0],[.24,1.12,0],[.50,1.06,0],[.56,.80,0],[.40,.62,0]],.062,metal,64);g.add(hook);
+   const gate=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.52,16),brass);
+   gate.position.set(.20,.82,.02);gate.rotation.z=.62;g.add(gate);
+   const knob=new THREE.Mesh(new THREE.SphereGeometry(.085,28,20),metal);knob.position.set(.40,.62,0);g.add(knob);
+   return g;
+  }
+  function beadCord(points,beadColors,radius){
+   const g=new THREE.Group();
+   g.add(tube(points,radius||.045,leatherDark,80));
+   const curve=new THREE.CatmullRomCurve3(points.map(q=>new THREE.Vector3(q[0],q[1],q[2]||0)));
+   beadColors.forEach((c,i)=>{
+    const t=.18+.64*(beadColors.length===1?.5:i/(beadColors.length-1));
+    const pos=curve.getPoint(t);
+    const bead=new THREE.Mesh(new THREE.CylinderGeometry(.105,.105,.17,28),
+     new THREE.MeshStandardMaterial({color:c,roughness:.38,metalness:.05}));
+    bead.position.copy(pos);bead.rotation.z=.5;bead.castShadow=true;g.add(bead);
+    [.10,-.10].forEach(off=>{
+     const wrap=new THREE.Mesh(new THREE.TorusGeometry(.108,.022,12,36),metal);
+     wrap.position.copy(pos);wrap.position.y+=off;wrap.rotation.x=Math.PI/2;wrap.rotation.z=.5;g.add(wrap);});
+   });
+   return g;
   }
   function snap(parent,x,y,z){
    const g=new THREE.Group();g.position.set(x,y,z);
@@ -427,60 +476,194 @@ async function init(){
    const dot=new THREE.Mesh(new THREE.SphereGeometry(.038,24,16),brass);dot.scale.z=.6;dot.position.z=.115;g.add(dot);
    parent.add(g);return g;
   }
-  function panelSide(sign){
+  function panelSide(sign,opt){
+   const w=opt.w,h=opt.h,depth=opt.depth;
    const g=new THREE.Group();
-   const edge=bend(panel(3.56,4.66,.36,.10,edgeMat),.028);edge.position.set(sign*1.78,0,-.055);g.add(edge);
-   const base=bend(panel(3.5,4.6,.34,.17,leather),.028);base.position.x=sign*1.75;g.add(base);
-   const inner=new THREE.Group();inner.position.set(sign*1.75,0,.17);g.add(inner);
-   stitchRect(inner,3.5,4.6,.10,.23);
-   stitchRect(inner,3.5,4.6,.10,.36);
+   const edge=bend(panel(w+.06,h+.06,.36,.10,edgeMat),.028);edge.position.set(sign*(w/2+.03),0,-.055);g.add(edge);
+   const base=bend(panel(w,h,.34,depth,leather),.028);base.position.x=sign*w/2;g.add(base);
+   const inner=new THREE.Group();inner.position.set(sign*w/2,0,depth);g.add(inner);
+   stitchRect(inner,w,h,.10,.23);
+   stitchRect(inner,w,h,.10,.36);
+   const slotW=w-.58, topY=h/2-.88;
    if(sign<0){
-    cardSlot(inner,1.42,leatherDark,.08);
-    cardSlot(inner,.52,leather,.14);
-    cardSlot(inner,-.38,leatherDark,.20);
-    const clearFrame=panel(2.62,1.28,.14,.05,leatherDark);clearFrame.position.set(0,-1.52,.12);inner.add(clearFrame);
-    const clear=new THREE.Mesh(new THREE.BoxGeometry(2.34,1.02,.03),clearMat);clear.position.set(0,-1.52,.22);inner.add(clear);
-    stitchRect(clearFrame,2.62,1.28,.12,.14);
-    const card=panel(2.2,.9,.08,.02,new THREE.MeshStandardMaterial({color:0xcbb68f,roughness:.85}));
-    card.position.set(0,-1.52,.19);inner.add(card);
+    for(let i=0;i<opt.left;i++)cardSlot(inner,topY-i*.90,i%2?leather:leatherDark,.08+i*.06,slotW);
+    if(opt.note){
+     const note=panel(slotW,.62,.12,.06,leatherDark);note.position.set(0,-h/2+.62,.10);inner.add(note);
+     stitchRect(note,slotW,.62,.15,.13);
+     const noteCard=panel(slotW-.5,.34,.06,.02,new THREE.MeshStandardMaterial({color:0xd8c49a,roughness:.85}));
+     noteCard.position.set(0,-h/2+.66,.20);inner.add(noteCard);
+    }
+    if(opt.clear){
+     const clearFrame=panel(slotW-.3,1.28,.14,.05,leatherDark);clearFrame.position.set(0,-h/2+.92,.12);inner.add(clearFrame);
+     const card=panel(slotW-.72,.9,.08,.02,new THREE.MeshStandardMaterial({color:0xcbb68f,roughness:.85}));
+     card.position.set(0,-h/2+.92,.19);inner.add(card);
+     const clear=new THREE.Mesh(new THREE.BoxGeometry(slotW-.58,1.02,.03),clearMat);clear.position.set(0,-h/2+.92,.24);inner.add(clear);
+     stitchRect(clearFrame,slotW-.3,1.28,.12,.14);
+    }
    }else{
-    cardSlot(inner,1.55,leatherDark,.08);
-    cardSlot(inner,.68,leather,.14);
-    const pouch=panel(2.98,1.78,.20,.15,leatherDark);pouch.position.set(0,-1.12,.10);inner.add(pouch);
-    stitchRect(pouch,2.98,1.78,.24,.17);
-    const tape=new THREE.Mesh(new THREE.BoxGeometry(2.66,.17,.05),edgeMat);tape.position.set(0,-.30,.30);tape.castShadow=true;inner.add(tape);
-    for(let i=0;i<30;i++){const tooth=new THREE.Mesh(new THREE.BoxGeometry(.055,.15,.07),i%2?brass:metal);
-     tooth.position.set(-1.28+i*.088,-.30,.34);tooth.rotation.z=i%2?.10:-.10;tooth.castShadow=true;inner.add(tooth);}
-    const slider=panel(.34,.30,.08,.12,brass);slider.position.set(1.18,-.30,.36);inner.add(slider);
-    const bridge=new THREE.Mesh(new THREE.TorusGeometry(.11,.032,14,36),brass);bridge.position.set(1.18,-.52,.42);inner.add(bridge);
-    const pullTab=panel(.24,.62,.10,.05,leather);pullTab.position.set(1.18,-.92,.40);pullTab.rotation.z=.12;inner.add(pullTab);
-    stitchRow(inner,1.10,-.68,1.26,-1.16,.50,.24);
-    const ring=new THREE.Mesh(new THREE.TorusGeometry(.30,.052,20,72),metal);
-    ring.position.set(1.52,2.02,.30);ring.rotation.y=.5;ring.castShadow=true;inner.add(ring);
-    const tab=panel(.42,.55,.12,.07,leatherDark);tab.position.set(1.42,1.78,.16);tab.rotation.z=-.3;inner.add(tab);
-    snap(inner,1.42,1.72,.30);
+    for(let i=0;i<opt.right;i++)cardSlot(inner,topY-i*.90,i%2?leather:leatherDark,.08+i*.06,slotW);
+    if(opt.coin){
+     const pouchH=opt.coinH||1.78,pouchY=-h/2+pouchH/2+.34;
+     const pouch=panel(slotW+.06,pouchH,.20,.15,leatherDark);pouch.position.set(0,pouchY,.10);inner.add(pouch);
+     stitchRect(pouch,slotW+.06,pouchH,.24,.17);
+     const zipY=pouchY+pouchH/2-.30;
+     const tape=new THREE.Mesh(new THREE.BoxGeometry(slotW-.26,.17,.05),edgeMat);tape.position.set(0,zipY,.30);tape.castShadow=true;inner.add(tape);
+     const teeth=Math.floor((slotW-.3)/.088);
+     for(let i=0;i<teeth;i++){const tooth=new THREE.Mesh(new THREE.BoxGeometry(.055,.15,.07),i%2?brass:metal);
+      tooth.position.set(-(teeth-1)*.044+i*.088,zipY,.34);tooth.rotation.z=i%2?.10:-.10;tooth.castShadow=true;inner.add(tooth);}
+     const slider=panel(.34,.30,.08,.12,brass);slider.position.set(slotW/2-.28,zipY,.36);inner.add(slider);
+     const bridge=new THREE.Mesh(new THREE.TorusGeometry(.11,.032,14,36),brass);bridge.position.set(slotW/2-.28,zipY-.22,.42);inner.add(bridge);
+     const pullTab=panel(.24,.62,.10,.05,leather);pullTab.position.set(slotW/2-.28,zipY-.62,.40);pullTab.rotation.z=.12;inner.add(pullTab);
+     stitchRow(inner,slotW/2-.36,zipY-.38,slotW/2-.20,zipY-.86,.50,.24);
+    }
+    if(opt.noteRight){
+     const note=panel(slotW,.95,.12,.06,leatherDark);note.position.set(0,-h/2+.82,.10);inner.add(note);
+     stitchRect(note,slotW,.95,.15,.13);
+    }
+    if(opt.eyelet){
+     const ring=new THREE.Mesh(new THREE.TorusGeometry(.30,.052,20,72),metal);
+     ring.position.set(w/2-.23,h/2-.28,.30);ring.rotation.y=.5;ring.castShadow=true;inner.add(ring);
+     const tab=panel(.42,.55,.12,.07,leatherDark);tab.position.set(w/2-.33,h/2-.52,.16);tab.rotation.z=-.3;inner.add(tab);
+     snap(inner,w/2-.33,h/2-.58,.30);
+    }
    }
-   [[-1.30,1.92],[1.30,1.92],[-1.30,-1.92],[1.30,-1.92]].forEach(p=>snap(inner,p[0],p[1],.12));
+   if(opt.snaps)[[-1,1],[1,1],[-1,-1],[1,-1]].forEach(q=>snap(inner,q[0]*(w/2-.45),q[1]*(h/2-.38),.12));
    g.rotation.y=sign*-.40;
    return g;
   }
-  const wallet=new THREE.Group();
-  wallet.add(panelSide(-1));wallet.add(panelSide(1));
-  for(let i=0;i<9;i++){const seg=new THREE.Mesh(new THREE.CylinderGeometry(.20,.20,.44,36),i%2?leather:leatherDark);
-   seg.position.set(0,-2.02+i*.505,-.10);seg.castShadow=true;seg.receiveShadow=true;wallet.add(seg);}
-  const spineStitch=new THREE.Group();wallet.add(spineStitch);
-  stitchRow(spineStitch,-.13,-2.1,-.13,2.1,.14,.30);
-  stitchRow(spineStitch,.13,-2.1,.13,2.1,.14,.30);
-  const logoRing=new THREE.Mesh(new THREE.TorusGeometry(.40,.032,16,72),stitch);
-  logoRing.position.set(-1.78,-1.58,.46);logoRing.rotation.y=.30;wallet.add(logoRing);
-  const logoCross1=new THREE.Mesh(new THREE.BoxGeometry(.68,.045,.03),stitch);
-  logoCross1.position.copy(logoRing.position);logoCross1.rotation.set(0,.30,.78);wallet.add(logoCross1);
-  const logoCross2=logoCross1.clone();logoCross2.rotation.z=-.78;wallet.add(logoCross2);
-  wallet.rotation.x=-.08;wallet.rotation.y=.36;scene.add(wallet);
+  function buildWallet(opt){
+   const g=new THREE.Group();
+   g.add(panelSide(-1,opt));g.add(panelSide(1,opt));
+   const segs=Math.max(6,Math.round(opt.h/.51));
+   for(let i=0;i<segs;i++){const seg=new THREE.Mesh(new THREE.CylinderGeometry(.20,.20,opt.h/segs-.06,36),i%2?leather:leatherDark);
+    seg.position.set(0,-opt.h/2+(i+.5)*(opt.h/segs),-.10);seg.castShadow=true;seg.receiveShadow=true;g.add(seg);}
+   const spineStitch=new THREE.Group();g.add(spineStitch);
+   stitchRow(spineStitch,-.13,-opt.h/2+.2,-.13,opt.h/2-.2,.14,.30);
+   stitchRow(spineStitch,.13,-opt.h/2+.2,.13,opt.h/2-.2,.14,.30);
+   if(opt.logo){
+    const logoRing=new THREE.Mesh(new THREE.TorusGeometry(.40,.032,16,72),stitch);
+    logoRing.position.set(-(opt.w/2+.03),-opt.h/2+.72,opt.depth+.29);logoRing.rotation.y=.30;g.add(logoRing);
+    const c1=new THREE.Mesh(new THREE.BoxGeometry(.68,.045,.03),stitch);
+    c1.position.copy(logoRing.position);c1.rotation.set(0,.30,.78);g.add(c1);
+    const c2=c1.clone();c2.rotation.z=-.78;g.add(c2);
+   }
+   g.userData.fit=opt.fit;g.userData.baseX=-.08;
+   return g;
+  }
+  function buildKeyPouch(){
+   const g=new THREE.Group();
+   const body=extrude(roundedShape(3.25,4.05,.55),.58,leather,.20);body.position.z=-.29;g.add(body);
+   const front=extrude(roundedShape(2.95,3.75,.46),.16,leather,.10);front.position.z=.24;g.add(front);
+   const inner=new THREE.Group();inner.position.z=.42;g.add(inner);
+   stitchRect(inner,2.95,3.75,.06,.24);
+   const band=extrude(roundedShape(3.30,1.28,.16),.18,accent,.07);
+   band.position.set(0,-.18,.40);band.rotation.z=-.045;g.add(band);
+   const bandStitch=new THREE.Group();bandStitch.position.set(0,-.18,.62);bandStitch.rotation.z=-.045;g.add(bandStitch);
+   stitchRow(bandStitch,-1.48,.46,1.48,.46,0,.27);
+   stitchRow(bandStitch,-1.48,-.46,1.48,-.46,0,.27);
+   snap(g,-1.02,1.28,.48);snap(g,1.02,-1.42,.48);
+   const slit=new THREE.Mesh(new THREE.BoxGeometry(2.1,.07,.05),edgeMat);
+   slit.position.set(0,1.62,.46);g.add(slit);
+   for(let i=0;i<6;i++){const plate=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.05,36),i%2?brass:metal);
+    plate.rotation.x=Math.PI/2;plate.position.set(-.85+i*.34,1.78,.30);plate.castShadow=true;g.add(plate);}
+   const tab=panel(.62,.85,.18,.10,leatherDark);tab.position.set(.55,2.18,.05);tab.rotation.z=-.18;g.add(tab);
+   snap(g,.55,2.02,.22);
+   const hook=swivelHook(.92);hook.position.set(.72,2.62,.05);hook.rotation.z=.15;g.add(hook);
+   g.add(beadCord([[.95,2.35,.35],[1.95,1.85,.55],[2.35,1.05,.60],[2.15,.25,.58],[2.45,-.55,.50]],
+    [0x7a4fa3,0x211d1a,0x7a4fa3,0x211d1a],.05));
+   g.add(tube([[.95,2.35,.05],[1.55,1.70,.12],[1.85,.85,.16],[1.70,.05,.14]],.038,leather,64));
+   const tassel1=tube([[2.45,-.55,.50],[2.62,-1.05,.48],[2.50,-1.45,.45]],.045,leatherDark,40);g.add(tassel1);
+   const tassel2=tube([[2.45,-.55,.50],[2.25,-1.08,.48],[2.32,-1.50,.45]],.045,leather,40);g.add(tassel2);
+   g.userData.fit=.95;g.userData.baseX=-.04;g.position.y=-.35;
+   return g;
+  }
+  function teardropShape(w,h){
+   const s=new THREE.Shape();
+   s.moveTo(0,h/2);
+   s.bezierCurveTo(w*.30,h/2,w/2,h*.16,w/2,-h*.12);
+   s.bezierCurveTo(w/2,-h/2,w*.26,-h/2,0,-h/2);
+   s.bezierCurveTo(-w*.26,-h/2,-w/2,-h/2,-w/2,-h*.12);
+   s.bezierCurveTo(-w/2,h*.16,-w*.30,h/2,0,h/2);
+   return s;
+  }
+  function buildTransponder(){
+   const g=new THREE.Group();
+   const shape=teardropShape(3.35,4.15);
+   const body=extrude(shape,.55,leather,.20);body.position.z=-.28;g.add(body);
+   const front=extrude(teardropShape(3.02,3.82),.15,leather,.09);front.position.set(0,-.05,.24);g.add(front);
+   stitchShape(g,shape,.48,.88,.27);
+   const flap=extrude(roundedShape(1.05,1.55,.34),.16,leatherDark,.08);
+   flap.position.set(0,1.62,.36);g.add(flap);
+   stitchRect(flap,1.05,1.55,.22,.16);
+   snap(g,0,1.28,.58);
+   const emblem=new THREE.Mesh(new THREE.CylinderGeometry(.62,.66,.14,64),metal);
+   emblem.rotation.x=Math.PI/2;emblem.position.set(0,-.72,.46);emblem.castShadow=true;g.add(emblem);
+   const emblemRing=new THREE.Mesh(new THREE.TorusGeometry(.50,.045,16,72),brass);
+   emblemRing.position.set(0,-.72,.55);g.add(emblemRing);
+   [-.24,0,.24].forEach((dy,i)=>{
+    const bar=new THREE.Mesh(new THREE.BoxGeometry(i===1?.72:.56,.11,.05),brass);
+    bar.position.set(0,-.72+dy,.56);g.add(bar);});
+   const tab=panel(.55,.80,.16,.10,leatherDark);tab.position.set(0,2.28,.02);g.add(tab);
+   const hook=swivelHook(.95);hook.position.set(.10,2.72,.02);hook.rotation.z=.10;g.add(hook);
+   g.add(beadCord([[-.25,2.45,.12],[-1.35,2.05,.22],[-1.95,1.30,.28],[-1.80,.45,.26],[-2.05,-.35,.20]],
+    [0xe07b2a,0x211d1a,0xe8c93c,0x211d1a,0xe07b2a],.05));
+   g.add(tube([[-.25,2.45,.02],[-1.10,1.85,.10],[-1.55,1.05,.14],[-1.45,.20,.12]],.038,leather,64));
+   const tassel=tube([[-2.05,-.35,.20],[-2.20,-.90,.18],[-2.05,-1.30,.16]],.045,leatherDark,40);g.add(tassel);
+   g.userData.fit=.88;g.userData.baseX=-.04;g.position.y=-.35;
+   return g;
+  }
+  function pickShape(w,h){
+   const s=new THREE.Shape();
+   s.moveTo(-w/2,h*.28);
+   s.bezierCurveTo(-w/2,h/2,-w*.22,h/2,0,h/2);
+   s.bezierCurveTo(w*.22,h/2,w/2,h/2,w/2,h*.28);
+   s.bezierCurveTo(w/2,-h*.08,w*.24,-h*.34,0,-h/2);
+   s.bezierCurveTo(-w*.24,-h*.34,-w/2,-h*.08,-w/2,h*.28);
+   return s;
+  }
+  function buildPickHolder(){
+   const g=new THREE.Group();
+   const shape=pickShape(3.35,3.85);
+   const body=extrude(shape,.42,leather,.17);body.position.z=-.21;g.add(body);
+   const front=extrude(pickShape(2.95,3.45),.14,leather,.08);front.position.set(0,.02,.20);g.add(front);
+   stitchShape(g,shape,.42,.87,.26);
+   const pocket=extrude(pickShape(2.35,2.70),.10,leatherDark,.06);
+   pocket.position.set(0,-.28,.32);g.add(pocket);
+   stitchShape(g,pickShape(2.35,2.70),.48,.88,.26,-.28);
+   const pick=new THREE.Mesh(new THREE.ExtrudeGeometry(pickShape(1.15,1.30),
+    {depth:.05,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:3,curveSegments:24}),
+    new THREE.MeshPhysicalMaterial({color:0x8a3324,roughness:.28,clearcoat:.7,clearcoatRoughness:.25}));
+   pick.position.set(.28,.62,.44);pick.rotation.z=.35;pick.castShadow=true;g.add(pick);
+   const logoRing=new THREE.Mesh(new THREE.TorusGeometry(.34,.028,16,64),stitch);
+   logoRing.position.set(-.55,-.85,.50);g.add(logoRing);
+   const tab=panel(.58,.85,.18,.10,leatherDark);tab.position.set(-.35,1.98,.02);tab.rotation.z=.16;g.add(tab);
+   snap(g,-.35,1.82,.20);
+   const hook=swivelHook(.95);hook.position.set(-.18,2.48,.02);hook.rotation.z=-.12;g.add(hook);
+   g.add(beadCord([[-.55,2.20,.12],[-1.65,1.75,.22],[-2.10,.95,.28],[-1.90,.10,.26],[-2.15,-.70,.20]],
+    [0xc23b2e,0xf2ead8,0x211d1a,0xf2ead8,0xc23b2e],.05));
+   g.add(tube([[-.55,2.20,.02],[-1.35,1.55,.10],[-1.65,.70,.14],[-1.50,-.15,.12]],.038,leather,64));
+   const tassel=tube([[-2.15,-.70,.20],[-2.30,-1.20,.18],[-2.15,-1.58,.16]],.045,leatherDark,40);g.add(tassel);
+   g.userData.fit=.92;g.userData.baseX=-.04;g.position.y=-.30;
+   return g;
+  }
+  const BUILDERS={
+   mid:()=>buildWallet({w:3.5,h:4.6,depth:.26,left:3,right:2,coin:true,coinH:1.62,note:true,logo:true,fit:1}),
+   bifold:()=>buildWallet({w:2.95,h:3.95,depth:.12,left:2,right:2,clear:true,noteRight:true,logo:true,fit:1.08}),
+   snap:()=>buildWallet({w:3.5,h:4.6,depth:.17,left:3,right:2,coin:true,clear:true,snaps:true,eyelet:true,logo:true,fit:1}),
+   keypouch:buildKeyPouch,
+   transponder:buildTransponder,
+   pick:buildPickHolder
+  };
+  const modelRoot=new THREE.Group();scene.add(modelRoot);
+  const cache={};let current=null,currentId=null,transition=null;
+  function getModel(id){
+   if(!cache[id])cache[id]=BUILDERS[id]?BUILDERS[id]():BUILDERS.snap();
+   return cache[id];
+  }
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.30}));
   ground.rotation.x=-Math.PI/2;ground.position.y=-3.05;ground.receiveShadow=true;scene.add(ground);
   stage.appendChild(renderer.domElement);
-  function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.position.z=w<520?17.4:12.2;camera.updateProjectionMatrix();}
+  function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.position.z=w<520?15.6:12.2;camera.updateProjectionMatrix();}
   resize();new ResizeObserver(resize).observe(stage);
   let targetY=.36,targetX=-.08,velY=0,dragging=false,px=0,py=0,lastTouch=-9999,idle=0;
   const el=renderer.domElement;
@@ -493,33 +676,70 @@ async function init(){
    stage.dataset.angle=targetY.toFixed(3);});
   ['pointerup','pointercancel'].forEach(t=>el.addEventListener(t,()=>{dragging=false;lastTouch=performance.now();}));
   const leatherTarget=new THREE.Color(0x7d2e35),stitchTarget=new THREE.Color(0xe8c93c);
-  let visible=true,first=true;
+  let visible=true,first=true,lastFrame=performance.now();
   new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:.05}).observe(stage);
   function frame(){
    requestAnimationFrame(frame);
    if(!visible&&!first)return;
-   const now=performance.now();
+   const now=performance.now();const dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;
+   const colorK=1-Math.exp(-dt*7);
    if(!dragging&&Math.abs(velY)>.0004){targetY=Math.max(-1.25,Math.min(1.25,targetY+velY));velY*=.94;stage.dataset.angle=targetY.toFixed(3);}
    let goalY=targetY;
-   if(!reduce&&!dragging&&now-lastTouch>2600){idle+=.0035;goalY=targetY+Math.sin(idle)*.14;wallet.position.y=Math.sin(idle*1.4)*.05;}
-   wallet.rotation.y+=(goalY-wallet.rotation.y)*(dragging?.22:.07);
-   wallet.rotation.x+=(targetX-wallet.rotation.x)*.10;
-   leather.color.lerp(leatherTarget,.085);
+   if(!reduce&&!dragging&&now-lastTouch>2600){idle+=.0035;goalY=targetY+Math.sin(idle)*.14;modelRoot.position.y=Math.sin(idle*1.4)*.05;}
+   if(transition){
+    transition.t=Math.min(1,(now-transition.start)/560);
+    const e=1-Math.pow(1-transition.t,3),from=transition.from,to=transition.to;
+    from.scale.setScalar(from.userData.fit*(1-.16*e));
+    from.rotation.y=goalY-.75*e;from.position.x=-1.35*e;
+    to.scale.setScalar(to.userData.fit*(.84+.16*e));
+    to.rotation.y=goalY-.95*(1-e);to.position.x=1.35*(1-e);
+    to.rotation.x=to.userData.baseX+(targetX+.08)*.6;
+    if(transition.t>=1){modelRoot.remove(from);from.position.x=0;to.position.x=0;transition=null;}
+   }else if(current){
+    current.rotation.y+=(goalY-current.rotation.y)*(dragging?.22:.07);
+    current.rotation.x+=((current.userData.baseX+(targetX+.08)*.6)-current.rotation.x)*.10;
+   }
+   leather.color.lerp(leatherTarget,colorK);
    leatherDark.color.copy(leather.color).multiplyScalar(.70);
    edgeMat.color.copy(leather.color).multiplyScalar(.45);
-   stitch.color.lerp(stitchTarget,.10);
-   renderer.render(scene,camera);
+   stitch.color.lerp(stitchTarget,colorK);
+   accent.color.copy(leather.color).offsetHSL(.07,.05,.02);
+   renderer.render(scene,camera);stage.dataset.triangles=String(renderer.info.render.triangles);
    if(first){first=false;stage.classList.add('live');stage.dataset.rendered='true';
-    stage.dataset.triangles=String(renderer.info.render.triangles);
+    stage.dataset.triangles=String(renderer.info.render.triangles);stage.dataset.model=currentId||'';
     stage.dataset.angle=targetY.toFixed(3);}
   }
   frame();
+  function showPiece(id){
+   if(id===currentId&&current)return;
+   const next=getModel(id);
+   stage.dataset.model=id;
+   if(!current||reduce){
+    if(current&&current!==next)modelRoot.remove(current);
+    if(transition){modelRoot.remove(transition.from);transition=null;}
+    current=next;currentId=id;next.position.x=0;
+    next.scale.setScalar(next.userData.fit);
+    next.rotation.y=targetY;next.rotation.x=next.userData.baseX;
+    if(!next.parent)modelRoot.add(next);
+    if(reduce)renderer.render(scene,camera);
+    return;
+   }
+   if(transition){modelRoot.remove(transition.from);current=transition.to;}
+   const from=current;
+   current=next;currentId=id;
+   next.scale.setScalar(next.userData.fit*.84);
+   next.position.x=1.35;next.rotation.y=targetY-.95;
+   modelRoot.add(next);
+   transition={from:from,to:next,t:0,start:performance.now()};targetY=.36;targetX=-.08;velY=0;
+  }
   window.__wallet3d={
    setLeather(hex){leatherTarget.set(hex);stage.dataset.leather=hex;
-    if(reduce){leather.color.set(hex);leatherDark.color.set(hex).multiplyScalar(.70);edgeMat.color.set(hex).multiplyScalar(.45);renderer.render(scene,camera);}},
+    if(reduce){leather.color.set(hex);leatherDark.color.set(hex).multiplyScalar(.70);edgeMat.color.set(hex).multiplyScalar(.45);accent.color.copy(leather.color).offsetHSL(.07,.05,.02);renderer.render(scene,camera);}},
    setStitch(hex){stitchTarget.set(hex);stage.dataset.stitch=hex;
-    if(reduce){stitch.color.set(hex);renderer.render(scene,camera);}}
+    if(reduce){stitch.color.set(hex);renderer.render(scene,camera);}},
+   setPiece(id){showPiece(id);}
   };
+  showPiece(window.__orderState?window.__orderState.product.id:'snap');
   if(window.__orderState){window.__wallet3d.setLeather(window.__orderState.leather[1]);window.__wallet3d.setStitch(window.__orderState.stitch[1]);}
  }catch(err){stage.dataset.rendered='failed';stage.dataset.error=String(err&&err.message||err);console.error(err);}
 }
