@@ -289,8 +289,9 @@ footer{max-width:1240px;margin:0 auto;padding:30px 28px 10px;border-top:1px soli
 .btn-wa .wa-logo svg{fill:#fff}
 .hero-cta .wa-logo svg{width:24px;height:24px}
 .denyut{animation:denyutWa 2.6s ease-in-out infinite}
-.vw-stop{position:absolute;max-width:min(980px,96%);max-height:100%;object-fit:contain;filter:drop-shadow(0 36px 36px rgba(0,0,0,.7));-webkit-user-drag:none;user-select:none}
-.vw.modeStop .vw-lapis{display:none}
+.vw-stop{position:absolute;max-width:min(980px,96%);max-height:100%;object-fit:contain;filter:drop-shadow(0 36px 36px rgba(0,0,0,.7));-webkit-user-drag:none;user-select:none;display:none}
+.vw.modeStop .vw-stop{display:block}
+.vw.modeStop .vw-lapis{display:none!important}
 .vw.modeStop .vw-panggung{touch-action:none}
 .denah-label{position:absolute;inset:0;pointer-events:none;z-index:3}
 .denah-label .lot-label{pointer-events:auto}
@@ -517,6 +518,7 @@ el("sc-next").addEventListener("click",function(){tampil(idx+1,1)});
 el("sc-prev").addEventListener("click",function(){tampil(idx-1,-1)});
 thumbs.forEach(function(t,i){t.addEventListener("click",function(){if(i!==idx)tampil(i,i>idx?1:-1)})});
 document.addEventListener("keydown",function(e){
+ if(document.getElementById("vw").classList.contains("buka"))return;
  var r=document.querySelector(".showcase").getBoundingClientRect();
  if(r.bottom<0||r.top>innerHeight)return;
  if(e.key==="ArrowRight")tampil(idx+1,1);
@@ -547,8 +549,12 @@ function gambarFrame(){
 }
 function gambarSudut(){
  var a=sudut/70,abs=Math.abs(a);
- vwSide.style.opacity=(1-abs).toFixed(3);
- vwCut.style.opacity=abs.toFixed(3);
+ /* Satu lapisan saja yang tampil, tidak ada crossfade berbayang */
+ var tampilCut=sudut>34;
+ vwSide.style.display=(!modeStop&&!tampilCut)?"block":"none";
+ vwCut.style.display=(!modeStop&&tampilCut)?"block":"none";
+ vwStop.style.display=modeStop?"block":"none";
+ vwSide.style.opacity="1";vwCut.style.opacity="1";
  var putar="rotateY("+(sudut*0.32).toFixed(2)+"deg) scale("+(1-abs*0.04).toFixed(3)+")";
  vwSide.style.transform=putar;vwCut.style.transform=putar;
  if(!modeStop)vwSudutTeks.textContent=sudut>34?"Tiga perempat depan, ilustrasi model":"Tampak samping, ilustrasi model";
@@ -605,7 +611,17 @@ function tutupViewer(){vw.classList.remove("buka");document.body.style.overflow=
 btnDetail.addEventListener("click",bukaViewer);
 el("vw-tutup").addEventListener("click",tutupViewer);
 vw.addEventListener("click",function(e){if(e.target===vw)tutupViewer()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&vw.classList.contains("buka"))tutupViewer()});
+document.addEventListener("keydown",function(e){
+ if(!vw.classList.contains("buka"))return;
+ if(e.key==="Escape"){tutupViewer();return}
+ if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+ e.preventDefault();terakhirSentuh=Date.now();
+ if(modeStop){
+   frameIdx+=(e.key==="ArrowRight"?1:-1);gambarFrame();
+ }else{
+   sudutTarget=e.key==="ArrowRight"?70:0;gerakSudut();
+ }
+});
 document.querySelectorAll(".vw-tombol-sudut button[data-sudut]").forEach(function(b){
  b.addEventListener("click",function(){setModeStop(false);sudutTarget=parseFloat(b.dataset.sudut);gerakSudut()});
 });
