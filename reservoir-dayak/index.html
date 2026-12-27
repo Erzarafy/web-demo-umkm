@@ -77,8 +77,46 @@ html.js-motion h2[data-reveal].in::after{transform:scaleX(1)}
 .stage .hint{position:absolute;left:20px;bottom:18px;background:rgba(10,5,2,.62);padding:8px 14px;border-radius:999px;font-size:13px;color:var(--cream);pointer-events:none;border:1px solid rgba(227,193,132,.35)}
 .stage .honest{position:absolute;right:20px;top:18px;background:rgba(10,5,2,.62);padding:8px 14px;border-radius:999px;font-size:12px;color:var(--gold);pointer-events:none;border:1px solid rgba(227,193,132,.35)}
 form .field{margin-bottom:26px}form label,form legend{display:block;font-weight:700;margin-bottom:11px;font-size:15px;letter-spacing:.02em}fieldset{border:0;padding:0}
-select,input[type=text],input[type=number],input[type=date],textarea{width:100%;padding:15px 17px;border-radius:13px;border:1px solid rgba(227,193,132,.4);background:rgba(20,11,5,.72);color:var(--cream);font:inherit;transition:border-color .25s,box-shadow .25s}
-select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,193,132,.18)}
+input[type=text],input[type=number],input[type=date],textarea{width:100%;padding:15px 17px;border-radius:13px;border:1px solid rgba(227,193,132,.4);background:rgba(20,11,5,.72);color:var(--cream);font:inherit;transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,193,132,.18)}
+
+/* Wallet slot pickers, piece and workshop */
+.slotpicker{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.piece-slot{position:relative;display:flex;gap:13px;align-items:center;text-align:left;width:100%;padding:12px 14px 12px 12px;border-radius:17px;border:1px solid rgba(227,193,132,.34);color:var(--cream);font:inherit;cursor:pointer;overflow:hidden;background:linear-gradient(145deg,#3a2312,#241407 62%,#2e1a0c);box-shadow:0 14px 30px rgba(0,0,0,.34),inset 0 1px 0 rgba(245,234,214,.13);transition:transform .38s var(--ease2),border-color .3s,box-shadow .38s var(--ease2),opacity .3s}
+.piece-slot::before{content:"";position:absolute;inset:0;background:url(img/leather-texture.jpg) center/240px;opacity:.30;mix-blend-mode:overlay;pointer-events:none}
+.piece-slot::after{content:"";position:absolute;inset:6px;border:1px dashed rgba(227,193,132,.42);border-radius:12px;pointer-events:none;transition:border-color .3s}
+.piece-slot>*{position:relative;z-index:1}
+.piece-slot .thumb{flex:none;width:66px;height:66px;border-radius:12px;overflow:hidden;box-shadow:0 10px 22px rgba(0,0,0,.45),inset 0 0 0 1px rgba(245,234,214,.2)}
+.piece-slot .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .65s var(--ease2)}
+.piece-slot .meta{min-width:0;display:block}
+.piece-slot .pname{display:block;font-family:Georgia,serif;font-size:17px;line-height:1.22}
+.piece-slot .pprice{display:block;margin-top:5px;color:var(--gold);font-weight:700;font-size:14px;letter-spacing:.05em}
+.piece-slot .pstate{display:block;margin-top:3px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(217,199,165,0);transition:color .3s}
+.piece-slot:hover{transform:translateY(-4px);border-color:rgba(227,193,132,.78);box-shadow:0 24px 44px rgba(0,0,0,.48),inset 0 1px 0 rgba(245,234,214,.16)}
+.piece-slot:hover .thumb img{transform:scale(1.09)}
+.piece-slot:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.piece-slot[aria-checked="true"]{transform:translateY(-4px);border-color:var(--gold);background:linear-gradient(145deg,#57351a,#38200e 60%,#472a12);box-shadow:0 26px 48px rgba(0,0,0,.52),0 0 0 1px rgba(227,193,132,.55),inset 0 1px 0 rgba(245,234,214,.22)}
+.piece-slot[aria-checked="true"]::after{border-color:rgba(227,193,132,.95)}
+.piece-slot[aria-checked="true"] .thumb img{transform:scale(1.09)}
+.piece-slot[aria-checked="true"] .pstate{color:var(--gold)}
+.piece-slot:active{transform:translateY(-1px) scale(.992)}
+html.js-motion .slotpicker .piece-slot{opacity:0}
+html.js-motion [data-reveal].in .slotpicker .piece-slot{animation:slotin .72s var(--ease) both;animation-delay:var(--d,0ms)}
+@keyframes slotin{from{opacity:0;transform:translateY(16px) rotate(var(--tilt,0deg))}to{opacity:1}}
+.workpicker{display:grid;grid-template-columns:1fr;gap:12px}
+.work-slot{padding:16px 20px}
+.work-slot .pname{font-size:19px}
+.work-slot .pdetail{display:block;margin-top:4px;color:var(--muted);font-size:14px;line-height:1.45}
+.work-slot .pprice{font-size:15px}
+@media(max-width:760px){
+.slotpicker{gap:11px}
+.piece-slot{gap:10px;padding:10px 11px;border-radius:15px}
+.piece-slot .thumb{width:52px;height:52px;border-radius:10px}
+.piece-slot .pname{font-size:15px}
+.piece-slot .pprice{font-size:13px;margin-top:4px}
+.piece-slot .pstate{font-size:10px}
+.work-slot{padding:15px 17px}
+}
 .swatches{display:flex;flex-wrap:wrap;gap:10px}.sw{position:relative}.sw input{position:absolute;opacity:0;inset:0;cursor:pointer}
 .sw span{display:flex;align-items:center;gap:9px;padding:9px 15px 9px 9px;border:1px solid rgba(227,193,132,.38);border-radius:999px;font-size:14px;background:rgba(20,11,5,.45);transition:transform .25s var(--ease2),border-color .25s,background .25s}
 .sw:hover span{transform:translateY(-2px);border-color:rgba(227,193,132,.8)}
@@ -163,7 +201,7 @@ section{padding:56px 5vw}.grid{gap:14px}.pcard{padding:10px}.pcard h3{font-size:
 <span class="hint">Drag to turn the piece</span>
 </div>
 <form id="orderForm" data-reveal>
-<div class="field"><label for="product">Piece</label><select id="product" name="product"></select></div>
+<fieldset class="field"><legend>Piece, choose from the wallet slots</legend><div class="slotpicker" id="piecePicker" role="radiogroup" aria-label="Choose your piece"></div></fieldset>
 <fieldset class="field"><legend>Leather colour</legend><div class="swatches" id="leatherSw"></div></fieldset>
 <fieldset class="field"><legend>Stitching colour</legend><div class="swatches" id="stitchSw"></div></fieldset>
 <div class="field"><label for="engraving">Name for free engraving, optional</label><input type="text" id="engraving" maxlength="24" placeholder="For example, your initials" autocomplete="off"></div>
@@ -193,8 +231,7 @@ section{padding:56px 5vw}.grid{gap:14px}.pcard{padding:10px}.pcard h3{font-size:
 <div data-reveal>
 <img class="workimg" src="img/workshop-mat.jpg" alt="Leather pieces, templates and tools laid out for a Reservoir Dayak workshop class" width="619" height="1100" loading="lazy" style="margin-bottom:28px">
 <form id="workshopForm" novalidate>
-<div class="field"><label for="wclass">Workshop</label>
-<select id="wclass"><option value="">Choose a workshop</option><option value="Card holder leather workshop, SGD50 per person">Card holder leather workshop, SGD50</option><option value="Zipper pouch leather workshop, SGD60 per person, 150 minutes">Zipper pouch leather workshop, SGD60, 150 minutes</option><option value="Corporate or school leather workshop at our venue">Corporate or school class at our venue</option></select></div>
+<fieldset class="field"><legend>Workshop, choose your class</legend><div class="slotpicker workpicker" id="workshopPicker" role="radiogroup" aria-label="Choose a workshop"></div></fieldset>
 <div class="field"><label for="wpeople">Number of participants</label><input type="number" id="wpeople" min="1" max="200" placeholder="For example, 2"></div>
 <div class="field"><label for="wdate">Preferred date</label><input type="date" id="wdate"></div>
 <div class="field"><label for="wname">Your name</label><input type="text" id="wname" placeholder="Your name" autocomplete="name"></div>
@@ -250,15 +287,42 @@ var PRODUCTS=[
 var LEATHERS=[["Maroon","#7d2e35"],["Black","#2a2521"],["Dark Brown","#4a2c1a"],["Olive Green","#4c5a36"],["Navy Blue","#28455c"],["Terracotta","#b85c2e"],["Mustard","#c79a2e"],["Red","#a33327"]];
 var STITCHES=[["Yellow","#e8c93c"],["White","#f2ead8"],["Black","#211d1a"],["Red","#c23b2e"],["Green","#3f7d4e"],["Purple","#7a4fa3"],["Orange","#e07b2a"]];
 var state={product:PRODUCTS[2],leather:LEATHERS[0],stitch:STITCHES[0]};
-var catalogue=document.getElementById("catalogue"),select=document.getElementById("product");
+var catalogue=document.getElementById("catalogue"),piecePicker=document.getElementById("piecePicker");
 PRODUCTS.forEach(function(p,i){
  var b=document.createElement("button");b.type="button";b.className="pcard";b.setAttribute("aria-pressed",p.id===state.product.id?"true":"false");b.dataset.id=p.id;b.setAttribute("data-reveal","");b.style.setProperty("--d",(i%3)*90+"ms");
  b.innerHTML='<span class="imgwrap" style="display:block"><img src="'+p.img+'" alt="'+p.alt+'" width="600" height="600" loading="lazy"></span><h3>'+p.name+'</h3><p>'+p.detail+'</p><span class="price">SGD'+p.price+'</span><span class="pick">Tap to customise this piece</span>';
  b.addEventListener("click",function(){setProduct(p.id);document.getElementById("custom").scrollIntoView({behavior:reduce?"auto":"smooth"});});
  catalogue.appendChild(b);
- var o=document.createElement("option");o.value=p.id;o.textContent=p.name+", SGD"+p.price;select.appendChild(o);
+ var slot=document.createElement("button");slot.type="button";slot.className="piece-slot";slot.dataset.id=p.id;
+ slot.setAttribute("role","radio");slot.setAttribute("aria-checked",p.id===state.product.id?"true":"false");
+ slot.tabIndex=p.id===state.product.id?0:-1;
+ slot.setAttribute("aria-label",p.name+", SGD"+p.price);
+ slot.style.setProperty("--d",[0,70,150,205,275,330][i]+"ms");
+ slot.style.setProperty("--tilt",[-.6,.5,-.4,.6,-.5,.4][i]+"deg");
+ slot.innerHTML='<span class="thumb"><img src="'+p.img+'" alt="" width="132" height="132" loading="lazy"></span><span class="meta"><span class="pname">'+p.name+'</span><span class="pprice">SGD'+p.price+'</span><span class="pstate">In your wallet</span></span>';
+ slot.addEventListener("click",function(){setProduct(p.id);});
+ piecePicker.appendChild(slot);
 });
-select.value=state.product.id;
+function syncPiecePicker(id){
+ piecePicker.querySelectorAll(".piece-slot").forEach(function(c){
+  var on=c.dataset.id===id;
+  c.setAttribute("aria-checked",on?"true":"false");
+  c.tabIndex=on?0:-1;
+ });
+}
+function radioKeys(container,selector,onPick){
+ container.addEventListener("keydown",function(ev){
+  var keys=["ArrowRight","ArrowDown","ArrowLeft","ArrowUp","Home","End"];
+  if(keys.indexOf(ev.key)<0)return;
+  var items=Array.prototype.slice.call(container.querySelectorAll(selector));
+  var i=items.indexOf(document.activeElement);
+  if(i<0)return;
+  ev.preventDefault();
+  var n=ev.key==="Home"?0:ev.key==="End"?items.length-1:(i+((ev.key==="ArrowRight"||ev.key==="ArrowDown")?1:-1)+items.length)%items.length;
+  items[n].focus();onPick(items[n]);
+ });
+}
+radioKeys(piecePicker,".piece-slot",function(el){setProduct(el.dataset.id);});
 function swatches(el,items,name,current,onPick){
  items.forEach(function(it){
   var lab=document.createElement("label");lab.className="sw";
@@ -271,13 +335,12 @@ swatches(document.getElementById("leatherSw"),LEATHERS,"leather",state.leather,f
 swatches(document.getElementById("stitchSw"),STITCHES,"stitch",state.stitch,function(it){state.stitch=it;updateOrder();if(window.__wallet3d)window.__wallet3d.setStitch(it[1]);});
 function setProduct(id){
  state.product=PRODUCTS.filter(function(p){return p.id===id;})[0]||PRODUCTS[0];
- select.value=state.product.id;
+ syncPiecePicker(state.product.id);
  catalogue.querySelectorAll(".pcard").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.id===id?"true":"false");});
  var fb=document.querySelector("#stage .fallback");if(fb){fb.src=state.product.img;fb.alt=state.product.alt;}
  updateOrder();
  if(window.__wallet3d&&window.__wallet3d.setPiece)window.__wallet3d.setPiece(id);
 }
-select.addEventListener("change",function(){setProduct(select.value);});
 var engraving=document.getElementById("engraving");
 engraving.addEventListener("input",updateOrder);
 function orderText(){
@@ -292,10 +355,35 @@ function copyText(text,msgEl){
  function fallback(){var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");done();}catch(e){msgEl.textContent="Copy did not work here, please select the summary text and copy it manually.";}t.remove();}
 }
 document.getElementById("copyOrder").addEventListener("click",function(){copyText(orderText(),document.getElementById("orderCopied"));});
+
+var WORKSHOPS=[
+{value:"Card holder leather workshop, SGD50 per person",name:"Card holder leather workshop",price:"SGD50",detail:"Make your own card holder, name stamped at the end."},
+{value:"Zipper pouch leather workshop, SGD60 per person, 150 minutes",name:"Zipper pouch leather workshop",price:"SGD60",detail:"150 minutes, studio class of up to 4, 12 leather colours."},
+{value:"Corporate or school leather workshop at our venue",name:"Corporate or school class",price:"At your venue",detail:"Team bonding and school sessions, no transport fee for corporate classes."}];
+var workshopChoice="";
+var workshopPicker=document.getElementById("workshopPicker");
+WORKSHOPS.forEach(function(w,i){
+ var slot=document.createElement("button");slot.type="button";slot.className="piece-slot work-slot";slot.dataset.value=w.value;
+ slot.setAttribute("role","radio");slot.setAttribute("aria-checked","false");slot.tabIndex=i===0?0:-1;
+ slot.setAttribute("aria-label",w.name+", "+w.price);
+ slot.style.setProperty("--d",[0,80,170][i]+"ms");
+ slot.innerHTML='<span class="meta"><span class="pname">'+w.name+'</span><span class="pdetail">'+w.detail+'</span><span class="pprice">'+w.price+'</span><span class="pstate">Your class</span></span>';
+ slot.addEventListener("click",function(){pickWorkshop(w.value);});
+ workshopPicker.appendChild(slot);
+});
+function pickWorkshop(value){
+ workshopChoice=value;
+ workshopPicker.querySelectorAll(".work-slot").forEach(function(c){
+  var on=c.dataset.value===value;
+  c.setAttribute("aria-checked",on?"true":"false");
+  c.tabIndex=on?0:-1;
+ });
+}
+radioKeys(workshopPicker,".work-slot",function(el){pickWorkshop(el.dataset.value);});
 var wForm=document.getElementById("workshopForm");
 wForm.addEventListener("submit",function(ev){
  ev.preventDefault();
- var cls=document.getElementById("wclass").value,people=document.getElementById("wpeople").value,date=document.getElementById("wdate").value,name=document.getElementById("wname").value.trim(),note=document.getElementById("wnote").value.trim();
+ var cls=workshopChoice,people=document.getElementById("wpeople").value,date=document.getElementById("wdate").value,name=document.getElementById("wname").value.trim(),note=document.getElementById("wnote").value.trim();
  var err=document.getElementById("workshopErr"),box=document.getElementById("workshopSummaryBox");
  var missing=[];
  if(!cls)missing.push("choose a workshop");
