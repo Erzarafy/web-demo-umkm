@@ -507,18 +507,23 @@ async function init(){
    for(let i=0;i<pos.count;i++){const x=pos.getX(i);pos.setZ(i,pos.getZ(i)-amount*x*x);}
    mesh.geometry.computeVertexNormals();return mesh;
   }
-  const dashGeo=new THREE.CapsuleGeometry(.018,.095,3,7);
-  function stitchRow(parent,x1,y1,x2,y2,z,step){
-   const len=Math.hypot(x2-x1,y2-y1),n=Math.max(3,Math.round(len/(step||.30)));
-   const ang=Math.atan2(y2-y1,x2-x1);
+  const dashGeo=new THREE.CapsuleGeometry(.017,.078,3,7);
+  function stitchRow(parent,x1,y1,x2,y2,z,step,bendAmt){
+   const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);
+   if(len<.34)return;
+   const ux=dx/len,uy=dy/len,trim=.15;
+   const ax=x1+ux*trim,ay=y1+uy*trim,bx=x2-ux*trim,by=y2-uy*trim;
+   const usable=len-trim*2,n=Math.max(2,Math.round(usable/(step||.30)));
+   const ang=Math.atan2(dy,dx);
    for(let i=0;i<=n;i++){const t=i/n;const d=new THREE.Mesh(dashGeo,stitch);
-    d.position.set(x1+(x2-x1)*t,y1+(y2-y1)*t,z);
-    d.rotation.z=ang-Math.PI/2;d.rotation.x=.5;d.castShadow=true;parent.add(d);}
+    const px=ax+(bx-ax)*t,py=ay+(by-ay)*t;
+    d.position.set(px,py,z-(bendAmt||0)*px*px);
+    d.rotation.z=ang-Math.PI/2;d.scale.z=.55;d.castShadow=true;parent.add(d);}
   }
-  function stitchRect(parent,w,h,z,inset){
+  function stitchRect(parent,w,h,z,inset,bendAmt){
    const x=w/2-inset,y=h/2-inset;
-   stitchRow(parent,-x,y,x,y,z);stitchRow(parent,-x,-y,x,-y,z);
-   stitchRow(parent,-x,-y,-x,y,z);stitchRow(parent,x,-y,x,y,z);
+   stitchRow(parent,-x,y,x,y,z,undefined,bendAmt);stitchRow(parent,-x,-y,x,-y,z,undefined,bendAmt);
+   stitchRow(parent,-x,-y,-x,y,z,undefined,bendAmt);stitchRow(parent,x,-y,x,y,z,undefined,bendAmt);
   }
   function slotShape(w,h){
    const s=new THREE.Shape(),x=-w/2,y=-h/2,r=.16;
@@ -532,8 +537,8 @@ async function init(){
    w=w||2.92;h=h||1.02;
    const slot=extrude(slotShape(w,h),.07,mat,.03);
    slot.position.set(0,y,z||.10);parent.add(slot);
-   stitchRow(parent,-w/2+.10,y-h/2+.16,-w/2+.10,y+h/2-.16,(z||.10)+.16,.27);
-   stitchRow(parent,w/2-.10,y-h/2+.16,w/2-.10,y+h/2-.16,(z||.10)+.16,.27);
+   stitchRow(parent,-w/2+.10,y-h/2+.16,-w/2+.10,y+h/2-.16,(z||.10)+.115,.27);
+   stitchRow(parent,w/2-.10,y-h/2+.16,w/2-.10,y+h/2-.16,(z||.10)+.115,.27);
    return slot;
   }
   function clearWindow(parent,y,w,h,z){
@@ -547,15 +552,20 @@ async function init(){
    const shine2=new THREE.Mesh(new THREE.PlaneGeometry(w*.07,h*.80),
     new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.13,depthWrite:false}));
    shine2.position.set(w*.36,y,z+.165);shine2.rotation.z=.16;parent.add(shine2);
-   stitchRect(frame,w,h,.14,.15);
+   stitchRect(frame,w,h,.115,.15);
   }
   function stitchPath(parent,pts,z,step){
-   let acc=0;
+   const spacing=step||.30;let next=spacing*.5,acc=0;
    for(let i=1;i<pts.length;i++){
     const a=pts[i-1],b=pts[i],len=Math.hypot(b.x-a.x,b.y-a.y);
+    while(acc+len>=next){
+     const t=len?(next-acc)/len:0;
+     const d=new THREE.Mesh(dashGeo,stitch);
+     d.position.set(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,z);
+     d.rotation.z=Math.atan2(b.y-a.y,b.x-a.x)-Math.PI/2;d.scale.z=.55;d.castShadow=true;parent.add(d);
+     next+=spacing;
+    }
     acc+=len;
-    if(acc>=(step||.30)){acc=0;const d=new THREE.Mesh(dashGeo,stitch);
-     d.position.set(b.x,b.y,z);d.rotation.z=Math.atan2(b.y-a.y,b.x-a.x)-Math.PI/2;d.rotation.x=.5;d.castShadow=true;parent.add(d);}
    }
   }
   function stitchShape(parent,shape,z,scale,step,oy){
@@ -653,18 +663,18 @@ async function init(){
    const edge=bend(panel(w+.06,h+.06,.36,.10,edgeMat),.028);edge.position.set(sign*(w/2+.03),0,-.055);g.add(edge);
    const base=bend(panel(w,h,.34,depth,leather),.028);base.position.x=sign*w/2;g.add(base);
    const inner=new THREE.Group();inner.position.set(sign*w/2,0,depth);g.add(inner);
-   stitchRect(inner,w,h,.10,.23);
-   if(opt.kind!=="snap")stitchRect(inner,w,h,.10,.36);
+   stitchRect(inner,w,h,.035,.23,.028);
+   if(opt.kind!=="snap")stitchRect(inner,w,h,.035,.36,.028);
    const slotW=w-.58, topY=h/2-.88;
    if(opt.kind==="snap"){
     for(let i=0;i<3;i++)cardSlot(inner,topY+.14-i*.54,i===1?leatherDark:leather,.08+i*.045,slotW,.86);
     if(sign<0){
      const extra=panel(slotW,.78,.14,.055,leatherDark);extra.position.set(0,-h/2+1.02,.09);inner.add(extra);
-     stitchRow(inner,-slotW/2+.18,-h/2+1.34,slotW/2-.18,-h/2+1.34,.22,.27);
+     stitchRow(inner,-slotW/2+.18,-h/2+1.34,slotW/2-.18,-h/2+1.34,.20,.27);
      debossEmblem(inner,-.72,-h/2+.48,.20,.27,false);
     }else{
      const pouch=panel(slotW,.92,.14,.07,leatherDark);pouch.position.set(0,-h/2+1.08,.08);inner.add(pouch);
-     stitchRect(pouch,slotW,.92,.20,.15);
+     stitchRect(pouch,slotW,.92,.125,.15);
      const foil=new THREE.Mesh(new THREE.BoxGeometry(.58,.045,.025),brass);
      foil.position.set(.58,-h/2+.48,.20);inner.add(foil);
     }
@@ -688,7 +698,7 @@ async function init(){
     for(let i=0;i<opt.left;i++)cardSlot(inner,topY-i*.90,i%2?leather:leatherDark,.08+i*.06,slotW);
     if(opt.note){
      const note=panel(slotW,.62,.12,.06,leatherDark);note.position.set(0,-h/2+.62,.10);inner.add(note);
-     stitchRect(note,slotW,.62,.15,.13);
+     stitchRect(note,slotW,.62,.115,.13);
      const noteCard=panel(slotW-.5,.34,.06,.02,new THREE.MeshStandardMaterial({color:0xd8c49a,roughness:.85}));
      noteCard.position.set(0,-h/2+.66,.20);inner.add(noteCard);
     }
@@ -697,14 +707,14 @@ async function init(){
      const card=panel(slotW-.72,.9,.08,.02,new THREE.MeshStandardMaterial({color:0xcbb68f,roughness:.85}));
      card.position.set(0,-h/2+.92,.19);inner.add(card);
      const clear=new THREE.Mesh(new THREE.BoxGeometry(slotW-.58,1.02,.03),clearMat);clear.position.set(0,-h/2+.92,.24);inner.add(clear);
-     stitchRect(clearFrame,slotW-.3,1.28,.12,.14);
+     stitchRect(clearFrame,slotW-.3,1.28,.105,.14);
     }
    }else{
     for(let i=0;i<opt.right;i++)cardSlot(inner,topY-i*.90,i%2?leather:leatherDark,.08+i*.06,slotW);
     if(opt.coin){
      const pouchH=opt.coinH||1.78,pouchY=-h/2+pouchH/2+.34;
      const pouch=panel(slotW+.06,pouchH,.20,.15,leatherDark);pouch.position.set(0,pouchY,.10);inner.add(pouch);
-     stitchRect(pouch,slotW+.06,pouchH,.24,.17);
+     stitchRect(pouch,slotW+.06,pouchH,.205,.17);
      const zipY=pouchY+pouchH/2-.30;
      const tape=new THREE.Mesh(new THREE.BoxGeometry(slotW-.26,.17,.05),edgeMat);tape.position.set(0,zipY,.30);tape.castShadow=true;inner.add(tape);
      const teeth=Math.floor((slotW-.3)/.088);
@@ -717,7 +727,7 @@ async function init(){
     }
     if(opt.noteRight){
      const note=panel(slotW,.95,.12,.06,leatherDark);note.position.set(0,-h/2+.82,.10);inner.add(note);
-     stitchRect(note,slotW,.95,.15,.13);
+     stitchRect(note,slotW,.95,.115,.13);
     }
     if(opt.eyelet){
      const ring=new THREE.Mesh(new THREE.TorusGeometry(.30,.052,20,72),metal);
@@ -737,8 +747,8 @@ async function init(){
    for(let i=0;i<segs;i++){const seg=new THREE.Mesh(new THREE.CylinderGeometry(.20,.20,opt.h/segs-.06,36),i%2?leather:leatherDark);
     seg.position.set(0,-opt.h/2+(i+.5)*(opt.h/segs),-.10);seg.castShadow=true;seg.receiveShadow=true;g.add(seg);}
    const spineStitch=new THREE.Group();g.add(spineStitch);
-   stitchRow(spineStitch,-.13,-opt.h/2+.2,-.13,opt.h/2-.2,.14,.30);
-   stitchRow(spineStitch,.13,-opt.h/2+.2,.13,opt.h/2-.2,.14,.30);
+   stitchRow(spineStitch,-.13,-opt.h/2+.2,-.13,opt.h/2-.2,.065,.30);
+   stitchRow(spineStitch,.13,-opt.h/2+.2,.13,opt.h/2-.2,.065,.30);
    if(opt.spineZip){
     const zipH=opt.h-.55,zipX=opt.zipX===undefined?-.16:opt.zipX;
     const tape=new THREE.Mesh(new THREE.BoxGeometry(.20,zipH,.06),edgeMat);
@@ -746,7 +756,7 @@ async function init(){
     const teeth=Math.floor(zipH/.11);
     for(let i=0;i<teeth;i++){const tooth=new THREE.Mesh(new THREE.BoxGeometry(.075,.085,.07),opt.kind==="snap"?(i%2?silver:blackMetal):(i%2?brass:metal));
      tooth.position.set(zipX,-zipH/2+.08+i*.11,.46);tooth.rotation.z=i%2?.12:-.12;tooth.castShadow=true;g.add(tooth);}
-    stitchRow(g,zipX+.15,-zipH/2+.1,zipX+.15,zipH/2-.1,.48,.30);
+    stitchRow(g,zipX+.15,-zipH/2+.1,zipX+.15,zipH/2-.1,.44,.30);
     const slider=panel(.24,.34,.07,.11,opt.kind==="snap"?blackMetal:brass);slider.position.set(zipX,zipH/2-.22,.50);g.add(slider);
     const bridge=new THREE.Mesh(new THREE.TorusGeometry(.10,.03,14,36),brass);
     bridge.position.set(zipX-.10,zipH/2-.48,.54);bridge.rotation.z=.5;g.add(bridge);
@@ -780,7 +790,7 @@ async function init(){
    const body=extrude(roundedShape(3.05,3.95,.42),.50,leather,.16);body.position.z=-.25;g.add(body);
    const front=extrude(roundedShape(2.88,3.78,.38),.13,leather,.08);front.position.z=.22;g.add(front);
    const inner=new THREE.Group();inner.position.z=.38;g.add(inner);
-   stitchRect(inner,2.88,3.78,.05,.22);
+   stitchRect(inner,2.88,3.78,.02,.22);
    const band=extrude(roundedShape(3.14,1.78,.18),.66,accent,.07);
    band.position.set(0,-.05,-.33);g.add(band);
    const bandFront=extrude(roundedShape(2.96,1.62,.14),.10,accent,.05);
@@ -815,7 +825,7 @@ async function init(){
    const shape=teardropShape(3.20,4.00);
    const body=extrude(shape,.30,leather,.24);body.position.z=-.15;g.add(body);
    const front=extrude(teardropShape(2.92,3.72),.16,leather,.16);front.position.set(0,-.04,.18);g.add(front);
-   const pts=shape.getPoints(180).filter(q=>q.y<.18).map(q=>new THREE.Vector2(q.x*.88,q.y*.92-.04));
+   const pts=shape.getPoints(180).filter(q=>q.y<.18).map(q=>new THREE.Vector2(q.x*.85,q.y*.90-.04));
    stitchPath(g,pts,.50,.27);
    const slot=new THREE.Mesh(new THREE.BoxGeometry(1.08,.13,.06),edgeMat);
    slot.position.set(0,1.13,.48);slot.castShadow=true;g.add(slot);
@@ -858,7 +868,7 @@ async function init(){
    const shape=pickShape(3.25,3.74);
    const body=extrude(shape,.24,leather,.20);body.position.z=-.12;g.add(body);
    const front=extrude(pickShape(2.98,3.47),.13,leather,.15);front.position.set(0,.01,.14);g.add(front);
-   stitchShape(g,shape,.43,.93,.22);
+   stitchShape(g,shape,.43,.90,.22);
    const loop=panel(.52,.74,.17,.09,leatherDark);loop.position.set(0,2.02,.02);g.add(loop);
    const hook=swivelHook(.92,silver);hook.position.set(.06,2.40,.02);hook.rotation.z=-.08;g.add(hook);
    g.add(taperedCord([[-.20,2.16,.18],[-1.35,1.78,.30],[-1.98,.98,.34],[-1.82,.10,.30],[-2.08,-.72,.24]],
