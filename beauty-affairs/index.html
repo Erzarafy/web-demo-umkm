@@ -169,8 +169,8 @@ WhatsApp <b>+65 9876 2944</b>
 </section>
 </main>
 <footer>Beauty Affairs, waxing and bespoke facial salon in Gemmill Lane, Singapore. Menu and prices from Fresha, checked 28 December 2026. Demo by <a href="https://webgampang.com">WebGampang</a>, not for official use.</footer>
-<script src="assets/pbr-data.js"></script><script src="assets/salon-reception.jpg.js"></script><script src="assets/salon-lounge.jpg.js"></script>
-<script type="importmap">{"imports":{"three":"./assets/three.module.min.js"}}</script>
+<script src="assets/pbr-data.js?v=20261228b"></script><script src="assets/salon-reception.jpg.js?v=20261228b"></script><script src="assets/salon-lounge.jpg.js?v=20261228b"></script>
+<script type="importmap">{"imports":{"three":"./assets/three.module.min.js?v=20261228b"}}</script>
 <script type="module">
 import * as THREE from 'three';
 // CSP live memblokir fetch data:, jadi buffer model di-decode lokal tanpa jaringan
@@ -185,7 +185,7 @@ window.fetch=(u,...a)=>{
  return __origFetch(u,...a);
 };
 
-import {GLTFLoader} from './assets/GLTFLoader.js';
+import {GLTFLoader} from './assets/GLTFLoader.js?v=20261228b';
 const stage=document.getElementById('stage');
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:2));
@@ -284,8 +284,8 @@ const gltfLoader=new GLTFLoader();
 const modelCache={};let modelsPending=0;
 function placeModel(url,width,x,z,ry,tint,yBase=0){
  modelsPending++;
- const load=modelCache[url]||(modelCache[url]=new Promise(res=>gltfLoader.load(url,g=>res(g.scene))));
- load.then(src=>{
+ const load=modelCache[url]||(modelCache[url]=new Promise(res=>{const tryLoad=n=>gltfLoader.load(url+'?v=20261228b'+n,g=>res(g.scene),undefined,()=>{if(n<2)setTimeout(()=>tryLoad(n+1),800);else res(null)});tryLoad(0)}));
+ load.then(src=>{if(!src){modelsPending--;return}
   const obj=src.clone(true);const bb=new THREE.Box3().setFromObject(obj);const size=new THREE.Vector3();bb.getSize(size);
   const sc=width/Math.max(size.x,size.z);obj.scale.setScalar(sc);
   const bb2=new THREE.Box3().setFromObject(obj);const c=new THREE.Vector3();bb2.getCenter(c);
