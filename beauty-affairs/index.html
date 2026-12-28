@@ -1,0 +1,377 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beauty Affairs | Waxing and Bespoke Facial Salon in Gemmill Lane, Singapore</title>
+<meta name="description" content="Beauty Affairs is a waxing and bespoke facial salon at 10A Gemmill Lane, Singapore, since 1987. Five WaxXXX formulas, full menu with prices, booking on Fresha and WhatsApp.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Beauty Affairs","address":{"@type":"PostalAddress","streetAddress":"10A Gemmill Lane","postalCode":"069251","addressCountry":"SG"},"telephone":"+65 9876 2944","openingHours":["Mo-Fr 11:00-21:00","Sa 11:00-18:00"],"priceRange":"SGD 15-530"}</script>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Georgia,serif;background:#141d33;color:#fff}
+.tour{height:460vh}.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+#fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,16,32,.66),transparent 55%);pointer-events:none}
+.top{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:26px 4vw}
+.logo{border:2px solid #fff;border-radius:48% 52% 55% 45%/58% 46% 54% 42%;padding:10px 22px;text-align:center;line-height:.92;font-size:24px;background:rgba(20,29,51,.3)}
+.book{background:#fff;color:#1d2b4f;padding:13px 20px;border-radius:999px;font:700 14px Arial;text-decoration:none}
+.copy{position:absolute;z-index:5;left:5vw;bottom:10vh;max-width:640px;pointer-events:none}
+.kicker{font:700 12px Arial;letter-spacing:.18em;text-transform:uppercase;color:#e5bd83;margin-bottom:14px}
+h1{font-size:clamp(44px,5.6vw,84px);line-height:.97;font-weight:500;text-shadow:0 8px 40px rgba(0,0,0,.4)}
+.copy p{font:18px/1.6 Arial;margin-top:18px;max-width:540px;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.stop{position:absolute;z-index:5;right:5vw;bottom:10vh;text-align:right;pointer-events:none}
+.stop span{font:700 12px Arial;letter-spacing:.16em;text-transform:uppercase;color:#e5bd83}.stop b{display:block;font-size:44px;font-weight:500}
+.rail{position:absolute;z-index:6;left:5vw;right:5vw;bottom:34px;height:2px;background:rgba(255,255,255,.4)}.fill{height:100%;background:#e5bd83;width:0}
+.wm{position:fixed;right:16px;bottom:54px;z-index:9;background:#1d2b4f;color:#fff;padding:8px 13px;border-radius:999px;font:700 12px Arial;text-decoration:none}
+.after{min-height:60vh;background:#f7efe2;color:#1d2b4f;padding:80px 5vw}.after h2{font-size:54px;font-weight:500}.after p{font:18px/1.65 Arial;color:#46506b;max-width:680px;margin-top:18px}
+@media(max-width:760px){.top{padding:20px}.logo{font-size:19px}.copy{left:22px;right:22px;bottom:18vh}.copy p{font-size:16px}.stop{right:22px;bottom:31vh}.stop b{font-size:26px}.stop span{font-size:11px}.wm{bottom:92px}.rail{left:22px;right:22px}}
+
+.book,.btn{position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.25,1,.5,1),box-shadow .2s}
+.book:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(20,29,51,.28)}
+.book:active,.btn:active{transform:translateY(1px) scale(.98)}
+.book:focus-visible,.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e5bd83;outline-offset:3px}
+.book::after,.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-120%);transition:transform .55s}
+.book:hover::after,.btn:hover::after{transform:translateX(120%)}
+main{background:#f7efe2;color:#1d2b4f}
+section.chapter{padding:96px 5vw;max-width:1240px;margin:auto}
+.chapter h2{font-size:clamp(38px,4.6vw,64px);font-weight:500;line-height:1.02;max-width:760px}
+.chapter .sub{font:18px/1.65 Arial;color:#46506b;max-width:680px;margin-top:18px}
+.level{font:700 12px Arial;letter-spacing:.18em;text-transform:uppercase;color:#a9763f;margin-bottom:16px}
+/* formulas: pots rise and tilt in */
+.pots{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:44px}
+.pot{border:1px solid #e0d2ba;background:#fffaf0;border-radius:22px;padding:24px 18px;text-align:left;cursor:pointer;font-family:Arial;transition:transform .25s cubic-bezier(.25,1,.5,1),border-color .25s,box-shadow .25s}
+.pot:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 16px 34px rgba(80,55,20,.16)}
+.pot:active{transform:scale(.97)}
+.pot.sel{border-color:#1d2b4f;box-shadow:0 0 0 2px #1d2b4f inset}
+.pot i{display:block;width:54px;height:54px;border-radius:50% 50% 46% 46%;margin-bottom:16px;box-shadow:inset 0 -10px 18px rgba(0,0,0,.18),inset 0 8px 12px rgba(255,255,255,.5)}
+.pot b{display:block;font-size:17px;color:#1d2b4f}.pot span{display:block;font-size:14px;line-height:1.5;color:#5a6478;margin-top:8px}
+.js-motion .pot{opacity:0;transform:translateY(34px) rotate(3deg)}
+.js-motion .in .pot{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.js-motion .in .pot:nth-child(2){transition-delay:.08s}.js-motion .in .pot:nth-child(3){transition-delay:.16s}.js-motion .in .pot:nth-child(4){transition-delay:.24s}.js-motion .in .pot:nth-child(5){transition-delay:.32s}
+/* menu: rows stamp in, tabs slide */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 8px}
+.tab{border:1px solid #cdbb98;background:transparent;border-radius:999px;padding:11px 18px;font:700 14px Arial;color:#1d2b4f;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.tab:hover{transform:translateY(-2px)}.tab:active{transform:scale(.96)}
+.tab.sel{background:#1d2b4f;color:#fff}
+.menurows{margin-top:18px;border-top:1px solid #e0d2ba}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e0d2ba;padding:17px 8px;cursor:pointer;font-family:Arial;transition:background .2s,transform .2s}
+.row:hover{background:#fffaf0;transform:translateX(6px)}.row:active{transform:scale(.99)}
+.row.sel{background:#1d2b4f;color:#fff}.row.sel small,.row.sel b{color:#fff}
+.row b{font-size:17px;color:#1d2b4f}.row small{display:block;color:#6a7285;margin-top:3px}
+.row .price{font:700 17px Arial;color:#a9763f;white-space:nowrap}.row.sel .price{color:#e5bd83}
+@keyframes stamp{0%{opacity:0;transform:scale(1.06) rotate(-.6deg)}60%{opacity:1;transform:scale(.995)}100%{opacity:1;transform:none}}
+.row.stamp{animation:stamp .45s cubic-bezier(.16,1,.3,1) both}
+/* facial cards flip open */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.card{background:#1d2b4f;color:#fff;border-radius:24px;padding:30px;min-height:250px;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.25,1,.5,1),box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(20,29,51,.3)}
+.js-motion .card{opacity:0;transform:perspective(900px) rotateX(72deg);transform-origin:bottom}
+.js-motion .in .card{opacity:1;transform:none;transition:opacity .8s,transform .8s cubic-bezier(.16,1,.3,1)}
+.js-motion .in .card:nth-child(2){transition-delay:.12s}.js-motion .in .card:nth-child(3){transition-delay:.24s}
+.card h3{font-size:28px;font-weight:500}.card p{font:16px/1.6 Arial;color:#cfd6e8;margin-top:12px;flex:1}
+.card .meta{display:flex;justify-content:space-between;font:700 16px Arial;margin-top:22px;color:#e5bd83}
+.card button{margin-top:18px;background:#fff;color:#1d2b4f;border:0;border-radius:999px;padding:13px 20px;font:700 15px Arial;cursor:pointer}
+/* story curtain */
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.photo{position:relative;overflow:hidden;border-radius:26px;aspect-ratio:4/3}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.photo:hover img{transform:scale(1.05)}
+.js-motion .photo::after{content:"";position:absolute;inset:0;background:#f7efe2;transform-origin:right;transition:transform 1.1s cubic-bezier(.65,0,.35,1)}
+.js-motion .in .photo::after{transform:scaleX(0)}
+.hours{margin-top:26px;font:16px/1.9 Arial;color:#46506b}
+.hours b{color:#1d2b4f}
+/* faq */
+.faq{border-top:1px solid #e0d2ba;margin-top:36px}
+.q{border-bottom:1px solid #e0d2ba}
+.q button{width:100%;display:flex;justify-content:space-between;gap:20px;background:none;border:0;padding:22px 4px;font:500 21px Georgia,serif;color:#1d2b4f;cursor:pointer;text-align:left}
+.q button span{font:700 13px Arial;color:#a9763f;white-space:nowrap;padding-top:6px}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.65,0,.35,1)}
+.q.open .a{grid-template-rows:1fr}.q .a div{overflow:hidden}
+.q .a p{font:16px/1.65 Arial;color:#46506b;padding:0 4px 22px;max-width:760px}
+/* booking */
+.bookbox{background:#1d2b4f;color:#fff;border-radius:28px;padding:42px;display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:44px}
+.bookbox h3{font-size:34px;font-weight:500}.bookbox p{font:16px/1.65 Arial;color:#cfd6e8;margin-top:14px}
+.summary{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:24px;font:16px/1.8 Arial}
+.summary b{color:#e5bd83}
+.field{margin-bottom:14px}.field label{display:block;font:700 13px Arial;letter-spacing:.08em;text-transform:uppercase;color:#e5bd83;margin-bottom:7px}
+.field input{width:100%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:14px 16px;font:16px Arial;transition:border-color .2s,background .2s}
+.field input:focus{border-color:#e5bd83;background:rgba(255,255,255,.14);outline:none}
+.btn{display:inline-block;background:#e5bd83;color:#1d2b4f;border:0;border-radius:999px;padding:15px 26px;font:700 16px Arial;cursor:pointer;text-decoration:none;margin:6px 8px 0 0}
+.btn.ghost{background:#fff}
+footer{padding:44px 5vw;background:#141d33;color:#aeb8cf;font:14px/1.8 Arial}
+footer a{color:#e5bd83}
+@media(max-width:900px){.pots{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.story,.bookbox{grid-template-columns:1fr}section.chapter{padding:64px 22px}.row{grid-template-columns:1fr auto}.row .dur{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js-motion .pot,.js-motion .card{opacity:1;transform:none}.js-motion .photo::after{display:none}}
+</style></head><body>
+<a class="wm" href="https://webgampang.com">webgampang.com</a>
+<section class="tour" id="tour"><div class="stage" id="stage">
+<img id="fallback" alt="Beauty Affairs reception" alt="Beauty Affairs reception">
+<div class="shade"></div>
+<header class="top"><div class="logo">Beauty<br>Affairs</div><a class="book" href="https://www.fresha.com/a/beauty-affairs-singapore-10a-gemmill-lane-stltlhv6/all-offer?venue=true&entryPoint=book_now_link&pId=2783943" target="_blank" rel="noopener">Book on Fresha</a></header>
+<div class="copy"><div class="kicker" id="kicker">Est. 1987 · 10A Gemmill Lane</div><h1 id="title">Beauty Affairs, waxing and bespoke facial salon in Gemmill Lane, Singapore</h1><p id="lead">Scroll to walk through the salon.</p></div>
+<div class="stop"><span id="stopNo">Stop 01</span><b id="stopName">The entrance</b></div>
+<div class="rail"><div class="fill" id="fill"></div></div>
+</div></section>
+<main>
+<section class="chapter" data-chapter>
+<div class="level">Level 2 · The wax we make ourselves</div>
+<h2>Five WaxXXX formulas, matched to your skin</h2>
+<p class="sub">Beauty Affairs formulates its own wax, so your skin gets treated, not just waxed. Tap a pot to tell us about your skin. It goes straight into your booking note below.</p>
+<div class="pots" id="pots"></div>
+</section>
+<section class="chapter" data-chapter>
+<div class="level">Level 3 · The full menu</div>
+<h2>Waxing and facial menu, with prices</h2>
+<p class="sub">Every service below is from the salon menu on Fresha, checked 28 December 2026. Tap a treatment to add it to your booking note.</p>
+<div class="tabs" id="tabs"></div>
+<div class="menurows" id="menurows"></div>
+</section>
+<section class="chapter" data-chapter>
+<div class="level">Level 4 · Facials</div>
+<h2>Facials people come back for</h2>
+<p class="sub">The Bespoke Facial is the signature, one hour forty five minutes, built around your skin on the day.</p>
+<div class="cards">
+<article class="card"><h3>Bespoke Facial Treatment</h3><p>The signature facial. Your skin is assessed first, then the treatment is built around what it needs that day.</p><div class="meta"><span>1h 45min</span><span>SGD 300</span></div><button data-pick="Bespoke Facial Treatment, 1h 45min, SGD 300">Choose this facial</button></article>
+<article class="card"><h3>Soli-Tune LumiFacial</h3><p>A light based facial for tone and glow, for skin that looks tired before an event.</p><div class="meta"><span>1h 35min</span><span>SGD 280</span></div><button data-pick="Soli-Tune LumiFacial, 1h 35min, SGD 280">Choose this facial</button></article>
+<article class="card"><h3>Skin Reset Facial</h3><p>A reset for congested or uneven skin, without the full bespoke session.</p><div class="meta"><span>1h 35min</span><span>SGD 180</span></div><button data-pick="Skin Reset Facial, 1h 35min, SGD 180">Choose this facial</button></article>
+</div>
+</section>
+<section class="chapter" data-chapter>
+<div class="story">
+<div>
+<div class="level">Level 5 · Since 1987</div>
+<h2>A Gemmill Lane salon with its own wax</h2>
+<p class="sub">Beauty Affairs has looked after Singapore skin since 1987. Founder Hazel Menon formulates the WaxXXX wax used in every treatment and trains other therapists through WaxXXX Academy.</p>
+<div class="hours">
+<b>10A Gemmill Lane, Singapore 069251</b><br>
+Monday to Friday, 11.00 to 21.00<br>
+Saturday, 11.00 to 18.00<br>
+Sunday, closed<br>
+WhatsApp <b>+65 9876 2944</b>
+</div>
+</div>
+<div class="photo"><img id="loungePhoto" alt="Beauty Affairs lounge with blue sofa"></div>
+</div>
+</section>
+<section class="chapter" data-chapter>
+<div class="level">Level 6 · Before you book</div>
+<h2>Questions, answered plainly</h2>
+<div class="faq" id="faq"></div>
+<div class="bookbox" id="booking">
+<div>
+<h3>Your booking note</h3>
+<p>Pick a formula and a treatment above, add your name and preferred day, then send it on WhatsApp or book instantly on Fresha. Rated 5.0 from 39 reviews on Fresha.</p>
+<div class="summary" id="summary">Nothing picked yet. Tap a wax pot and a treatment above.</div>
+</div>
+<div>
+<div class="field"><label for="fname">Your name</label><input id="fname" autocomplete="name" placeholder="Your name"></div>
+<div class="field"><label for="fday">Preferred day and time</label><input id="fday" placeholder="Saturday morning"></div>
+<a class="btn" id="waBtn" href="https://wa.me/6598762944" target="_blank" rel="noopener">Send on WhatsApp</a>
+<a class="btn ghost" href="https://www.fresha.com/a/beauty-affairs-singapore-10a-gemmill-lane-stltlhv6/all-offer?venue=true&entryPoint=book_now_link&pId=2783943" target="_blank" rel="noopener">Book on Fresha</a>
+</div>
+</div>
+</section>
+</main>
+<footer>Beauty Affairs, waxing and bespoke facial salon in Gemmill Lane, Singapore. Menu and prices from Fresha, checked 28 December 2026. Demo by <a href="https://webgampang.com">WebGampang</a>, not for official use.</footer>
+<script src="assets/pbr-data.js"></script><script src="assets/salon-reception.jpg.js"></script><script src="assets/salon-lounge.jpg.js"></script>
+<script type="importmap">{"imports":{"three":"./assets/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from './assets/GLTFLoader.js';
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.outputColorSpace=THREE.SRGBColorSpace;
+stage.insertBefore(renderer.domElement,stage.children[1]);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xf3e7d3);scene.fog=new THREE.Fog(0xf3e7d3,14,26);
+const camera=new THREE.PerspectiveCamera(innerWidth<760?74:58,1,.1,60);
+scene.add(new THREE.HemisphereLight(0xfff6e6,0x9a7a58,1.8));scene.add(new THREE.AmbientLight(0xffe9cf,1.15));
+const sun=new THREE.DirectionalLight(0xffe7c4,2.6);sun.position.set(4,5,-7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0004;scene.add(sun);
+const warm=new THREE.PointLight(0xffc98a,34,13,1.5);warm.position.set(2.5,3,-2);scene.add(warm);
+const M=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const texLoader=new THREE.TextureLoader();
+function tex(name,rx=1,ry=1){const t=texLoader.load('assets/tex/'+name+'.jpg');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+function tmat(name,rx=1,ry=1,rough=.82){const t=tex(name,rx,ry);return new THREE.MeshStandardMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.2,roughness:rough})}
+function pbr(id,rx,ry,tint=0xffffff,rough=1){const base='assets/pbr/'+id+'/'+id+'_1K-JPG_';const mk=(n,srgb)=>{const t=texLoader.load(window.PBR_DATA[base+n+'.jpg']);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};return new THREE.MeshStandardMaterial({map:mk('Color',true),normalMap:mk('NormalGL'),normalScale:new THREE.Vector2(.55,.55),roughnessMap:mk('Roughness'),roughness:rough,color:tint})}
+function box(w,h,d,c,x,y,z,ry=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);m.rotation.y=ry;m.castShadow=m.receiveShadow=true;scene.add(m);return m}
+function cyl(rt,rb,h,c,x,y,z,seg=28){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),M(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;scene.add(m);return m}
+function ball(r,c,x,y,z,sx=1,sy=1,sz=1){const m=new THREE.Mesh(new THREE.SphereGeometry(r,28,20),M(c,.95));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=m.receiveShadow=true;scene.add(m);return m}
+// floor planks
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(10.4,15),pbr('WoodFloor051',2.6,3.8,0xe8c9a0,.72));floor.rotation.x=-Math.PI/2;floor.position.set(0,.01,-2);floor.receiveShadow=true;scene.add(floor);
+// walls and ceiling
+const backWall=box(10.4,3.8,.18,0xffffff,0,1.9,-8.2);backWall.material=pbr('Plaster001',4,1.4,0xf6e7cb,.96);const leftWall=box(.18,3.8,15,0xffffff,-5.1,1.9,-2);leftWall.material=pbr('Plaster001',5,1.4,0xf6e7cb,.96);const rightWall=box(.18,3.8,15,0xffffff,5.1,1.9,-2);rightWall.material=pbr('Plaster001',5,1.4,0xf6e7cb,.96);const ceil=box(10.4,.16,15,0xffffff,0,3.82,-2);ceil.material=pbr('Plaster001',5,6,0xfbf0dc,.96);
+// grey-blue accent panel behind shelves
+box(1.7,3.8,.08,0x9fb0ba,2.15,1.9,-8.05);
+// ceiling beams, dark timber like the photos
+for(const z of [3.4,1.7,0,-1.7,-3.4,-5.1]){const b=box(10.2,.24,.3,0xffffff,0,3.58,z);b.material=pbr('Wood027',4,1,0xb98a62,.74)}
+// track lights
+for(const z of [1.7,-1.7,-5.1]){const rail=box(6.4,.05,.09,0x1f1f1f,0,3.44,z);rail.material=M(0x1f1f1f,.45)}for(const z of [1.7,-1.7,-5.1])for(const x of [-2.6,0,2.6]){const head=cyl(.055,.085,.2,0x222222,x,3.32,z,24);head.rotation.x=.35;head.material=M(0x222222,.4);const lens=cyl(.06,.06,.015,0xffe2b0,x,3.23,z+.035,24);lens.rotation.x=.35;lens.material=new THREE.MeshBasicMaterial({color:0xffe6bb});const p=new THREE.SpotLight(0xffd9a0,30,7,.78,.9,1.35);p.position.set(x,3.34,z);p.target.position.set(x,0,z+.25);p.castShadow=false;p.shadow.mapSize.set(512,512);scene.add(p,p.target)}
+// windows on back wall, pale blue frames
+
+// curtain back left
+
+// logo on right wall, drawn like the salon sign
+(function(){const cv=document.createElement('canvas');cv.width=1024;cv.height=512;const g=cv.getContext('2d');
+g.clearRect(0,0,1024,512);g.strokeStyle='#26365f';g.lineWidth=13;g.beginPath();
+g.moveTo(150,150);g.bezierCurveTo(300,40,620,50,790,120);g.bezierCurveTo(950,185,900,360,700,400);g.bezierCurveTo(480,445,220,430,130,330);g.bezierCurveTo(60,250,70,190,150,150);g.stroke();
+g.fillStyle='#26365f';g.textAlign='center';g.font='700 128px Georgia';g.fillText('Beauty',512,225);g.fillText('Affairs',512,350);
+const tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;
+const m=new THREE.Mesh(new THREE.PlaneGeometry(3.7,1.85),new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false}));
+m.position.set(4.98,2.25,-2.4);m.rotation.y=-Math.PI/2;scene.add(m)})();
+// reception desk, curved cream front with timber return
+const deskFront=cyl(1.05,1.05,1.12,0xffffff,3.35,.56,.4,48);deskFront.scale.z=.58;deskFront.material=pbr('Plaster001',2,1,0xf3dfba,.62);
+const deskReturn=box(2.7,1.08,1.05,0xffffff,4.15,.54,-.75);deskReturn.material=pbr('Wood051',2,1,0xd9b98c,.66);const deskReturnTop=box(2.85,.09,1.2,0xffffff,4.15,1.13,-.75);deskReturnTop.material=pbr('Plaster001',2,1,0xfff6e8,.5);
+const deskTop=cyl(1.12,1.12,.09,0xffffff,3.35,1.13,.4,48);deskTop.scale.z=.58;deskTop.material=pbr('Plaster001',2,1,0xfff6e8,.5);
+// glow strip under desk
+box(2.5,.07,.06,0xffc978,4.15,.08,-.2);
+// white chair behind desk
+ball(.42,0xf7f2e8,4.35,.78,-1.75,1,.85,.9);cyl(.07,.07,.55,0xcccccc,4.35,.28,-1.75);
+// shelves with products
+for(let s=0;s<0;s++){box(1.45,.07,.34,0xe2bd8d,2.15,1.25+s*.62,-7.82);
+ for(let i=0;i<5;i++){const c=[0x26365f,0xffffff,0x555555,0xd9a7a0,0xb7793f][(i+s)%5];box(.17,.3,.17,c,1.62+i*.27,1.45+s*.62,-7.82)}}
+// blue sofa, left lounge
+const sofa=new THREE.Group();sofa.visible=false;scene.add(sofa);
+function sbox(w,h,d,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c,.98));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;sofa.add(m);return m}
+const sofaBase=sbox(3.1,.62,1.25,0xffffff,-3.1,.48,-4.6);sofaBase.material=M(0x637f8d,.98);const sofaBack=sbox(3.1,1.05,.34,0xffffff,-3.1,1.05,-5.15);sofaBack.material=M(0x637f8d,.98);
+sbox(.36,.95,1.25,0x557586,-4.62,.82,-4.6);sbox(.36,.95,1.25,0x557586,-1.58,.82,-4.6);
+ball(.34,0xffffff,-3.85,.92,-4.85,1.25,.72,.65);ball(.3,0xf3ead8,-2.75,.9,-4.9,1,.75,.65);
+ball(.24,0x4f7182,-2.05,.92,-4.85,1.5,.8,.7);
+// organic white coffee table
+const table=cyl(.85,.85,.13,0xffffff,-2.95,.48,-3.15,36);table.scale.set(1.25,1,.78);table.visible=false;
+
+ball(.17,0xd9b48f,-2.95,.63,-3.15,1,.72,1);
+// plants
+function plant(x,z,s=1){return;cyl(.24*s,.3*s,.42*s,0x3b3b3b,x,.21*s,z);
+ for(let i=0;i<22;i++){const a=i/22*Math.PI*2,h=(.8+((i*37)%40)/45)*s;
+ const leaf=new THREE.Mesh(new THREE.SphereGeometry(.09*s,10,8),M(i%3?0x4d7a4a:0x69915c,.9));
+ leaf.scale.set(.42,2.6,.16);leaf.position.set(x+Math.cos(a)*.3*s,.42*s+h/2,z+Math.sin(a)*.3*s);
+ leaf.rotation.set(Math.sin(a)*.55,0,Math.cos(a)*.55);leaf.castShadow=true;scene.add(leaf)}}
+plant(4.55,1.55,.95);plant(-4.55,-2.4,1);plant(-4.5,-6.6,.9);
+// small white side cabinet and mirror near entrance
+
+
+// detail pass from the real photos
+for(const [w,d,x,z] of [[10.2,.06,0,-8.05],[.06,14.8,-5,-2],[.06,14.8,5,-2]]){const sk=box(w,.14,d,0xffffff,x,.07,z);sk.material=pbr('Wood027',4,1,0x8a6544,.7)}
+// aircon units
+for(const [x,y,z,ry] of [[4.92,3.25,2.6,-Math.PI/2],[-2.8,2.85,-8.02,0],[3.9,3.05,-8.02,0]]){const ac=box(1.25,.34,.22,0xf4f1ea,x,y,z,ry);box(1.05,.05,.04,0xb9c0c2,x,y-.1,z+(ry?0:.13),ry)}
+// candle glow and reed diffuser on desk
+cyl(.09,.09,.22,0xfff2d8,2.72,1.28,-.15);const candle=new THREE.PointLight(0xffbe78,2.4,2.6,1.8);candle.position.set(2.72,1.5,-.15);scene.add(candle);
+cyl(.06,.07,.14,0x3d2c22,3.02,1.24,-.28);for(let i=0;i<5;i++){const st=cyl(.008,.008,.42,0x8a6a45,3.02+(i-2)*.025,1.5,-.28);st.rotation.z=(i-2)*.16}
+// papers and notebook on desk return
+box(.62,.025,.44,0xffffff,4.25,1.19,-.85,.18);box(.5,.03,.36,0xd9e4ea,4.32,1.22,-.82,-.12);
+// gift bags with red ribbons on lower shelf
+
+// cloud pillow and knot pillow
+ball(.3,0xffffff,-3.9,.98,-4.78,1.25,.72,.62);ball(.24,0xffffff,-3.62,1.08,-4.82,1,.7,.6);ball(.24,0xffffff,-4.18,1.06,-4.82,1,.7,.6);
+const knot=new THREE.Mesh(new THREE.TorusGeometry(.17,.075,12,28),M(0xf3ead8,.98));knot.position.set(-2.72,.95,-4.82);knot.rotation.set(.5,.3,.2);knot.castShadow=true;scene.add(knot);
+// tissue box on coffee table
+box(.34,.14,.2,0xe8dcc8,-2.95,.62,-3.15,.2);
+// soft contact shadows
+function contact(x,z,sx,sz,o=.2){const m=new THREE.Mesh(new THREE.CircleGeometry(1,36),new THREE.MeshBasicMaterial({color:0x2a180c,transparent:true,opacity:o,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.025,z);m.scale.set(sx,sz,1);scene.add(m)}
+contact(3.7,-.2,2.1,1.25,.18);contact(-3.1,-4.55,2.15,1.05,.2);contact(-2.95,-3.15,1.25,.8,.16);contact(4.55,1.55,.55,.55,.2);
+
+
+// downloaded CC0 models: Poly Haven sofa and potted plant
+const gltfLoader=new GLTFLoader();
+const modelCache={};let modelsPending=0;
+function placeModel(url,width,x,z,ry,tint,yBase=0){
+ modelsPending++;
+ const load=modelCache[url]||(modelCache[url]=new Promise(res=>gltfLoader.load(url,g=>res(g.scene))));
+ load.then(src=>{
+  const obj=src.clone(true);const bb=new THREE.Box3().setFromObject(obj);const size=new THREE.Vector3();bb.getSize(size);
+  const sc=width/Math.max(size.x,size.z);obj.scale.setScalar(sc);
+  const bb2=new THREE.Box3().setFromObject(obj);const c=new THREE.Vector3();bb2.getCenter(c);
+  obj.position.set(x-c.x,yBase-bb2.min.y,z-c.z);obj.rotation.y=ry;
+  obj.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;if(tint&&o.material){o.material=o.material.clone();o.material.color=new THREE.Color(tint);if(url.includes('rollershutter'))o.material.map=null}}});
+  scene.add(obj);modelsPending--;if(modelsPending<=0)document.getElementById('fallback').style.display='none';render(currentP);
+ });
+}
+placeModel('assets/models/Sofa_01/Sofa_01.gltf',3.15,-3.1,-4.75,0,0x5f7f96);
+placeModel('assets/models/potted_plant_04/potted_plant_04.gltf',0.82,4.55,1.55,.6);
+placeModel('assets/models/potted_plant_04/potted_plant_04.gltf',0.9,-4.55,-2.35,2.2);
+placeModel('assets/models/potted_plant_04/potted_plant_04.gltf',0.8,-4.5,-6.55,4.0);
+
+
+placeModel('assets/models/Shelf_01/Shelf_01.gltf',1.65,2.15,-7.72,0);
+placeModel('assets/models/modern_coffee_table_01/modern_coffee_table_01.gltf',1.75,-2.95,-3.15,.15,0xf3ead8);
+placeModel('assets/models/rollershutter_window_01/rollershutter_window_01.gltf',3.4,4.15,-8.02,0,0xd9c4a8,.75);
+placeModel('assets/models/rollershutter_window_01/rollershutter_window_01.gltf',1.7,-3.05,-8.02,0,0xc9a887,.35);
+
+
+const stops=[
+{p:0,k:'Est. 1987 · 10A Gemmill Lane',t:'Beauty Affairs, waxing and bespoke facial salon in Gemmill Lane, Singapore',l:'Scroll to walk through the salon. We made our own wax so your skin gets treated, not just waxed.',n:'Stop 01',s:'The entrance',cam:[1.15,1.62,6.9],look:[-.35,1.3,-4.6]},
+{p:.34,k:'Reception',t:'First, we look at your skin and hair.',l:'Your first wax starts with a chat. Five WaxXXX formulas, matched to your skin.',n:'Stop 02',s:'Reception desk',cam:[.75,1.55,2.9],look:[4.75,1.65,-2.35]},
+{p:.67,k:'The lounge',t:'Take a seat before your treatment.',l:'A quiet room on Gemmill Lane before your waxing or facial treatment.',n:'Stop 03',s:'The lounge',cam:[-.35,1.5,-.7],look:[-3.4,1,-4.9]},
+{p:1,k:'73 services · SGD 15 to 530',t:'Choose your treatment.',l:'Waxing for women and men, intimate waxing, and bespoke facials. Book on Fresha or WhatsApp +65 9876 2944.',n:'Stop 04',s:'Treatment menu',cam:[-2.15,1.58,-1.65],look:[3.4,1.35,-7.4]}];
+const $=id=>document.getElementById(id),clamp=v=>Math.max(0,Math.min(1,v)),smooth=t=>t*t*(3-2*t);
+let currentP=0;
+function render(p){currentP=p;
+ let a=stops[0],b=stops.at(-1);
+ for(let i=0;i<stops.length-1;i++)if(p>=stops[i].p&&p<=stops[i+1].p){a=stops[i];b=stops[i+1];break}
+ const t=smooth(clamp((p-a.p)/Math.max(.0001,b.p-a.p)));
+ camera.position.set(...a.cam.map((v,i)=>v+(b.cam[i]-v)*t));
+ camera.lookAt(...a.look.map((v,i)=>v+(b.look[i]-v)*t));
+ $('fill').style.width=(p*100)+'%';
+ let cur=stops[0];for(const s of stops)if(p>=s.p-.12)cur=s;
+ if($('title').textContent!==cur.t){$('kicker').textContent=cur.k;$('title').textContent=cur.t;$('lead').textContent=cur.l;$('stopNo').textContent=cur.n;$('stopName').textContent=cur.s}
+ renderer.render(scene,camera);
+}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();onScroll()}
+const forced=new URLSearchParams(location.search).get('p');
+function onScroll(){if(forced!==null){render(parseFloat(forced));return}
+ const tour=$('tour'),r=tour.getBoundingClientRect();render(clamp(-r.top/(tour.offsetHeight-innerHeight)))}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',resize);resize();
+requestAnimationFrame(()=>{onScroll()});
+texLoader.manager.onLoad=()=>render(currentP);
+
+document.getElementById('fallback').src=window.PHOTO_SALON_RECEPTION;document.getElementById('loungePhoto').src=window.PHOTO_SALON_LOUNGE;
+// demo interactions, web-motion standard, varied per chapter
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduceMotion)document.documentElement.classList.add('js-motion');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll('[data-chapter]').forEach(el=>io.observe(el));
+let pickFormula='',pickTreatment='';
+function summary(){
+ const parts=[];
+ if(pickFormula)parts.push('Skin: <b>'+pickFormula+'</b>');
+ if(pickTreatment)parts.push('Treatment: <b>'+pickTreatment+'</b>');
+ $('summary').innerHTML=parts.length?parts.join('<br>'):'Nothing picked yet. Tap a wax pot and a treatment above.';
+ const name=$('fname').value.trim(),day=$('fday').value.trim();
+ const lines=['Hello Beauty Affairs, I would like to book.'];
+ if(pickTreatment)lines.push('Treatment: '+pickTreatment);
+ if(pickFormula)lines.push('My skin: '+pickFormula);
+ if(day)lines.push('Preferred: '+day);
+ if(name)lines.push('Name: '+name);
+ $('waBtn').href='https://wa.me/6598762944?text='+encodeURIComponent(lines.join('\n'));
+}
+$('fname').addEventListener('input',summary);$('fday').addEventListener('input',summary);
+const formulas=[
+ ['Sensitive skin','#e8c9a8','Gentle formula for skin that reacts easily.'],
+ ['Dry skin','#d9a86f','Extra care for dry, flaky areas.'],
+ ['Coarse hair','#8a5a38','Grip for thicker, stubborn hair.'],
+ ['Fine hair','#c9d4dc','Clean lift for fine, soft hair.'],
+ ['Intimate areas','#637f8d','Made for delicate zones.']];
+$('pots').innerHTML=formulas.map(f=>'<button class="pot" data-f="'+f[0]+'"><i style="background:'+f[1]+'"></i><b>'+f[0]+'</b><span>'+f[2]+'</span></button>').join('');
+document.querySelectorAll('.pot').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pot').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pickFormula=b.dataset.f;summary()});
+const MENU={
+'Women upper':[['Shoulder','40-50min','SGD 30'],['Underarm','20min','SGD 20'],['1/2 Arm Upper','20min','SGD 45'],['1/2 Arm Lower','20min','SGD 45'],['Full Arms','20-30min','from SGD 60'],['Abdomen','30min','SGD 40'],['Upper Back','20min','SGD 45'],['Lower Back','20min','SGD 45'],['Full Back','30min','SGD 90']],
+'Women lower':[['Buttocks','15-30min','from SGD 35'],['1/2 Leg Upper','15-30min','from SGD 40'],['1/2 Leg Lower','15-20min','from SGD 40'],['Full Leg','30-45min','from SGD 80'],['Full Body','2h','SGD 480']],
+'Men upper':[['Shoulder','30min','SGD 40'],['Underarm','20min','SGD 25'],['Chest','20min','SGD 50'],['1/2 Arm Upper','30min','SGD 50'],['1/2 Arm Lower','20min','SGD 50'],['Full Arms','30-45min','from SGD 70'],['Abdomen','30min','SGD 45'],['Upper Back','30min','SGD 50'],['Lower Back','30min','SGD 50'],['Full Back','45min','SGD 100']],
+'Men lower':[['Buttocks','45min','SGD 50'],['1/2 Leg Upper','15-30min','from SGD 45'],['1/2 Leg Lower','15-20min','from SGD 45'],['Full Leg','30-45min','from SGD 75'],['Full Body Hard + Strip Wax','3h','SGD 530']],
+'Definitive':[['Definitive Facial Waxing','45min','SGD 80'],['Superfood Facial Waxing','1h 30min','SGD 130'],['Upper Lip','10min','SGD 20'],['Moustache','20min','SGD 30'],['Beard','30min','SGD 40'],['Feet and Toes','20min','SGD 20'],['Hands and Fingers','20min','SGD 20'],['Hair Line','15min','SGD 30'],['Eyebrows','10min','SGD 18'],['Nape','15min','SGD 25'],['Nipples','10min','SGD 15'],['Ear Lobes','10min','SGD 15'],['Nostrils','10min','SGD 18']],
+'Intimate':[['Bikini Line','10min','SGD 35'],['Hi-Lo Bikini','15min','SGD 45'],['Definitive Shapes','30min','SGD 55'],['Full Brazilian Wax','30min','SGD 65'],['Full Brazilian Wax + Post-Wax Mask','45min','SGD 85'],['Full Boyzilian Wax','30min','SGD 95'],['Full Boyzilian Wax + Post-Wax Mask','45min','SGD 115'],['Full Boyzilian Wax with crack','1h','SGD 120'],['Butt Crack Wax','15min','SGD 25'],['Post-Wax Mask','15min','SGD 20']],
+'Facial':[['Bespoke Facial Treatment','1h 45min','SGD 300'],['Express Mini Facial','30min','SGD 55'],['Hydra-Fresh Facial','35min','SGD 140'],['Extreme Clarity Treatment','1h 35min','SGD 120'],['Skin Reset Facial','1h 35min','SGD 180'],['Aromatherapy Boost Facial','1h 15min','SGD 130'],['Collagen Boost Anti-Aging Facial','1h 35min','SGD 160'],['Ultrasound Neck Treatment','1h 15min','SGD 180'],['Soli-Tune LumiLift','1h 35min','SGD 280'],['Soli-Tune LumiFacial','1h 35min','SGD 280'],['Oxycura Oxygen Treatment','1h 35min','SGD 280']]};
+const cats=Object.keys(MENU);
+$('tabs').innerHTML=cats.map((c,i)=>'<button class="tab'+(i==0?' sel':'')+'" data-c="'+c+'">'+c+'</button>').join('');
+function showMenu(cat){
+ $('menurows').innerHTML=MENU[cat].map((r,i)=>'<button class="row stamp" style="animation-delay:'+(i*45)+'ms" data-t="'+r[0]+', '+r[1]+', '+r[2]+'"><span><b>'+r[0]+'</b><small>'+cat+'</small></span><span class="dur">'+r[1]+'</span><span class="price">'+r[2]+'</span></button>').join('');
+ document.querySelectorAll('.row').forEach(b=>b.onclick=()=>{document.querySelectorAll('.row').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pickTreatment=b.dataset.t;summary()});
+}
+showMenu(cats[0]);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');showMenu(b.dataset.c)});
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{pickTreatment=b.dataset.pick;summary();document.getElementById('booking').scrollIntoView({behavior:reduceMotion?'auto':'smooth'})});
+const FAQS=[
+ ['How do I book?','Book instantly on Fresha, or send your booking note on WhatsApp to +65 9876 2944. The salon replies during opening hours, Monday to Friday 11.00 to 21.00 and Saturday 11.00 to 18.00.'],
+ ['What makes the wax different?','Beauty Affairs formulates its own WaxXXX wax in five formulas matched to skin and hair type, so your skin gets treated, not just waxed. Tell us about your skin when you book and the right formula is ready.'],
+ ['Where is the salon?','10A Gemmill Lane, Singapore 069251, in the Club Street area near Telok Ayer.'],
+ ['How much is a Brazilian wax?','Full Brazilian Wax is SGD 65 for 30 minutes, or SGD 85 with a post-wax mask for 45 minutes. Full Boyzilian Wax is SGD 95, or SGD 115 with the mask.']];
+$('faq').innerHTML=FAQS.map(f=>'<div class="q"><button>'+f[0]+'<span>See answer</span></button><div class="a"><div><p>'+f[1]+'</p></div></div></div>').join('');
+document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>{const q=b.parentElement,open=q.classList.contains('open');document.querySelectorAll('.q').forEach(x=>{x.classList.remove('open');x.querySelector('span').textContent='See answer'});if(!open){q.classList.add('open');b.querySelector('span').textContent='Close'}});
+summary();
+</script></body></html>
