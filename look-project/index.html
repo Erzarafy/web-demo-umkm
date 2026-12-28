@@ -195,6 +195,7 @@ input.shake{animation:shake .32s ease 2;border-color:#b3261e}
 .venue figure img{will-change:transform}
 @media(max-width:760px){.gold-thread{left:2px;width:28px;opacity:.65}}
 @media(prefers-reduced-motion:reduce){.gold-thread{display:none}.foil{color:var(--gold);background:none}.venue figure:before,.venue figure:after{display:none}}
+footer{padding-bottom:130px}
 </style>
 </head>
 <body>
@@ -288,7 +289,7 @@ if(!reduce)document.documentElement.classList.add('js-motion');
 var chapters=[].slice.call(document.querySelectorAll('[data-chapter]'));
 var progs=[].slice.call(document.querySelectorAll('[data-prog]'));
 function update(){
- var mid=innerHeight*0.55,active=0;
+ var mid=innerHeight*0.55,active=(window.__lastChapter||0);
  chapters.forEach(function(ch){
   var r=ch.getBoundingClientRect();
   var total=Math.max(1,ch.offsetHeight-innerHeight);
@@ -322,7 +323,7 @@ function update(){
     el.style.setProperty('--curtain',e.toFixed(3));
    }
   });
-  if(r.top<=mid&&r.bottom>=mid)active=+ch.dataset.chapter;
+  if(r.top<=mid&&r.bottom>=mid){active=+ch.dataset.chapter;window.__lastChapter=active}
  });
  progs.forEach(function(el,i){el.classList.toggle('on',i<=active)});
  var quests=['Quest: buka Buku RAB','Quest: kunci harga per tamu','Quest: bandingkan paket','Quest: buka pintu venue','Quest: pilih Wedding Expert'];
