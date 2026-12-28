@@ -305,10 +305,10 @@ const builders={
    model.position.set(-center.x*scale,-center.y*scale,-center.z*scale);
    model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
     if(o.material){o.material=o.material.clone();o.material.color=new THREE.Color(0x8a8a8a);o.material.roughness=.92;}}});
-   const holder=new THREE.Group();holder.add(model);holder.rotation.set(-.35,.5,0);g.add(holder);
+   registerTint(model);applyLeather();const holder=new THREE.Group();holder.add(model);holder.rotation.set(-.35,.5,0);g.add(holder);
   });
   return g;},
- card(){const g=new THREE.Group();const pm=productMat('assets/tex-card.jpg');
+ card(){const g=new THREE.Group();const pm=new THREE.MeshStandardMaterial({color:0x4a2c1c,bumpMap:photoTex('assets/tex-card.jpg'),bumpScale:.012,roughness:.93});
   const base=bentPanel(4.6,3.2,.4,pm);g.add(base);
   const back=bentPanel(4.6,3.2,.4,pm);back.position.z=-.22;g.add(back);
   for(const [y,bend] of [[.75,.5],[-.05,.55]]){
@@ -474,7 +474,13 @@ const builders={
   stitchesRect(g,1.9,5.5,.16,.26);return g;}
 };
 const models={};let current=null;
-for(const p of PRODUCTS){models[p.id]=builders[p.id]();models[p.id].visible=false;scene.add(models[p.id]);}
+const tintMats=[];
+function registerTint(root){root.traverse(o=>{if(!o.isMesh)return;
+ const mats=Array.isArray(o.material)?o.material:[o.material];
+ for(const m of mats){if(!m||!m.color||m===metal||m===brass||m===dark||m===stitchMat||m===edgeMat)continue;
+  if(tintMats.some(t=>t.m===m))continue;
+  tintMats.push({m,base:m.color.clone(),map:m.map||null});}});}
+for(const p of PRODUCTS){models[p.id]=builders[p.id]();models[p.id].visible=false;scene.add(models[p.id]);if(p.id!=='strap')registerTint(models[p.id]);}
 let state={product:'strap',leather:0,thread:0};
 function applyLeather(){
  const l=LEATHERS[state.leather];
@@ -488,6 +494,9 @@ function applyLeather(){
   strap.userData.photoMats[1].map=photo?aquaShort:textures[l.kind];
   strap.userData.photoMats.forEach(m=>{m.color.set(photo?'#ffffff':l.color);m.needsUpdate=true;});}
  photoMats.forEach(m=>{m.color.set(state.leather===0?'#ffffff':l.color);m.needsUpdate=true;});
+ tintMats.forEach(t=>{if(state.leather===0){t.m.color.copy(t.base);t.m.map=t.map;}
+  else{t.m.color.set(l.color);t.m.map=textures[l.kind];t.m.bumpMap=textures[l.kind];}
+  t.m.needsUpdate=true;});
  leatherMat.needsUpdate=true;leatherMat2.needsUpdate=true;
 }
 window.refreshSummary=function(){
@@ -500,7 +509,7 @@ window.refreshSummary=function(){
 };
 window.selectProduct=function(id){state.product=id;
  if(id==='arowana'&&state.leather!==4)window.selectLeather(4);
- if(id==='strap'&&state.leather===4)window.selectLeather(0);
+ if(id==='strap'&&state.leather===4)window.selectLeather(parseInt(params.get('leather')||'0'));
  for(const k in models)models[k].visible=k===id;current=models[id];
  document.querySelectorAll('#picker button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
  document.getElementById('fPiece').value=id;window.refreshSummary();};
@@ -513,7 +522,7 @@ window.selectThread=function(i){state.thread=i;const t=THREADS[i];
  document.querySelectorAll('#threads button').forEach((b,j)=>b.classList.toggle('active',j===i));
  document.getElementById('fThread').value=i;window.refreshSummary();};
 const params=new URLSearchParams(location.search);if(params.get('shot'))document.body.classList.add('shot');
-window.selectLeather(0);window.selectThread(0);
+window.selectLeather(parseInt(params.get('leather')||'0'));window.selectThread(0);
 window.selectProduct(params.get('model')||'strap');
 
 let dragging=false,lastX=0,lastY=0,targetY=-.24,targetX=-.05,auto=true,visible=true;
