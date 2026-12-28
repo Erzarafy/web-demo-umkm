@@ -169,8 +169,8 @@ WhatsApp <b>+65 9876 2944</b>
 </section>
 </main>
 <footer>Beauty Affairs, waxing and bespoke facial salon in Gemmill Lane, Singapore. Menu and prices from Fresha, checked 28 December 2026. Demo by <a href="https://webgampang.com">WebGampang</a>, not for official use.</footer>
-<script src="assets/pbr-data.js?v=20261228b"></script><script src="assets/salon-reception.jpg.js?v=20261228b"></script><script src="assets/salon-lounge.jpg.js?v=20261228b"></script>
-<script type="importmap">{"imports":{"three":"./assets/three.module.min.js?v=20261228b"}}</script>
+<script src="assets/pbr-data.js?v=20261228c"></script><script src="assets/salon-reception.jpg.js?v=20261228c"></script><script src="assets/salon-lounge.jpg.js?v=20261228c"></script>
+<script type="importmap">{"imports":{"three":"./assets/three.module.min.js?v=20261228c"}}</script>
 <script type="module">
 import * as THREE from 'three';
 // CSP live memblokir fetch data:, jadi buffer model di-decode lokal tanpa jaringan
@@ -185,7 +185,7 @@ window.fetch=(u,...a)=>{
  return __origFetch(u,...a);
 };
 
-import {GLTFLoader} from './assets/GLTFLoader.js?v=20261228b';
+import {GLTFLoader} from './assets/GLTFLoader.js?v=20261228c';
 const stage=document.getElementById('stage');
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:2));
@@ -209,7 +209,7 @@ const floor=new THREE.Mesh(new THREE.PlaneGeometry(10.4,15),pbr('WoodFloor051',2
 // walls and ceiling
 const backWall=box(10.4,3.8,.18,0xffffff,0,1.9,-8.2);backWall.material=pbr('Plaster001',4,1.4,0xf6e7cb,.96);const leftWall=box(.18,3.8,15,0xffffff,-5.1,1.9,-2);leftWall.material=pbr('Plaster001',5,1.4,0xf6e7cb,.96);const rightWall=box(.18,3.8,15,0xffffff,5.1,1.9,-2);rightWall.material=pbr('Plaster001',5,1.4,0xf6e7cb,.96);const ceil=box(10.4,.16,15,0xffffff,0,3.82,-2);ceil.material=pbr('Plaster001',5,6,0xfbf0dc,.96);
 // grey-blue accent panel behind shelves
-box(1.7,3.8,.08,0x9fb0ba,2.15,1.9,-8.05);
+box(2.5,2.85,.06,0x2c3d63,2.15,1.42,-8.06);
 // ceiling beams, dark timber like the photos
 for(const z of [3.4,1.7,0,-1.7,-3.4,-5.1]){const b=box(10.2,.24,.3,0xffffff,0,3.58,z);b.material=pbr('Wood027',4,1,0xb98a62,.74)}
 // track lights
@@ -261,7 +261,14 @@ plant(4.55,1.55,.95);plant(-4.55,-2.4,1);plant(-4.5,-6.6,.9);
 // detail pass from the real photos
 for(const [w,d,x,z] of [[10.2,.06,0,-8.05],[.06,14.8,-5,-2],[.06,14.8,5,-2]]){const sk=box(w,.14,d,0xffffff,x,.07,z);sk.material=pbr('Wood027',4,1,0x8a6544,.7)}
 // aircon units
-for(const [x,y,z,ry] of [[4.92,3.25,2.6,-Math.PI/2],[-2.8,2.85,-8.02,0],[3.9,3.05,-8.02,0]]){const ac=box(1.25,.34,.22,0xf4f1ea,x,y,z,ry);box(1.05,.05,.04,0xb9c0c2,x,y-.1,z+(ry?0:.13),ry)}
+for(const [x,y,z,ry] of [[4.9,3.25,2.6,-Math.PI/2],[-2.8,2.9,-7.98,0],[3.9,3.1,-7.98,0]]){
+ const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(1.3,.36,.24),M(0xf7f4ee,.35));body.castShadow=true;g.add(body);
+ const panel=new THREE.Mesh(new THREE.BoxGeometry(1.22,.2,.03),M(0xffffff,.25));panel.position.set(0,.05,.125);g.add(panel);
+ for(let i=0;i<4;i++){const slat=new THREE.Mesh(new THREE.BoxGeometry(1.12,.018,.02),M(0x9aa4a8,.5));slat.position.set(0,-.06-i*.035,.13);g.add(slat)}
+ const flap=new THREE.Mesh(new THREE.BoxGeometry(1.16,.1,.02),M(0xe9e4da,.4));flap.position.set(0,-.2,.1);flap.rotation.x=.5;g.add(flap);
+ const led=new THREE.Mesh(new THREE.CircleGeometry(.014,12),new THREE.MeshBasicMaterial({color:0x7fd08a}));led.position.set(.52,-.12,.14);g.add(led);
+}
 // candle glow and reed diffuser on desk
 cyl(.09,.09,.22,0xfff2d8,2.72,1.28,-.15);const candle=new THREE.PointLight(0xffbe78,2.4,2.6,1.8);candle.position.set(2.72,1.5,-.15);scene.add(candle);
 cyl(.06,.07,.14,0x3d2c22,3.02,1.24,-.28);for(let i=0;i<5;i++){const st=cyl(.008,.008,.42,0x8a6a45,3.02+(i-2)*.025,1.5,-.28);st.rotation.z=(i-2)*.16}
@@ -284,7 +291,7 @@ const gltfLoader=new GLTFLoader();
 const modelCache={};let modelsPending=0;
 function placeModel(url,width,x,z,ry,tint,yBase=0){
  modelsPending++;
- const load=modelCache[url]||(modelCache[url]=new Promise(res=>{const tryLoad=n=>gltfLoader.load(url+'?v=20261228b'+n,g=>res(g.scene),undefined,()=>{if(n<2)setTimeout(()=>tryLoad(n+1),800);else res(null)});tryLoad(0)}));
+ const load=modelCache[url]||(modelCache[url]=new Promise(res=>{const tryLoad=n=>gltfLoader.load(url+'?v=20261228c'+n,g=>res(g.scene),undefined,()=>{if(n<2)setTimeout(()=>tryLoad(n+1),800);else res(null)});tryLoad(0)}));
  load.then(src=>{if(!src){modelsPending--;return}
   const obj=src.clone(true);const bb=new THREE.Box3().setFromObject(obj);const size=new THREE.Vector3();bb.getSize(size);
   const sc=width/Math.max(size.x,size.z);obj.scale.setScalar(sc);
@@ -300,17 +307,46 @@ placeModel('assets/models/potted_plant_04/potted_plant_04.gltf',0.9,-4.55,-2.35,
 placeModel('assets/models/potted_plant_04/potted_plant_04.gltf',0.8,-4.5,-6.55,4.0);
 
 
-placeModel('assets/models/Shelf_01/Shelf_01.gltf',1.65,2.15,-7.72,0);
+
+
+// modern white product wall with WaxXXX pots, replaces old empty shelf
+(function(){
+ const g=new THREE.Group();g.position.set(2.15,0,-7.82);scene.add(g);
+ const white=M(0xf8f3e8,.4),gold=M(0xc9a15f,.35);
+ const back=new THREE.Mesh(new THREE.BoxGeometry(2.3,2.5,.08),M(0xefe3cf,.6));back.position.y=1.35;back.receiveShadow=true;g.add(back);
+ for(const sx of [-1.12,1.12]){const side=new THREE.Mesh(new THREE.BoxGeometry(.07,2.5,.42),white);side.position.set(sx,1.35,.18);side.castShadow=true;g.add(side)}
+ const top=new THREE.Mesh(new THREE.BoxGeometry(2.32,.08,.44),white);top.position.set(0,2.62,.18);g.add(top);
+ const signC=document.createElement('canvas');signC.width=512;signC.height=104;const sg=signC.getContext('2d');sg.fillStyle='#1d2b4f';sg.fillRect(0,0,512,104);sg.fillStyle='#e5bd83';sg.font='700 54px Georgia';sg.textAlign='center';sg.fillText('WaxXXX',256,70);
+ const sign=new THREE.Mesh(new THREE.BoxGeometry(1.5,.3,.04),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(signC),roughness:.4}));sign.position.set(0,2.38,.24);g.add(sign);
+ const potColors=[0xe8c9a8,0xd9a86f,0x8a5a38,0xc9d4dc,0x637f8d];
+ for(let row=0;row<3;row++){
+  const y=.62+row*.58;
+  const shelf=new THREE.Mesh(new THREE.BoxGeometry(2.18,.05,.4),white);shelf.position.set(0,y,.18);shelf.castShadow=shelf.receiveShadow=true;g.add(shelf);
+  const trim=new THREE.Mesh(new THREE.BoxGeometry(2.18,.025,.02),gold);trim.position.set(0,y-.01,.39);g.add(trim);
+  for(let i=0;i<5;i++){
+   const px=-.84+i*.42;
+   const pot=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.24,28),M(potColors[(i+row)%5],.45));
+   pot.position.set(px,y+.15,.18);pot.castShadow=true;g.add(pot);
+   const lid=new THREE.Mesh(new THREE.CylinderGeometry(.135,.135,.045,28),M(0xffffff,.3));
+   lid.position.set(px,y+.29,.18);g.add(lid);
+   const label=new THREE.Mesh(new THREE.BoxGeometry(.15,.1,.012),M(0xffffff,.5));
+   label.position.set(px,y+.15,.315);g.add(label);
+  }
+ }
+ const base=new THREE.Mesh(new THREE.BoxGeometry(2.3,.34,.44),M(0x1d2b4f,.5));base.position.set(0,.17,.18);base.castShadow=true;g.add(base);
+ for(let i=0;i<3;i++){const bag=new THREE.Mesh(new THREE.BoxGeometry(.3,.36,.14),M(0xffffff,.6));bag.position.set(-.6+i*.6,.52,.48);bag.castShadow=true;g.add(bag);
+  const rib=new THREE.Mesh(new THREE.BoxGeometry(.05,.36,.15),M(0xb23a3a,.5));rib.position.copy(bag.position);g.add(rib)}
+})();
 placeModel('assets/models/modern_coffee_table_01/modern_coffee_table_01.gltf',1.75,-2.95,-3.15,.15,0xf3ead8);
-placeModel('assets/models/rollershutter_window_01/rollershutter_window_01.gltf',3.4,4.15,-8.02,0,0xd9c4a8,.75);
-placeModel('assets/models/rollershutter_window_01/rollershutter_window_01.gltf',1.7,-3.05,-8.02,0,0xc9a887,.35);
+
+placeModel('assets/models/rollershutter_window_01/rollershutter_window_01.gltf',1.5,-3.05,-7.86,0,0xc9a887,.35);
 
 
 const stops=[
 {p:0,k:'Est. 1987 · 10A Gemmill Lane',t:'Beauty Affairs, waxing and bespoke facial salon in Gemmill Lane, Singapore',l:'Scroll to walk through the salon. We made our own wax so your skin gets treated, not just waxed.',n:'Stop 01',s:'The entrance',cam:[1.15,1.62,6.9],look:[-.35,1.3,-4.6]},
 {p:.34,k:'Reception',t:'First, we look at your skin and hair.',l:'Your first wax starts with a chat. Five WaxXXX formulas, matched to your skin.',n:'Stop 02',s:'Reception desk',cam:[.75,1.55,2.9],look:[4.75,1.65,-2.35]},
 {p:.67,k:'The lounge',t:'Take a seat before your treatment.',l:'A quiet room on Gemmill Lane before your waxing or facial treatment.',n:'Stop 03',s:'The lounge',cam:[-.35,1.5,-.7],look:[-3.4,1,-4.9]},
-{p:1,k:'73 services · SGD 15 to 530',t:'Choose your treatment.',l:'Waxing for women and men, intimate waxing, and bespoke facials. Book on Fresha or WhatsApp +65 9876 2944.',n:'Stop 04',s:'Treatment menu',cam:[-2.15,1.58,-1.65],look:[3.4,1.35,-7.4]}];
+{p:1,k:'Waxing and facials · SGD 15 to 530',t:'Choose your treatment.',l:'Waxing for women and men, intimate waxing, and bespoke facials. Book on Fresha or WhatsApp +65 9876 2944.',n:'Stop 04',s:'Treatment menu',cam:[-.55,1.55,-2.3],look:[2.15,1.3,-7.8]}];
 const $=id=>document.getElementById(id),clamp=v=>Math.max(0,Math.min(1,v)),smooth=t=>t*t*(3-2*t);
 let currentP=0;
 function render(p){currentP=p;
