@@ -176,8 +176,9 @@ import * as THREE from 'three';
 // CSP live memblokir fetch data:, jadi buffer model di-decode lokal tanpa jaringan
 const __origFetch=window.fetch.bind(window);
 window.fetch=(u,...a)=>{
- if(typeof u==='string'&&u.startsWith('data:')){
-  const b64=u.slice(u.indexOf(',')+1),bin=atob(b64),bytes=new Uint8Array(bin.length);
+ const url=typeof u==='string'?u:(u&&u.url)||'';
+ if(url.startsWith('data:')){
+  const b64=url.slice(url.indexOf(',')+1),bin=atob(b64),bytes=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   return Promise.resolve(new Response(bytes.buffer,{status:200}));
  }
