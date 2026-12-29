@@ -127,6 +127,12 @@ body.shot #studio{padding:0}body.shot .studioGrid{grid-template-columns:1fr}body
  footer{flex-direction:column;gap:8px;padding-bottom:76px}
  .wm{font-size:11px;padding:7px 11px;right:10px;bottom:10px}
 }
+
+.heroSlider{aspect-ratio:1400/933}
+.heroSlider .slide{position:absolute;inset:0}
+.heroSlider .slide.on{position:absolute}
+.heroSlider .slide img{height:100%}
+@media(max-width:820px){.heroSlider{aspect-ratio:4/3}.heroSlider .slide img{height:100%}}
 </style></head><body>
 <nav><a class="brand" href="#top"><img src="img/logo.jpg" alt="Cattlehide Singapore logo">Cattlehide Singapore</a>
 <div class="links"><a href="#catalogue">Catalogue</a><a href="#pricelist">Pricelist</a><a href="#order">Order</a><a href="#faq">Questions</a></div></nav>
