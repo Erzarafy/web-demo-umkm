@@ -277,6 +277,16 @@ html{scroll-snap-type:y proximity}
  .venue figure:before,.venue figure:after{transform:scaleX(0)}
  button:after,.btn:after{display:none}
 }
+
+/* mobile scroll biasa, keputusan Erza 29 Des */
+@media(max-width:760px){
+ html{scroll-snap-type:none}
+ .chapter,.final,.faq,footer{scroll-snap-align:none;scroll-snap-stop:normal}
+ .js-motion .chapter{height:auto!important}
+ .js-motion .scene{height:auto;min-height:0;padding:76px 20px 44px}
+ .final{min-height:0;padding:64px 20px 72px}
+ .faq{padding:56px 20px 40px}
+}
 </style>
 </head>
 <body>
