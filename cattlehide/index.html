@@ -61,28 +61,18 @@ body.shot #studio{padding:0}body.shot .studioGrid{grid-template-columns:1fr}body
 .priceGrid{grid-template-columns:1fr 1fr}.studioGrid,.order,.warranty{grid-template-columns:1fr}#stage{height:520px}.warranty img{height:420px}}
 </style></head><body>
 <nav><a class="brand" href="#top"><img src="img/logo.jpg" alt="Cattlehide Singapore logo">Cattlehide Singapore</a>
-<div class="links"><a href="#catalogue">Catalogue</a><a href="#studio">3D studio</a><a href="#pricelist">Pricelist</a><a href="#order">Order</a><a href="#faq">Questions</a></div></nav>
+<div class="links"><a href="#catalogue">Catalogue</a><a href="#pricelist">Pricelist</a><a href="#order">Order</a><a href="#faq">Questions</a></div></nav>
 
 <header class="hero" id="top"><div class="since">ONE CRAFTER. ONE PAIR OF HANDS.</div>
 <h1>Cattlehide Singapore, bespoke leather made by hand in Singapore</h1>
 <p>Send a photo, a sketch, or a wild idea. Since 2016, each watch strap, wallet, card holder and key fob has been cut and saddle stitched to order by a single independent crafter.</p>
-<a class="cta" href="#studio">Try the 3D studio</a><a class="cta ghost" href="#catalogue">See the catalogue</a></header>
+<a class="cta" href="#order">Commission a piece</a><a class="cta ghost" href="#catalogue">See the catalogue</a></header>
 <div class="heroImg"><img src="img/arowana.jpg" alt="Bespoke Arowana Wallet in Buttero Firecracker Red leather by Cattlehide Singapore"><div class="stamp">Lifetime warranty</div></div>
 
 <section id="catalogue" class="reveal"><h2>The catalogue, without the screenshot hunt</h2>
-<p class="sub">The arowana proves the craft. These are the pieces customers order every week. Tap any piece and it opens in the 3D studio below, ready to customise.</p>
+<p class="sub">The arowana proves the craft. These are the pieces customers order every week. Tap any piece and it fills the order form below, ready to customise.</p>
 <div id="rows"></div></section>
 
-<section id="studio" class="studio"><h2>The 3D studio</h2>
-<p class="sub">Every core piece, modelled in 3D. Drag to turn it over, change the leather and thread, and watch the order summary follow. Matte leather, like the real thing, no plastic shine.</p>
-<div class="studioGrid">
-<div id="stage"><div class="stageHint">Drag to turn it over</div></div>
-<div>
-<div class="picker" id="picker"></div>
-<div class="opt"><h3>Leather</h3><div id="leathers"></div></div>
-<div class="opt"><h3>Thread</h3><div id="threads"></div></div>
-<div class="summaryBox"><b id="sumTitle">Watch Strap</b><span id="sumText"></span></div>
-</div></div></section>
 
 <section id="pricelist" class="reveal"><h2>Bespoke pricelist</h2>
 <p class="sub">Non exotic and exotic prices from the pinned pricelist, no longer buried in an Instagram carousel. Ready stock pieces are priced separately in the catalogue above.</p>
@@ -109,7 +99,7 @@ body.shot #studio{padding:0}body.shot .studioGrid{grid-template-columns:1fr}body
 <a class="cta" href="#order">Commission a piece</a></div></section>
 
 <section id="faq" class="faq reveal"><h2>Questions, answered plainly</h2>
-<details><summary>How do I order a bespoke leather piece in Singapore?<span>Lihat jawaban</span></summary><p>Choose the piece, leather and thread in the 3D studio, copy the order summary, and send it by Instagram DM to @cattlehide. You receive a quote before work begins.</p></details>
+<details><summary>How do I order a bespoke leather piece in Singapore?<span>Lihat jawaban</span></summary><p>Choose the piece, leather and thread in the order form, copy the order summary, and send it by Instagram DM to @cattlehide. You receive a quote before work begins.</p></details>
 <details><summary>How long does a handmade watch strap take?<span>Lihat jawaban</span></summary><p>Current lead time is about 3 weeks, because one independent crafter cuts and saddle stitches every piece by hand.</p></details>
 <details><summary>Which leathers can I choose?<span>Lihat jawaban</span></summary><p>Non exotic cowhide and calfskin, exotic crocodile and ostrich leg, plus Cordura and batik cloth, with your choice of thread, stitch style, rivets and stamping.</p></details>
 <details><summary>Is there a warranty?<span>Lihat jawaban</span></summary><p>Yes. Cattlehide pieces carry a lifetime warranty, handled by the maker in Singapore.</p></details>
@@ -120,14 +110,14 @@ body.shot #studio{padding:0}body.shot .studioGrid{grid-template-columns:1fr}body
 <script>
 const PRODUCTS=[
  {id:'strap',name:'Watch Strap',desc:'Saddle stitched, tapered to your watch, Zermatt lining.',price:'210 / 270',note:'bespoke pricelist',img:'img/ready1.jpg'},
- {id:'bifold',name:'Bifold Wallet 6C',desc:'Six card slots and cash, folded edges that resist fraying.',price:'900 / 1500',note:'bespoke pricelist',img:'img/slim.jpg'},
- {id:'card',name:'Card Holder 4C',desc:'Four cards, ultra slim pockets, made to disappear in a pocket.',price:'290 / 550',note:'bespoke pricelist',img:'img/strap1.jpg'},
- {id:'keyfob',name:'Car Key Fob',desc:'Shaped to your car key, solid metal hardware, painted edges.',price:'230 / 330',note:'bespoke pricelist',img:'img/strap1.jpg'},
- {id:'passport',name:'Passport Sleeve',desc:'FirstClass and Ultra Slim sleeves for passport, cards and tickets.',price:'SGD150 to 250',note:'ready stock range',img:'img/ready2.jpg'},
- {id:'pouch',name:'Aurelius Eleganté Pouch',desc:'Curved snap pouch for cards, coins, cash and keys.',price:'SGD70 to 90',note:'ready stock range',img:'img/slim.jpg'},
+ {id:'bifold',name:'Bifold Wallet 6C',desc:'Six card slots and cash, folded edges that resist fraying.',price:'900 / 1500',note:'bespoke pricelist',img:'img/produk-bifold.jpg'},
+ {id:'card',name:'Card Holder 4C',desc:'Four cards, ultra slim pockets, made to disappear in a pocket.',price:'290 / 550',note:'bespoke pricelist',img:'img/produk-card.jpg'},
+ {id:'keyfob',name:'Car Key Fob',desc:'Shaped to your car key, solid metal hardware, painted edges.',price:'230 / 330',note:'bespoke pricelist',img:'img/produk-keyfob.jpg'},
+ {id:'passport',name:'Passport Sleeve',desc:'FirstClass and Ultra Slim sleeves for passport, cards and tickets.',price:'SGD150 to 250',note:'ready stock range',img:'img/produk-passport.jpg'},
+ {id:'pouch',name:'Aurelius Eleganté Pouch',desc:'Curved snap pouch for cards, coins, cash and keys.',price:'SGD70 to 90',note:'ready stock range',img:'img/produk-pouch.jpg'},
  {id:'arowana',name:'Bespoke Arowana Wallet',desc:'The signature piece. Individual scales, zip along the back.',price:'By quote',note:'bespoke commission',img:'img/arowana.jpg'},
- {id:'airpods',name:'AirPods Leather Case',desc:'Moulded leather case for AirPods and AirPods Pro.',price:'SGD70',note:'ready stock',img:'img/ready2.jpg'},
- {id:'bracelet',name:'Leather Bracelet',desc:'Exotic and plain leather bracelets, made to wrist size.',price:'SGD50 to 110',note:'ready stock range',img:'img/strap2.jpg'},
+ {id:'airpods',name:'AirPods Leather Case',desc:'Moulded leather case for AirPods and AirPods Pro.',price:'SGD70',note:'ready stock',img:'img/produk-airpods.jpg'},
+ {id:'bracelet',name:'Leather Bracelet',desc:'Exotic and plain leather bracelets, made to wrist size.',price:'SGD50 to 110',note:'ready stock range',img:'img/produk-bracelet.jpg'},
  {id:'bookmark',name:'The Dot Bookmark',desc:'A small leather bookmark for the modern reader.',price:'SGD20',note:'ready stock',img:'img/ready1.jpg'}
 ];
 const LEATHERS=[
@@ -140,16 +130,8 @@ const THREADS=[{name:'No visible stitch',color:null},{name:'Cream',color:'#f4ead
 const rows=document.getElementById('rows');
 PRODUCTS.forEach(p=>{const el=document.createElement('article');el.className='row';el.tabIndex=0;
  el.innerHTML=`<img src="${p.img}" alt="${p.name} by Cattlehide Singapore"><div><h3>${p.name}</h3><p>${p.desc}</p></div><b>${p.price}<small>${p.note}</small></b>`;
- el.onclick=()=>{window.selectProduct(p.id);document.getElementById('studio').scrollIntoView({behavior:'smooth'});};
+ el.onclick=()=>{window.selectProduct(p.id);document.getElementById('order').scrollIntoView({behavior:'smooth'});};
  rows.appendChild(el);});
-const picker=document.getElementById('picker');
-PRODUCTS.forEach(p=>{const b=document.createElement('button');b.textContent=p.name;b.dataset.id=p.id;
- b.onclick=()=>window.selectProduct(p.id);picker.appendChild(b);});
-const leathersEl=document.getElementById('leathers');
-LEATHERS.forEach((l,i)=>{const b=document.createElement('button');b.className='swatch';b.title=l.name;b.setAttribute('aria-label',l.name);
- b.style.background=l.color;b.onclick=()=>window.selectLeather(i);leathersEl.appendChild(b);});
-const threadsEl=document.getElementById('threads');
-THREADS.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t.name;b.onclick=()=>window.selectThread(i);threadsEl.appendChild(b);});
 const fPiece=document.getElementById('fPiece'),fLeather=document.getElementById('fLeather'),fThread=document.getElementById('fThread'),fNote=document.getElementById('fNote');
 PRODUCTS.forEach(p=>fPiece.add(new Option(p.name,p.id)));
 LEATHERS.forEach((l,i)=>fLeather.add(new Option(l.name,i)));
@@ -164,11 +146,21 @@ document.getElementById('copyBtn').onclick=async()=>{
  catch(e){document.getElementById('copyMsg').textContent='Copy failed in this browser. Select the summary text manually.';}};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+let state={product:'strap',leather:0,thread:0};
+window.refreshSummary=function(){
+ const p=PRODUCTS.find(x=>x.id===state.product),l=LEATHERS[state.leather],t=THREADS[state.thread];
+ const note=document.getElementById('fNote').value.trim();
+ document.getElementById('orderBox').innerHTML=
+  `<b>Order summary</b>\nPiece: ${p.name}\nLeather: ${l.name}\nThread: ${t.name}\nPrice guide: ${p.price} (${p.note})${note?`\nMy idea: ${note}`:''}\n\nHi Cattlehide, I would like to commission this piece. Please send me a quote.`;};
+window.selectProduct=function(id){state.product=id;fPiece.value=id;window.refreshSummary();};
+window.selectLeather=function(i){state.leather=i;fLeather.value=i;window.refreshSummary();};
+window.selectThread=function(i){state.thread=i;fThread.value=i;window.refreshSummary();};
+window.refreshSummary();
 document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{
  d.querySelector('summary span').textContent=d.open?'Tutup':'Lihat jawaban';}));
 </script>
 
-<script type="importmap">{"imports":{"three":"./assets/three.module.min.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from './assets/GLTFLoader.js';
