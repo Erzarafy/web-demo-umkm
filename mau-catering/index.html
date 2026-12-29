@@ -426,7 +426,7 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: redu
   scrollTrigger:{trigger:'#menu',start:'top 65%'}});
  gsap.from('.menulist li',{x:44,opacity:0,duration:.55,stagger:.06,ease:'power2.out',
   scrollTrigger:{trigger:'#menu',start:'top 55%'}});
- gsap.from('.region',{x:i=>(i-1)*90,opacity:0,duration:.85,stagger:.12,ease:'power3.out',
+ gsap.from('.region',{y:44,opacity:0,duration:.85,stagger:.12,ease:'power3.out',
   scrollTrigger:{trigger:'#kawasan',start:'top 65%'}});
  gsap.from('.summary',{scale:.92,rotation:-1.5,opacity:0,duration:.8,ease:'back.out(1.6)',
   scrollTrigger:{trigger:'#semak',start:'top 60%'}});
