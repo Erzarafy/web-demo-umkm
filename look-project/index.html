@@ -205,6 +205,35 @@ html{scroll-snap-type:y proximity}
 .faq{scroll-snap-align:start}
 @media(max-width:760px){.js-motion .chapter{height:100svh!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}.js-motion .chapter{height:auto!important}}
+
+/* mobile fit satu halaman, hasil analisa video HP Erza */
+[data-step]{transition:none}
+@media(max-width:760px){
+ header{padding:12px 18px}header b{font-size:18px}
+ .scene{padding:64px 20px 86px;align-items:center;overflow:hidden}
+ h1{font-size:38px}h2{font-size:31px}.lead{font-size:15px;line-height:1.5;margin-top:12px}
+ .hero-grid{gap:16px}.cta-row{margin-top:18px;gap:10px}.btn{padding:13px 18px;font-size:14px}
+ .scroll-note{margin-top:14px;font-size:11px}.scroll-note:after{height:26px;margin-top:7px}
+ .hero-photo{height:24svh}.caption{left:10px;bottom:10px;padding:8px 10px;font-size:12px}
+ .rab{padding:20px}.rab h2{font-size:27px}.row{padding:9px 0;font-size:14px}
+ .total{margin-top:14px}.total strong{font-size:34px}.note{font-size:12px;margin-top:8px}
+ .calc{gap:18px}.panel{padding:20px}.panel label{margin:14px 0 7px}
+ .panel input[type=number]{padding:11px}.out{margin-top:16px;padding-top:14px;font-size:14px}
+ .out strong{font-size:31px}
+ .paket{gap:4px;margin-top:16px}.paket article{padding:12px 0}
+ .paket h3{font-size:24px}.paket .price{font-size:32px;margin:5px 0}.paket p{font-size:14px;line-height:1.45}
+ .venues{gap:12px;margin-top:16px}.venue figure{height:92px!important}
+ .venues .venue:nth-child(3) figure{height:78px!important}
+ .venue h3{font-size:19px;margin:7px 0 2px}.venue p{font-size:13px;line-height:1.4}
+ .experts{gap:10px;margin-top:18px}.experts span{padding:16px;font-size:17px}
+ .final{padding:70px 20px 96px}.final h2{font-size:34px}
+ form{gap:9px;margin-top:20px}input,select{padding:12px;font-size:15px}
+ button{padding:14px 18px}
+ .faq{padding:70px 20px 110px}.faq summary{font-size:19px}.faq details{padding:16px 0}
+ .wm{left:10px;bottom:10px;max-width:62vw;font-size:10px;padding:7px 9px;line-height:1.35}
+ .quest{right:10px;bottom:64px;font-size:10px;padding:7px 10px}
+ .gold-thread{opacity:.45}
+}
 </style>
 </head>
 <body>
@@ -238,7 +267,7 @@ html{scroll-snap-type:y proximity}
 <p data-step="3">Checklist persiapan</p><p data-step="3">Rencana anggaran biaya</p><p data-step="4">Timeline acara</p><p data-step="4">Cara daftar KUA</p><p data-step="5">Daftar vendor dan panitia</p></aside>
 </div></div></section>
 
-<section class="chapter" data-chapter="2" data-anim="panel"><div class="scene"><div class="wrap calc">
+<section class="chapter" data-chapter="1" data-anim="panel"><div class="scene"><div class="wrap calc">
 <div><h2 data-step="0">Susun anggaran dari jumlah tamu</h2><p class="lead" data-step="1">Geser jumlah tamu dan masukkan anggaranmu. Hasilnya titik awal RAB, bukan janji harga final, karena venue dan vendor pilihan ikut menentukan.</p></div>
 <div class="panel" data-step="2"><label for="tamu">Jumlah tamu, <span id="tamuLabel">300</span> orang</label>
 <input id="tamu" type="range" min="100" max="1000" step="50" value="300">
@@ -383,14 +412,14 @@ function playChapter(ch){
  var anim=ch.dataset.anim||'fade';
  ch.querySelectorAll('[data-step]').forEach(function(el,i){
   var from={opacity:0,transform:'translateY(34px)'};
-  if(anim==='stamp')from={opacity:0,transform:'translateY(46px) scale(1.14) rotate(-2.4deg)'};
-  if(anim==='panel')from={opacity:0,transform:'translateY(72px) scale(.92) rotateX(16deg)'};
-  if(anim==='flip')from={opacity:0,transform:'perspective(900px) rotateX(72deg) translateY(38px)'};
+  if(anim==='stamp')from={opacity:0,transform:'translateY(24px) scale(1.05) rotate(-1.2deg)'};
+  if(anim==='panel')from={opacity:0,transform:'translateY(40px) scale(.96) rotateX(8deg)'};
+  if(anim==='flip')from={opacity:0,transform:'perspective(900px) rotateX(42deg) translateY(22px)'};
   if(anim==='door')from={opacity:0,transform:'perspective(1000px) translateX('+((i%2?90:-90))+'px) rotateY('+((i%2?-24:24))+'deg)'};
-  if(anim==='deal')from={opacity:0,transform:'translateY(92px) rotate('+((i-2)*8)+'deg) scale(.88)'};
+  if(anim==='deal')from={opacity:0,transform:'translateY(48px) rotate('+((i-2)*8)+'deg) scale(.88)'};
   if(anim==='hero')from={opacity:0,transform:'translateY(26px)'};
   el.style.opacity='1';
-  el.animate([from,{opacity:1,transform:'none'}],{duration:880,delay:120+i*150,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
+  el.animate([from,{opacity:1,transform:'none'}],{duration:760,delay:80+i*110,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
   el.querySelectorAll('.odo').forEach(function(o){
    var v=+o.dataset.value,t0=performance.now()+120+i*150;
    (function tick(now){var l=Math.min(1,Math.max(0,(now-t0)/900));var e=1-Math.pow(1-l,3);
@@ -429,10 +458,17 @@ addEventListener('wheel',function(e){
  if(e.target.closest&&e.target.closest('input,select,textarea'))return;
  if(goPage(e.deltaY>0?1:-1))e.preventDefault();
 },{passive:false});
-var touchY=null;
-addEventListener('touchstart',function(e){touchY=e.touches[0].clientY},{passive:true});
+var touchY=null,touchPaged=false;
+addEventListener('touchstart',function(e){touchY=e.touches[0].clientY;touchPaged=false},{passive:true});
+addEventListener('touchmove',function(e){
+ if(touchY===null||touchPaged)return;
+ if(e.target.closest&&e.target.closest('input,select,textarea'))return;
+ var dy=touchY-e.touches[0].clientY;
+ if(Math.abs(dy)>36){touchPaged=true;if(goPage(dy>0?1:-1))e.preventDefault()}
+},{passive:false});
 addEventListener('touchend',function(e){
- if(touchY===null)return;var dy=touchY-e.changedTouches[0].clientY;touchY=null;
+ if(touchY===null||touchPaged){touchY=null;return}
+ var dy=touchY-e.changedTouches[0].clientY;touchY=null;
  if(Math.abs(dy)>42)goPage(dy>0?1:-1);
 },{passive:true});
 addEventListener('keydown',function(e){
