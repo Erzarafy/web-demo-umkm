@@ -92,6 +92,41 @@ body.shot #studio{padding:0}body.shot .studioGrid{grid-template-columns:1fr}body
 .slideDots button{width:11px;height:11px;border-radius:50%;border:1px solid #f2ead9;background:transparent;cursor:pointer;padding:0;transition:transform .2s,background .2s}
 .slideDots button:hover{transform:scale(1.35)}
 .slideDots button.on{background:#e9c46a;border-color:#e9c46a}
+
+@media(max-width:820px){
+ nav{padding:14px 18px;flex-wrap:wrap;gap:10px}
+ .links{display:flex;gap:16px;font-size:13px;order:3;width:100%;justify-content:flex-start}
+ .brand{font-size:19px}
+ .hero{padding:38px 20px 30px}
+ h1{font-size:40px;line-height:1.08}
+ .hero p{font-size:16px}
+ .cta{display:block;margin:10px auto;width:min(320px,100%);box-sizing:border-box}
+ .heroImg{margin:0 12px}.heroImg img{height:300px}
+ .slideCap{left:14px;bottom:14px;padding:9px 13px;font-size:13px;max-width:72%}
+ .slideCap b{font-size:17px}
+ .stamp{right:12px;bottom:12px;font-size:14px;padding:8px 11px}
+ section{padding:46px 18px}
+ h2{font-size:32px}
+ .row{grid-template-columns:92px 1fr;gap:14px;align-items:start;padding:16px 0}
+ .row img{width:92px;height:92px}
+ .row h3{font-size:21px}
+ .row p{font-size:14px}
+ .row b{grid-column:2;font-size:17px;margin-top:6px}
+ .priceGrid{grid-template-columns:1fr 1fr;gap:10px}
+ .price{padding:16px}.price h3{font-size:19px}
+ .order{gap:28px}
+ .pickGrid{grid-template-columns:1fr 1fr;gap:9px}
+ .pickCard img{height:76px}
+ .bigSwatch{width:64px}.bigSwatch i{width:48px;height:48px}
+ .threadChip{padding:10px 13px;font-size:14px}
+ .send a,.send button{flex:1;text-align:center}
+ .orderBox{min-height:0;padding:22px}
+ .warranty img{height:300px}
+ .faq summary{font-size:20px;padding-right:86px;position:relative}
+ .faq summary span{float:none;position:absolute;right:0;top:4px}
+ footer{flex-direction:column;gap:8px;padding-bottom:76px}
+ .wm{font-size:11px;padding:7px 11px;right:10px;bottom:10px}
+}
 </style></head><body>
 <nav><a class="brand" href="#top"><img src="img/logo.jpg" alt="Cattlehide Singapore logo">Cattlehide Singapore</a>
 <div class="links"><a href="#catalogue">Catalogue</a><a href="#pricelist">Pricelist</a><a href="#order">Order</a><a href="#faq">Questions</a></div></nav>
@@ -132,10 +167,10 @@ body.shot #studio{padding:0}body.shot .studioGrid{grid-template-columns:1fr}body
 <a class="cta" href="#order">Commission a piece</a></div></section>
 
 <section id="faq" class="faq reveal"><h2>Questions, answered plainly</h2>
-<details><summary>How do I order a bespoke leather piece in Singapore?<span>Lihat jawaban</span></summary><p>Choose the piece, leather and thread in the order form, copy the order summary, and send it by Instagram DM to @cattlehide. You receive a quote before work begins.</p></details>
-<details><summary>How long does a handmade watch strap take?<span>Lihat jawaban</span></summary><p>Current lead time is about 3 weeks, because one independent crafter cuts and saddle stitches every piece by hand.</p></details>
-<details><summary>Which leathers can I choose?<span>Lihat jawaban</span></summary><p>Non exotic cowhide and calfskin, exotic crocodile and ostrich leg, plus Cordura and batik cloth, with your choice of thread, stitch style, rivets and stamping.</p></details>
-<details><summary>Is there a warranty?<span>Lihat jawaban</span></summary><p>Yes. Cattlehide pieces carry a lifetime warranty, handled by the maker in Singapore.</p></details>
+<details><summary>How do I order a bespoke leather piece in Singapore?<span>Show answer</span></summary><p>Choose the piece, leather and thread in the order form, copy the order summary, and send it by Instagram DM to @cattlehide. You receive a quote before work begins.</p></details>
+<details><summary>How long does a handmade watch strap take?<span>Show answer</span></summary><p>Current lead time is about 3 weeks, because one independent crafter cuts and saddle stitches every piece by hand.</p></details>
+<details><summary>Which leathers can I choose?<span>Show answer</span></summary><p>Non exotic cowhide and calfskin, exotic crocodile and ostrich leg, plus Cordura and batik cloth, with your choice of thread, stitch style, rivets and stamping.</p></details>
+<details><summary>Is there a warranty?<span>Show answer</span></summary><p>Yes. Cattlehide pieces carry a lifetime warranty, handled by the maker in Singapore.</p></details>
 </section>
 <footer><span>Cattlehide Singapore, handmade leather crafts since 2016</span><span>Instagram @cattlehide</span><span>East Singapore, by appointment</span></footer>
 <a class="wm" href="https://webgampang.com" target="_blank" rel="noopener">Demo by WebGampang</a>
@@ -208,7 +243,7 @@ showSlide(0);restartSlides();
 document.getElementById('heroSlider').addEventListener('mouseenter',()=>clearInterval(slideTimer));
 document.getElementById('heroSlider').addEventListener('mouseleave',restartSlides);
 document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{
- d.querySelector('summary span').textContent=d.open?'Tutup':'Lihat jawaban';}));
+ d.querySelector('summary span').textContent=d.open?'Hide answer':'Show answer';}));
 </script>
 
 <script type="module">
