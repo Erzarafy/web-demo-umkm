@@ -120,7 +120,7 @@ footer a{color:#e8c877}
 .dots{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:12px}
 .dots button{width:12px;height:12px;border-radius:50%;border:2px solid #d8b25c;background:transparent;cursor:pointer;padding:0;transition:transform .2s,background .2s}
 .dots button.on{background:#d8b25c;transform:scale(1.35)}
-.wm{right:auto;left:18px;max-width:min(430px,calc(100vw - 36px));border-radius:16px;line-height:1.45;font-weight:400}
+.wm{right:auto;left:14px;bottom:14px;max-width:min(350px,calc(100vw - 28px));border-radius:13px;line-height:1.4;font-weight:400;font-size:11px;padding:9px 13px}
 .wm b{display:block}
 @media(max-width:900px){.dots{display:none}}
 @media(max-width:760px){.chapter{padding:56px 20px;min-height:auto}.chapter h2{font-size:36px}.cards,.regions,.menuwrap,.formwrap{grid-template-columns:1fr}.summary{position:static}footer{padding:36px 20px 130px}.stage{height:430px}}
@@ -415,7 +415,7 @@ if(bab&&document.getElementById(bab)){const el=document.getElementById(bab);el.s
 // GSAP ScrollTrigger, varied mechanic per chapter
 if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  gsap.registerPlugin(ScrollTrigger);
- gsap.from('#cards .card',{y:70,rotation:i=>i%2?5:-5,opacity:0,duration:.8,stagger:.1,ease:'power3.out',
+ gsap.from('#cards .card',{y:56,opacity:0,duration:.8,stagger:.1,ease:'power3.out',
   scrollTrigger:{trigger:'#pakej',start:'top 65%'}});
  gsap.from('.domewrap',{y:60,opacity:0,duration:.9,ease:'power3.out',
   scrollTrigger:{trigger:'#menu',start:'top 65%'}});
