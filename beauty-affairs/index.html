@@ -98,6 +98,30 @@ footer{padding:44px 5vw;background:#141d33;color:#aeb8cf;font:14px/1.8 Arial}
 footer a{color:#e5bd83}
 @media(max-width:900px){.pots{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.story,.bookbox{grid-template-columns:1fr}section.chapter{padding:64px 22px}.row{grid-template-columns:1fr auto}.row .dur{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js-motion .pot,.js-motion .card{opacity:1;transform:none}.js-motion .photo::after{display:none}}
+
+@media(max-width:760px){
+ .top{padding:14px 16px}.logo{font-size:17px;padding:8px 14px}.book{padding:11px 16px;font-size:14px}
+ .copy{left:20px;right:20px;bottom:12vh;max-width:none}
+ .copy h1{font-size:41px;line-height:1.04}
+ .copy p{font-size:16px;line-height:1.55;max-width:66%}
+ .kicker{font-size:11px;letter-spacing:.14em;line-height:1.6}
+ .stop{right:16px;top:86px;bottom:auto;text-align:right}
+ .stop b{font-size:19px;text-shadow:0 2px 14px rgba(20,29,51,.45)}
+ .mark{right:14px;bottom:14px;padding:8px 13px;font-size:12px}
+ .progress{left:20px;right:20px;bottom:22px}
+ section.chapter{padding:56px 20px 72px}
+ .chapter h2{font-size:36px}.chapter .sub{font-size:16px}
+ .pots{gap:12px}.pot{padding:20px 16px}.pot:last-child{grid-column:1/-1}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .tabs::-webkit-scrollbar{display:none}.tab{flex:0 0 auto}
+ .row{padding:16px 4px}.row b{font-size:16px}.row .price{font-size:16px}
+ .cards{gap:14px}.card{min-height:0;padding:24px}.card h3{font-size:26px}
+ .story{gap:28px}.hours{font-size:15px}
+ .q button{font-size:19px;padding:19px 2px}
+ .bookbox{padding:26px 22px;gap:24px;border-radius:24px}.bookbox h3{font-size:29px}
+ .btn{display:block;text-align:center;margin:10px 0 0}
+ footer{padding:36px 20px 84px}
+}
 </style></head><body>
 <a class="wm" href="https://webgampang.com">webgampang.com</a>
 <section class="tour" id="tour"><div class="stage" id="stage">
@@ -169,8 +193,8 @@ WhatsApp <b>+65 9876 2944</b>
 </section>
 </main>
 <footer>Beauty Affairs, waxing and bespoke facial salon in Gemmill Lane, Singapore. Menu and prices from Fresha, checked 28 December 2026. Demo by <a href="https://webgampang.com">WebGampang</a>, not for official use.</footer>
-<script src="assets/pbr-data.js?v=20261228c"></script><script src="assets/salon-reception.jpg.js?v=20261228c"></script><script src="assets/salon-lounge.jpg.js?v=20261228c"></script>
-<script type="importmap">{"imports":{"three":"./assets/three.module.min.js?v=20261228c"}}</script>
+<script src="assets/pbr-data.js?v=20261229a"></script><script src="assets/salon-reception.jpg.js?v=20261229a"></script><script src="assets/salon-lounge.jpg.js?v=20261229a"></script>
+<script type="importmap">{"imports":{"three":"./assets/three.module.min.js?v=20261229a"}}</script>
 <script type="module">
 import * as THREE from 'three';
 // CSP live memblokir fetch data:, jadi buffer model di-decode lokal tanpa jaringan
@@ -185,7 +209,7 @@ window.fetch=(u,...a)=>{
  return __origFetch(u,...a);
 };
 
-import {GLTFLoader} from './assets/GLTFLoader.js?v=20261228c';
+import {GLTFLoader} from './assets/GLTFLoader.js?v=20261229a';
 const stage=document.getElementById('stage');
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:2));
@@ -291,7 +315,7 @@ const gltfLoader=new GLTFLoader();
 const modelCache={};let modelsPending=0;
 function placeModel(url,width,x,z,ry,tint,yBase=0){
  modelsPending++;
- const load=modelCache[url]||(modelCache[url]=new Promise(res=>{const tryLoad=n=>gltfLoader.load(url+'?v=20261228c'+n,g=>res(g.scene),undefined,()=>{if(n<2)setTimeout(()=>tryLoad(n+1),800);else res(null)});tryLoad(0)}));
+ const load=modelCache[url]||(modelCache[url]=new Promise(res=>{const tryLoad=n=>gltfLoader.load(url+'?v=20261229a'+n,g=>res(g.scene),undefined,()=>{if(n<2)setTimeout(()=>tryLoad(n+1),800);else res(null)});tryLoad(0)}));
  load.then(src=>{if(!src){modelsPending--;return}
   const obj=src.clone(true);const bb=new THREE.Box3().setFromObject(obj);const size=new THREE.Vector3();bb.getSize(size);
   const sc=width/Math.max(size.x,size.z);obj.scale.setScalar(sc);
@@ -421,5 +445,31 @@ const FAQS=[
  ['How much is a Brazilian wax?','Full Brazilian Wax is SGD 65 for 30 minutes, or SGD 85 with a post-wax mask for 45 minutes. Full Boyzilian Wax is SGD 95, or SGD 115 with the mask.']];
 $('faq').innerHTML=FAQS.map(f=>'<div class="q"><button>'+f[0]+'<span>See answer</span></button><div class="a"><div><p>'+f[1]+'</p></div></div></div>').join('');
 document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>{const q=b.parentElement,open=q.classList.contains('open');document.querySelectorAll('.q').forEach(x=>{x.classList.remove('open');x.querySelector('span').textContent='See answer'});if(!open){q.classList.add('open');b.querySelector('span').textContent='Close'}});
+
+// paging tour, satu scroll atau swipe satu berhenti
+(function(){
+ const tourEl=document.getElementById('tour');let paging=false,touchY=null;
+ const stopScroll=p=>tourEl.offsetTop+p*(tourEl.offsetHeight-innerHeight);
+ function go(dir){
+  if(paging)return;
+  const cur=stops.reduce((best,s,i)=>Math.abs(s.p-currentP)<Math.abs(stops[best].p-currentP)?i:best,0);
+  const next=Math.max(0,Math.min(stops.length-1,cur+dir));
+  if(next===cur&&((dir>0&&currentP>=.99)||(dir<0&&currentP<=.01)))return;
+  paging=true;scrollTo({top:stopScroll(stops[next].p),behavior:reduceMotion?'auto':'smooth'});
+  setTimeout(()=>paging=false,950);
+ }
+ addEventListener('wheel',e=>{
+  const r=tourEl.getBoundingClientRect();
+  if(r.bottom>0&&r.top<innerHeight&&currentP<.999||(r.bottom>0&&r.top<0&&e.deltaY<0)){
+   if(Math.abs(e.deltaY)<4)return;e.preventDefault();go(e.deltaY>0?1:-1);
+  }
+ },{passive:false});
+ addEventListener('touchstart',e=>{touchY=e.touches[0].clientY},{passive:true});
+ addEventListener('touchend',e=>{
+  if(touchY===null)return;const dy=touchY-e.changedTouches[0].clientY;touchY=null;
+  const r=tourEl.getBoundingClientRect();
+  if(Math.abs(dy)>42&&r.bottom>0&&r.top<innerHeight&&(currentP<.999||dy<0))go(dy>0?1:-1);
+ },{passive:true});
+})();
 summary();
 </script></body></html>
