@@ -59,6 +59,27 @@ body.shot #studio{padding:0}body.shot .studioGrid{grid-template-columns:1fr}body
 @media(max-width:820px){.links{display:none}.heroImg{margin:0 14px}.heroImg img{height:380px}section{padding:54px 22px}
 .row{grid-template-columns:104px 1fr;gap:16px}.row img{width:104px;height:104px}.row b{grid-column:2;text-align:left}
 .priceGrid{grid-template-columns:1fr 1fr}.studioGrid,.order,.warranty{grid-template-columns:1fr}#stage{height:520px}.warranty img{height:420px}}
+
+.pickGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin:10px 0 26px}
+.pickCard{border:1px solid #8a6a2a;background:#f7ead0;padding:0;text-align:left;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s;font:inherit}
+.pickCard img{width:100%;height:86px;object-fit:cover;display:block}
+.pickCard span{display:block;padding:9px 11px;font-size:14px;font-weight:600;color:#241a0c}
+.pickCard:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(60,40,0,.28)}
+.pickCard:active{transform:translateY(-1px) scale(.98)}
+.pickCard.on{border:3px solid #241a0c;box-shadow:0 16px 32px rgba(60,40,0,.35)}
+.swatchRow{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 26px}
+.bigSwatch{width:74px;text-align:center;background:none;border:0;cursor:pointer;font:inherit;padding:0}
+.bigSwatch i{display:block;width:58px;height:58px;margin:0 auto 7px;border-radius:50%;border:2px solid rgba(36,26,12,.35);transition:transform .25s,box-shadow .25s}
+.bigSwatch small{display:block;font-size:11px;line-height:1.25;color:#3a2c14}
+.bigSwatch:hover i{transform:scale(1.14) rotate(-4deg)}
+.bigSwatch:active i{transform:scale(.94)}
+.bigSwatch.on i{border:3px solid #241a0c;box-shadow:0 0 0 4px #f7ead0,0 10px 20px rgba(60,40,0,.35);transform:scale(1.1)}
+.threadRow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 26px}
+.threadChip{display:flex;align-items:center;gap:9px;border:1px solid #8a6a2a;background:#f7ead0;padding:11px 16px;cursor:pointer;font:inherit;font-weight:600;color:#241a0c;transition:transform .2s,background .2s,color .2s}
+.threadChip i{width:26px;height:4px;border-radius:2px;display:block}
+.threadChip:hover{transform:translateY(-3px)}
+.threadChip:active{transform:scale(.96)}
+.threadChip.on{background:#241a0c;color:#f7ead0}
 </style></head><body>
 <nav><a class="brand" href="#top"><img src="img/logo.jpg" alt="Cattlehide Singapore logo">Cattlehide Singapore</a>
 <div class="links"><a href="#catalogue">Catalogue</a><a href="#pricelist">Pricelist</a><a href="#order">Order</a><a href="#faq">Questions</a></div></nav>
@@ -85,9 +106,9 @@ body.shot #studio{padding:0}body.shot .studioGrid{grid-template-columns:1fr}body
 
 <section id="order" class="order"><div><h2>Order in one clear message</h2>
 <p class="sub">Pick the piece, leather and thread. One tidy summary is ready to copy into a DM, instead of screenshots and half answers.</p>
-<label for="fPiece">Piece</label><select id="fPiece"></select>
-<label for="fLeather">Leather</label><select id="fLeather"></select>
-<label for="fThread">Thread</label><select id="fThread"></select>
+<label>Piece</label><div class="pickGrid" id="pickPiece"></div>
+<label>Leather</label><div class="swatchRow" id="pickLeather"></div>
+<label>Thread</label><div class="threadRow" id="pickThread"></div>
 <label for="fNote">Your idea, size, or reference</label><textarea id="fNote" rows="3" placeholder="Example: 20 to 16 mm taper, 75 / 120 mm, for a dress watch"></textarea>
 <div class="send"><button id="copyBtn" type="button">Copy order summary</button><a class="light" href="https://www.instagram.com/cattlehide/" target="_blank" rel="noopener">Open Instagram DM</a></div>
 <p id="copyMsg" role="status"></p></div>
@@ -132,13 +153,19 @@ PRODUCTS.forEach(p=>{const el=document.createElement('article');el.className='ro
  el.innerHTML=`<img src="${p.img}" alt="${p.name} by Cattlehide Singapore"><div><h3>${p.name}</h3><p>${p.desc}</p></div><b>${p.price}<small>${p.note}</small></b>`;
  el.onclick=()=>{window.selectProduct(p.id);document.getElementById('order').scrollIntoView({behavior:'smooth'});};
  rows.appendChild(el);});
-const fPiece=document.getElementById('fPiece'),fLeather=document.getElementById('fLeather'),fThread=document.getElementById('fThread'),fNote=document.getElementById('fNote');
-PRODUCTS.forEach(p=>fPiece.add(new Option(p.name,p.id)));
-LEATHERS.forEach((l,i)=>fLeather.add(new Option(l.name,i)));
-THREADS.forEach((t,i)=>fThread.add(new Option(t.name,i)));
-fPiece.onchange=()=>window.selectProduct(fPiece.value);
-fLeather.onchange=()=>window.selectLeather(+fLeather.value);
-fThread.onchange=()=>window.selectThread(+fThread.value);
+const fNote=document.getElementById('fNote');
+const pickPiece=document.getElementById('pickPiece');
+PRODUCTS.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='pickCard';b.dataset.id=p.id;
+ b.innerHTML=`<img src="${p.img}" alt="${p.name}"><span>${p.name}</span>`;
+ b.onclick=()=>window.selectProduct(p.id);pickPiece.appendChild(b);});
+const pickLeather=document.getElementById('pickLeather');
+LEATHERS.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.className='bigSwatch';
+ b.innerHTML=`<i style="background:${l.color}"></i><small>${l.name}</small>`;
+ b.onclick=()=>window.selectLeather(i);pickLeather.appendChild(b);});
+const pickThread=document.getElementById('pickThread');
+THREADS.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='threadChip';
+ b.innerHTML=`<i style="background:${t.color||'repeating-linear-gradient(90deg,#8a6a2a 0 5px,transparent 5px 10px)'}"></i>${t.name}`;
+ b.onclick=()=>window.selectThread(i);pickThread.appendChild(b);});
 fNote.oninput=()=>window.refreshSummary();
 document.getElementById('copyBtn').onclick=async()=>{
  const text=document.getElementById('orderBox').innerText;
@@ -153,10 +180,10 @@ window.refreshSummary=function(){
  const note=document.getElementById('fNote').value.trim();
  document.getElementById('orderBox').innerHTML=
   `<b>Order summary</b>\nPiece: ${p.name}\nLeather: ${l.name}\nThread: ${t.name}\nPrice guide: ${p.price} (${p.note})${note?`\nMy idea: ${note}`:''}\n\nHi Cattlehide, I would like to commission this piece. Please send me a quote.`;};
-window.selectProduct=function(id){state.product=id;fPiece.value=id;window.refreshSummary();};
-window.selectLeather=function(i){state.leather=i;fLeather.value=i;window.refreshSummary();};
-window.selectThread=function(i){state.thread=i;fThread.value=i;window.refreshSummary();};
-window.refreshSummary();
+window.selectProduct=function(id){state.product=id;document.querySelectorAll('.pickCard').forEach(b=>b.classList.toggle('on',b.dataset.id===id));window.refreshSummary();};
+window.selectLeather=function(i){state.leather=i;document.querySelectorAll('.bigSwatch').forEach((b,j)=>b.classList.toggle('on',j===i));window.refreshSummary();};
+window.selectThread=function(i){state.thread=i;document.querySelectorAll('.threadChip').forEach((b,j)=>b.classList.toggle('on',j===i));window.refreshSummary();};
+window.selectProduct('strap');window.selectLeather(0);window.selectThread(0);
 document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{
  d.querySelector('summary span').textContent=d.open?'Tutup':'Lihat jawaban';}));
 </script>
