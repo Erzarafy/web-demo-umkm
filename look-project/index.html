@@ -234,6 +234,34 @@ html{scroll-snap-type:y proximity}
  .quest{right:10px;bottom:64px;font-size:10px;padding:7px 10px}
  .gold-thread{opacity:.45}
 }
+
+/* audit mobile mendalam */
+@media(max-width:760px){
+ .gold-thread{display:none}
+ .progress{display:grid;right:8px;gap:10px}
+ .progress span{font-size:0}.progress i{width:18px;margin:0}
+ .venue figure{height:112px!important}
+ .venues .venue:nth-child(3) figure{height:96px!important}
+ .experts span:before{content:attr(data-initial);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;font:700 17px Georgia;margin-bottom:10px}
+ .planner{display:block;border:0;padding:0;margin-top:16px}
+ .planner h3{display:none}
+ .planner p{display:inline-block;border:1px solid var(--line);padding:6px 9px;margin:0 5px 7px 0;font-size:12px;background:#fffdf7}
+ .planner p:before{content:''}
+ footer{padding-bottom:150px}
+}
+@media(max-width:760px) and (max-height:720px){
+ .scene{padding:56px 18px 76px}
+ h1{font-size:32px}h2{font-size:27px}.lead{font-size:14px}
+ .hero-photo{height:19svh}.scroll-note{display:none}
+ .cta-row{margin-top:12px}.btn{padding:11px 15px}
+ .panel{padding:16px}.panel label{margin:10px 0 5px}
+ .out{margin-top:10px;padding-top:10px}.out strong{font-size:27px}
+ .rab{padding:16px}.row{padding:7px 0}
+ .venue figure{height:82px!important}.venues .venue:nth-child(3) figure{height:68px!important}
+ .experts span{padding:12px}.experts span:before{width:30px;height:30px;margin-bottom:6px}
+ form{gap:7px}input,select{padding:10px}
+ .planner{display:none}
+}
 </style>
 </head>
 <body>
@@ -249,9 +277,9 @@ html{scroll-snap-type:y proximity}
 <main>
 <section class="chapter" data-chapter="0" data-anim="hero"><div class="scene"><div class="wrap hero-grid">
 <div class="hero-copy"><h1 data-step="0">Look Project, <strong>Wedding Organizer di Surabaya</strong></h1>
-<p class="lead" data-step="1">Scroll pelan pelan. Buku RAB-nya kami buka satu halaman demi satu halaman, dari paket, anggaran, venue, sampai expert yang tepat.</p>
+<p class="lead" data-step="1">Satu swipe membuka satu halaman. Buku RAB-nya kami buka dari paket, anggaran, venue, sampai expert yang tepat.</p>
 <div class="cta-row" data-step="3"><a class="btn btn-main" href="#rab">Buka Buku RAB</a><a class="btn btn-ghost" href="#tanggal">Cek Tanggal</a></div>
-<p class="scroll-note">SCROLL UNTUK MEMBUKA</p></div>
+<p class="scroll-note">SWIPE ATAU SCROLL UNTUK MEMBUKA</p></div>
 <figure class="hero-photo" data-step="2"><img src="img/popbela.jpg" alt="Pasangan pengantin dengan dekorasi bunga di Surabaya"><figcaption class="caption">350+ klien sejak tahun 2019<br>Rating Google 4,9 dari 156 ulasan</figcaption></figure>
 </div></div></section>
 
@@ -271,7 +299,7 @@ html{scroll-snap-type:y proximity}
 <div><h2 data-step="0">Susun anggaran dari jumlah tamu</h2><p class="lead" data-step="1">Geser jumlah tamu dan masukkan anggaranmu. Hasilnya titik awal RAB, bukan janji harga final, karena venue dan vendor pilihan ikut menentukan.</p></div>
 <div class="panel" data-step="2"><label for="tamu">Jumlah tamu, <span id="tamuLabel">300</span> orang</label>
 <input id="tamu" type="range" min="100" max="1000" step="50" value="300">
-<label for="budget">Anggaran total, rupiah</label><input id="budget" type="number" value="85000000" step="5000000"><div class="budget-hint" id="budgetHint">Rp85.000.000</div>
+<label for="budget">Anggaran total, rupiah</label><input id="budget" type="text" inputmode="numeric" value="85.000.000"><div class="budget-hint" id="budgetHint">Rp85.000.000</div>
 <div class="out">Anggaranmu per tamu<strong id="estimasi">Rp283.333</strong><span id="selisih">Anggaranmu Rp20.000.000 di atas harga mulai paket 300 tamu.</span></div></div>
 </div></div></section>
 
@@ -296,8 +324,8 @@ html{scroll-snap-type:y proximity}
 <h2 data-step="0">Konsultasi ke expert yang tepat</h2>
 <p class="lead" data-step="1">Empat Wedding Expert, satu jalur vendor terpisah yang tidak membalas price list. Calon pengantin masuk ke jalur yang benar sejak awal.</p>
 <div class="experts">
-<span data-step="2">Tata<small>Wedding Expert 1</small></span><span data-step="3">Icha<small>Wedding Expert 2</small></span>
-<span data-step="4">Gen<small>Wedding Expert 3</small></span><span data-step="5">El<small>Wedding Expert 4</small></span>
+<span data-step="2" data-initial="T">Tata<small>Wedding Expert 1</small></span><span data-step="3" data-initial="I">Icha<small>Wedding Expert 2</small></span>
+<span data-step="4" data-initial="G">Gen<small>Wedding Expert 3</small></span><span data-step="5" data-initial="E">El<small>Wedding Expert 4</small></span>
 </div></div></div></section>
 
 <section class="final" id="tanggal"><div class="wrap">
@@ -342,7 +370,7 @@ addEventListener('resize',update);update();
 var rp=function(n){return 'Rp'+Math.round(n).toLocaleString('id-ID')};
 var tamu=document.getElementById('tamu'),budget=document.getElementById('budget');
 function calc(){
- var t=+tamu.value,b=+budget.value||0;
+ var t=+tamu.value,b=+String(budget.value).replace(/[^0-9]/g,'')||0;
  document.getElementById('tamuLabel').textContent=t;
  document.getElementById('estimasi').textContent=rp(t?b/t:0);
  var d=b-65000000;
@@ -390,7 +418,7 @@ document.querySelectorAll('#formTanggal input').forEach(function(inp){
  inp.addEventListener('invalid',function(){inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake')});
 });
 var bh=document.getElementById('budgetHint');
-function hint(){bh.textContent=rp(+budget.value||0)}
+function hint(){var v=+String(budget.value).replace(/[^0-9]/g,'')||0;bh.textContent=rp(v);budget.value=v?v.toLocaleString('id-ID'):''}
 budget.addEventListener('input',hint);hint();
 
 // tiga efek mahal: benang emas, odometer foil, tirai venue
