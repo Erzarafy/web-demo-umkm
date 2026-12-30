@@ -129,6 +129,7 @@ footer{padding:38px 5vw 86px;background:#f4ecd8;color:#526158;line-height:1.7;di
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.placePin{opacity:1}}
 .mapImg{z-index:1}#pins{position:absolute;inset:0;z-index:9;pointer-events:none}.placePin{pointer-events:auto}.mapStage{position:absolute;inset:0;transition:transform .98s cubic-bezier(.65,0,.18,1);will-change:transform}.mapPaper.zooming .mapStage{transform:scale(1.88)}.pinCard{transition:opacity .38s ease,transform .38s ease,box-shadow .22s}.mapPaper.zooming .pinCard{opacity:0}.mapTitle,.compass,.mapCredit{transition:opacity .35s ease}.mapPaper.zooming .mapTitle,.mapPaper.zooming .compass,.mapPaper.zooming .mapCredit{opacity:0}.placePin.selected .pinDot{box-shadow:0 0 0 10px rgba(178,58,43,.22),0 8px 18px rgba(0,0,0,.28)}
 @media(max-width:640px){.mapPaper.zooming .mapStage{transform:scale(1.72)}}
+.mapTitle{top:22px!important}.hero{padding-top:96px!important}
 </style>
 </head>
 <body>
@@ -304,7 +305,7 @@ function renderArea(){
  grid.innerHTML=list.length?list.map(v=>`<button class="card" data-villa="${v.name}"><span class="im" style="display:block"><img src="${v.img}" alt="${v.name} di ${v.areaLabel}" loading="lazy"></span><span class="bd" style="display:block"><h3>${v.name}</h3><span class="meta">${v.areaLabel}. ${v.capLabel}. ${v.rooms}.</span><span class="price" style="display:block">${v.priceLabel}</span><span class="fac">${v.fac.join(', ')}.</span><span class="detailBtn" style="margin-top:14px">Lihat detail dan cek tanggal</span></span></button>`).join(''):'<div class="empty">Belum ada villa di kawasan ini yang cocok dengan saringan itu. Longgarkan saringannya, atau tanya admin untuk pilihan katalog lain.</div>';
  grid.querySelectorAll('[data-villa]').forEach(c=>c.onclick=()=>openModal(c.dataset.villa));
 }
-function openArea(key){currentArea=key;renderArea();const v=document.getElementById('areaView');v.classList.add('open');v.scrollTop=0;document.body.style.overflow='hidden';document.getElementById('backMap').focus({preventScroll:true})}
+function openArea(key){currentArea=key;['filterGuests','filterFacility','filterPrice'].forEach(id=>document.getElementById(id).selectedIndex=0);renderArea();const v=document.getElementById('areaView');v.classList.add('open');v.scrollTop=0;document.body.style.overflow='hidden';document.getElementById('backMap').focus({preventScroll:true})}
 function closeArea(){document.getElementById('areaView').classList.remove('open');document.body.style.overflow='';document.getElementById('peta').scrollIntoView({behavior:'smooth'})}
 document.getElementById('backMap').onclick=()=>cloudBackToMap();
 ['filterGuests','filterFacility','filterPrice'].forEach(id=>document.getElementById(id).onchange=renderArea);
