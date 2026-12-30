@@ -420,17 +420,17 @@ if(bab&&document.getElementById(bab)){const el=document.getElementById(bab);el.s
 // GSAP ScrollTrigger, varied mechanic per chapter
 if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  gsap.registerPlugin(ScrollTrigger);
- gsap.from('#cards .card',{y:56,opacity:0,duration:.8,stagger:.1,ease:'power3.out',
+ gsap.from('#cards .card',{scale:.96,opacity:0,duration:.8,stagger:.1,ease:'power3.out',
   scrollTrigger:{trigger:'#pakej',start:'top 65%'}});
  gsap.from('.domewrap',{y:60,opacity:0,duration:.9,ease:'power3.out',
   scrollTrigger:{trigger:'#menu',start:'top 65%'}});
  gsap.from('.menulist li',{x:44,opacity:0,duration:.55,stagger:.06,ease:'power2.out',
   scrollTrigger:{trigger:'#menu',start:'top 55%'}});
- gsap.from('.region',{y:44,opacity:0,duration:.85,stagger:.12,ease:'power3.out',
+ gsap.from('.region',{scale:.96,opacity:0,duration:.85,stagger:.12,ease:'power3.out',
   scrollTrigger:{trigger:'#kawasan',start:'top 65%'}});
  gsap.from('.summary',{scale:.92,rotation:-1.5,opacity:0,duration:.8,ease:'back.out(1.6)',
   scrollTrigger:{trigger:'#semak',start:'top 60%'}});
- gsap.from('.faqitem',{y:34,opacity:0,duration:.6,stagger:.09,ease:'power2.out',
+ gsap.from('.faqitem',{opacity:0,duration:.6,stagger:.09,ease:'power2.out',
   scrollTrigger:{trigger:'#faq',start:'top 65%'}});
 }
 })();
